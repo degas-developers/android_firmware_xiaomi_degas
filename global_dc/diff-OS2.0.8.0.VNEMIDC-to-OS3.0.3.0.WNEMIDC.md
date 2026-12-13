@@ -1,0 +1,2363 @@
+# Firmware Diff: `OS2.0.8.0.VNEMIDC` -> `OS3.0.3.0.WNEMIDC`
+
+**Device:** Xiaomi 14T (`degas`, `MediaTek Dimensity 8300 Ultra (MT6897)`) | **Region:** Global DC (`global_dc`)
+
+## Executive Overview
+
+| Field | From | To |
+|---|---|---|
+| Version | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| Build Date | 2025-04-28 | 2026-01-07 |
+| HyperOS | 2.0 | 3.0 |
+| Android | 15.0 | 16.0 |
+| Security Patch | 2025-04-01 | 2026-01-01 |
+| Anti-Rollback (`anti_version`) | `1` | `1` (`unchanged`) |
+| Kernel | `Linux version 6.1.78-android14-11-gb6577b760481-ab12075023` | `Linux version 6.1.138-android14-11-g44bda9e8f6e9-ab13792638` |
+
+## At-a-Glance Summary
+
+| Metric | Count / Status |
+|---|---|
+| Fastboot files changed / added / removed | 41 total (41 modified, 0 added, 0 removed; 19 unchanged) |
+| Dynamic `super` partitions resized / added / removed | 8 resized, 0 added, 0 removed |
+| Kernel / DTB / DTBO / Modem changed | kernel=True, dtb=True, dtbo=False, modem=True |
+| Functional property changes (metadata churn) | 142 functional (44 build-metadata props, 455 regional cust/opcust *.prop profiles folded) |
+| VINTF HAL changes | 183 |
+| APKs added / removed / updated | +19 / -12 / ~348 |
+| APEX modules added / removed / updated | +3 / -6 / ~32 |
+| Partition filesystem entries | +1767 / -1050 / ~4993 (9746 unchanged, 1832 derived `.odex`/`.vdex`/`.fsv_meta`/etc. folded) |
+
+## Boot, Kernel, Ramdisks & Device Tree
+
+- **Kernel version changed:** `Linux version 6.1.78-android14-11-gb6577b760481-ab12075023` -> `Linux version 6.1.138-android14-11-g44bda9e8f6e9-ab13792638`
+
+- **`init_boot.img`**: `ramdisk`: +0 / -1 / ~1 entries
+- **`vendor_boot.img`**: `vendor_ramdisk00_type1`: +0 / -0 / ~224 entries; `vendor_ramdisk01_recovery`: +0 / -0 / ~5 entries
+- **Kernel modules (`.ko`)**: 514 -> 516 (+2 / -0 / ~514 changed)
+
+<details>
+<summary>Kernel module (`.ko`) details</summary>
+
+- Added: `vendor_dlkm/lib/modules/scene_swappiness.ko`
+- Added: `vendor_dlkm/lib/modules/unfairmem.ko`
+- Vermagic group (454 modules in `vendor_boot`, `vendor_dlkm`): `6.1.78-android14-11-g2eaecb8598d9 SMP preempt mod_unload modversions aarch64` -> `6.1.138-android14-11-gdd83a2647cf4 SMP preempt mod_unload modversions aarch64`
+  - Changed: `vendor_boot/lib/modules/8250_mtk.ko`
+  - Changed: `vendor_boot/lib/modules/adapter_class.ko`
+  - Changed: `vendor_boot/lib/modules/adsp.ko`
+  - Changed: `vendor_boot/lib/modules/aee_aed.ko`
+  - Changed: `vendor_boot/lib/modules/aee_hangdet.ko`
+  - Changed: `vendor_boot/lib/modules/aee_rs.ko`
+  - Changed: `vendor_boot/lib/modules/arm_dsu_pmu.ko`
+  - Changed: `vendor_boot/lib/modules/bootprof.ko`
+  - Changed: `vendor_boot/lib/modules/bq28z610.ko`
+  - Changed: `vendor_boot/lib/modules/bus-parity.ko`
+  - Changed: `vendor_boot/lib/modules/cache-parity.ko`
+  - Changed: `vendor_boot/lib/modules/charger_class.ko`
+  - Changed: `vendor_boot/lib/modules/clk-bringup.ko`
+  - Changed: `vendor_boot/lib/modules/clk-chk-mt6897.ko`
+  - Changed: `vendor_boot/lib/modules/clk-common.ko`
+  - Changed: `vendor_boot/lib/modules/clk-dbg-mt6897.ko`
+  - Changed: `vendor_boot/lib/modules/clk-disable-unused.ko`
+  - Changed: `vendor_boot/lib/modules/clk-fmeter-mt6897.ko`
+  - Changed: `vendor_boot/lib/modules/clk-mt6897-adsp.ko`
+  - Changed: `vendor_boot/lib/modules/clk-mt6897-bus.ko`
+  - ... and 434 more in this group in diff JSON
+- Vermagic group (60 modules in `system_dlkm`): `6.1.78-android14-11-gb6577b760481-ab12075023 SMP preempt mod_unload modversions aarch64` -> `6.1.138-android14-11-g44bda9e8f6e9-ab13792638 SMP preempt mod_unload modversions aarch64`
+  - Changed: `system_dlkm/lib/modules/6lowpan.ko`
+  - Changed: `system_dlkm/lib/modules/8021q.ko`
+  - Changed: `system_dlkm/lib/modules/aqc111.ko`
+  - Changed: `system_dlkm/lib/modules/asix.ko`
+  - Changed: `system_dlkm/lib/modules/ax88179_178a.ko`
+  - Changed: `system_dlkm/lib/modules/bluetooth.ko`
+  - Changed: `system_dlkm/lib/modules/bsd_comp.ko`
+  - Changed: `system_dlkm/lib/modules/btbcm.ko`
+  - Changed: `system_dlkm/lib/modules/btqca.ko`
+  - Changed: `system_dlkm/lib/modules/btsdio.ko`
+  - Changed: `system_dlkm/lib/modules/can-bcm.ko`
+  - Changed: `system_dlkm/lib/modules/can-dev.ko`
+  - Changed: `system_dlkm/lib/modules/can-gw.ko`
+  - Changed: `system_dlkm/lib/modules/can-raw.ko`
+  - Changed: `system_dlkm/lib/modules/can.ko`
+  - Changed: `system_dlkm/lib/modules/cdc-acm.ko`
+  - Changed: `system_dlkm/lib/modules/cdc_eem.ko`
+  - Changed: `system_dlkm/lib/modules/cdc_ether.ko`
+  - Changed: `system_dlkm/lib/modules/cdc_ncm.ko`
+  - Changed: `system_dlkm/lib/modules/diag.ko`
+  - ... and 40 more in this group in diff JSON
+
+</details>
+
+<details>
+<summary>Ramdisk config diffs (7 file(s))</summary>
+
+**`init_boot/ramdisk:system/etc/ramdisk/build.prop`**
+
+```diff
+--- a/ramdisk:system/etc/ramdisk/build.prop
++++ b/ramdisk:system/etc/ramdisk/build.prop
+@@ -4,20 +4,19 @@
+ ####################################
+ ro.product.bootimage.brand=Xiaomi
+-ro.product.bootimage.device=degas
+-ro.product.bootimage.manufacturer=Xiaomi
+-ro.product.bootimage.model=2406APNFAG
+-ro.product.bootimage.name=degas_global
+-ro.product.bootimage.marketname=Xiaomi 14T
+-ro.product.bootimage.cert=2406APNFAG
+-ro.bootimage.build.date=Mon Apr 28 13:51:10 UTC 2025
+-ro.bootimage.build.date.utc=1745848270
+-ro.bootimage.build.fingerprint=Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys
+-ro.bootimage.build.id=UP1A.231005.007
++ro.product.bootimage.device=missi
++ro.product.bootimage.manufacturer=unknown
++ro.product.bootimage.model=missi
++ro.product.bootimage.name=missi
++ro.bootimage.build.date=Wed Jan  7 20:16:41 CST 2026
++ro.bootimage.build.date.utc=1767788201
++ro.bootimage.build.fingerprint=Xiaomi/missi/missi:16/BP2A.250605.031.A3/OS3.0.3.0.WNEMIDC:user/release-keys
++ro.bootimage.build.id=BP2A.250605.031.A3
+ ro.bootimage.build.tags=release-keys
+ ro.bootimage.build.type=user
+-ro.bootimage.build.version.incremental=OS2.0.8.0.VNEMIDC
+-ro.bootimage.build.version.release=14
+-ro.bootimage.build.version.release_or_codename=14
+-ro.bootimage.build.version.sdk=34
++ro.bootimage.build.version.incremental=OS3.0.3.0.WNEMIDC
++ro.bootimage.build.version.release=16
++ro.bootimage.build.version.release_or_codename=16
++ro.bootimage.build.version.sdk=36
++ro.bootimage.build.version.sdk_full=36.0
+ # end of file
+ 
+```
+
+**`vendor_boot/vendor_ramdisk00_type1:vendor_file_contexts`**
+
+```diff
+--- a/vendor_ramdisk00_type1:vendor_file_contexts
++++ b/vendor_ramdisk00_type1:vendor_file_contexts
+@@ -14,5 +14,4 @@
+ /(vendor|system/vendor)/bin/bip_ap u:object_r:bip_ap_exec:s0
+ /(vendor|system/vendor)/bin/md_rfs u:object_r:md_rfs_exec:s0
+-/(vendor|system/vendor)/bin/hwinfo                        u:object_r:hwinfo_exec:s0
+ /(vendor|system/vendor)/bin/miwild u:object_r:miwild_exec:s0
+ /(vendor|system/vendor)/bin/minetd u:object_r:minetd_exec:s0
+@@ -47,5 +46,4 @@
+ /(vendor|system/vendor)/bin/wo_stroke                                                   u:object_r:wo_stroke_exec:s0
+ /(vendor|system/vendor)/bin/netdagent u:object_r:netdagent_exec:s0
+-/(vendor|system/vendor)/bin/mtkdump64                  u:object_r:mtkdump64_exec:s0
+ /(vendor|system/vendor)/bin/hw/hostapd                                        u:object_r:hal_wifi_hostapd_default_exec:s0
+ /(vendor|system/vendor)/bin/fuelgauged                                             u:object_r:fuelgauged_exec:s0
+@@ -58,5 +56,4 @@
+ /(vendor|system/vendor)/bin/pwrctl_cmd      u:object_r:pwrctl_cmd_exec:s0
+ /(vendor|system/vendor)/bin/aee_aedv64       u:object_r:aee_aedv_exec:s0
+-/(vendor|system/vendor)/bin/minidump64                  u:object_r:minidump64_exec:s0
+ /(vendor|system/vendor)/bin/gsm0710muxd                                            u:object_r:gsm0710muxd_exec:s0
+ /(vendor|system/vendor)/bin/agnss_proxy                                            u:object_r:agnss_proxy_exec:s0
+@@ -85,4 +82,5 @@
+ /(vendor|system/vendor)/bin/aee_aedv64_v2    u:object_r:aee_aedv_exec:s0
+ /(vendor|system/vendor)/bin/batterysecret            u:object_r:batterysecret_exec:s0
++/(vendor|system/vendor)/bin/hypsys_vendor    u:object_r:hal_misys_vendor_default_exec:s0
+ /(odm|vendor|system/vendor)/bin/mtd_mitee     u:object_r:hal_mtdservice_default_exec:s0
+ /(vendor|system/vendor)/bin/charge_logger       u:object_r:charge_logger_exec:s0
+@@ -114,5 +112,4 @@
+ /(vendor|system/vendor)/app/mcRegistry(/.*)?                       u:object_r:mobicore_vendor_file:s0
+ /(odm|vendor/odm|system/vendor)/bin/payjoyca     u:object_r:hal_mpayjoyca_default_exec:s0
+-/(vendor|system/vendor)/bin/monitor_ee_crash           u:object_r:monitor_ee_crash_exec:s0
+ /(vendor|system/vendor)/bin/hw/wpa_supplicant                                 u:object_r:hal_wifi_supplicant_default_exec:s0
+ /(vendor|system/vendor)/bin/vndservicemanager                                 u:object_r:vndservicemanager_exec:s0
+@@ -125,5 +122,4 @@
+ /(vendor|odm|system/vendor)/etc/charger(/.*)?       u:object_r:batteryantiaging_cfg_file:s0
+ /(vendor|system/vendor|odm)/bin/hw/mfp-daemon   u:object_r:hal_fingerprint_default_exec:s0
+-/(vendor|system/vendor)/bin/general_service64           u:object_r:minidump64_exec:s0
+ /(vendor|system/vendor)/bin/nvram_agent_binder                                     u:object_r:mtk_hal_nvramagent_exec:s0
+ /(vendor|system/vendor)/bin/hw/camerahalserver                                              u:object_r:mtk_hal_camera_exec:s0
+@@ -170,4 +166,5 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.boot-service.mtk u:object_r:hal_bootctl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2@1\.0-service           u:object_r:mediacodec_exec:s0
++/(odm|vendor/odm)/bin/hw/vendor\.xiaomi\.hardware\.seaaudio-service           u:object_r:hal_seaaudio_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service          u:object_r:hal_light_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.0-service          u:object_r:hal_power_default_exec:s0
+@@ -187,6 +184,6 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.nxp\.hardware\.nfc@1\.1-service     u:object_r:hal_nfc_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.nxp\.hardware\.nfc@1\.2-service     u:object_r:hal_nfc_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|odm)/bin/hw/vendor\.novatek\.hardware\.visdisplaysrv-service u:object_r:hal_visdisplaysrv_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.automotive\.evs(.*)?          u:object_r:hal_evs_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas@1\.[0-2]-service            u:object_r:hal_cas_default_exec:s0
+@@ -230,9 +227,8 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.mediatek                  u:object_r:mtk_hal_audio_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.pq@2\.2-service u:object_r:mtk_hal_pq_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver@1\.0-service.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.micharge-service     u:object_r:hal_micharge_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.mimd@1\.0-service      u:object_r:hal_mimd_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.blackbox.service     u:object_r:hal_blackboximpl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.swap@1.0-service     u:object_r:hal_swap_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver@1\.0-service.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.input\.processor-service     u:object_r:hal_input_processor_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.power\.stats@1\.0-service   u:object_r:hal_power_stats_default_exec:s0
+@@ -248,8 +244,4 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.mmagent-service u:object_r:mtk_hal_mmagent_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.thp@1\.0-service u:object_r:mtk_hal_thp_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@1.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@2.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@3.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@4.0-service     u:object_r:hal_misys_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas@1\.[0-2]-service-lazy       u:object_r:hal_cas_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas-service\.example-lazy       u:object_r:hal_cas_default_exec:s0
+@@ -288,5 +280,4 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.thh@2\.0-service u:object_r:teei_hal_thh_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.tui@2\.0-service u:object_r:teei_hal_tui_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.mtkblackbox.service    u:object_r:hal_mtkblackboximpl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service-aidl\.example     u:object_r:hal_audio_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.automotive\.can@1\.0-service  u:object_r:hal_can_socketcan_exec:s0
+@@ -307,8 +298,7 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.capi@2\.0-service            u:object_r:teei_hal_capi_exec:s0
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`vendor_boot/vendor_ramdisk00_type1:vendor_property_contexts`**
+
+```diff
+--- a/vendor_ramdisk00_type1:vendor_property_contexts
++++ b/vendor_ramdisk00_type1:vendor_property_contexts
+@@ -909,4 +909,8 @@
+ # mm video
+ persist.vendor.video.vpp.json.broken          u:object_r:vendor_video_mi_prop:s0
++
++# MIUI ADD: Kernel_32bitTranslate
++ro.vendor.mi_fake_32bit_support                   u:object_r:vendor_mi_32bit_prop:s0
++
+ #line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -925,4 +929,14 @@
+ vendor.wallpaper.color.start          u:object_r:vendor_color_prop:s0
+ vendor.wallpaper.color.flag                u:object_r:vendor_color_prop:s0
++#line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
++#line 1 "vendor/xiaomi/proprietary/misys/hypsys/hypsys_vendor/common/default/sepolicy/common/modules_policy/property_contexts"
++# BSPLogProcessor
++vendor.minidump.is.valid     u:object_r:vendor_minidump64_prop:s0
++vendor.minidump.crash_reason u:object_r:vendor_minidump64_prop:s0
++vendor.blackbox.boot_index   u:object_r:vendor_minidump64_prop:s0
++vendor.ramdump.devpath       u:object_r:vendor_minidump64_prop:s0
++persist.vendor.hypsys_vendor.s3start_count  u:object_r:vendor_minidump64_prop:s0
++persist.vendor.stability.enable_dfd  u:object_r:vendor_persist_stability_enable_dfd:s0
+ #line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -969,7 +983,11 @@
+ #line 1 "vendor/xiaomi/proprietary/miface/impl/res/sepolicy/common/property_contexts"
+ 
+-vendor.miface.*         u:object_r:vendor_miface_prop:s0
+-ro.vendor.miface.*      u:object_r:vendor_miface_prop:s0
+-persist.vendor.miface.* u:object_r:vendor_miface_prop:s0
++vendor.miface.                  u:object_r:vendor_miface_prop:s0
++ro.vendor.miface.               u:object_r:vendor_miface_prop:s0
++persist.vendor.miface.          u:object_r:vendor_miface_prop:s0
++
++vendor.debug.miface.            u:object_r:vendor_miface_debug_prop:s0
++ro.vendor.debug.miface.         u:object_r:vendor_miface_debug_prop:s0
++persist.vendor.debug.miface.    u:object_r:vendor_miface_debug_prop:s0
+ #line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -983,4 +1001,10 @@
+ #line 1 "vendor/xiaomi/proprietary/mpayjoyca/aidl/default/sepolicy/property_contexts"
+ persist.vendor.sys.pay.payjoy              u:object_r:vendor_payment_security_prop:s0
++#line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
++#line 1 "vendor/nxp/opensource/keymaster/SNxxx/sepolicy/property_contexts"
++# NFC properties
++vendor.nfc.min_firmware     u:object_r:vendor_nfc_prop:s0
++vendor.strongbox.triggerhmac   u:object_r:vendor_strongbox_prop:s0
+ #line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -1231,4 +1255,6 @@
+ vendor.display.enable_fb_scaling         u:object_r:vendor_displayfeature_prop:s0
+ 
++ro.vendor.display.enable_unlock_insert_black_frame     u:object_r:vendor_displayfeature_prop:s0
++
+ ro.vendor.display.nature_mode.enable   u:object_r:vendor_displayfeature_prop:s0
+ 
+@@ -1409,4 +1435,12 @@
+ # property for frc support
+ ro.vendor.gpp.frc.support        u:object_r:vendor_displayfeature_prop:s0
++
++# property for game sr
++ro.vendor.xiaomi.sr.support        u:object_r:vendor_displayfeature_prop:s0
++
++# property for adaptivehdr2
++ro.vendor.display.adaptive_hdr2.enable    u:object_r:vendor_displayfeature_prop:s0
++#line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
+ #line 1 "vendor/xiaomi/proprietary/mpbe/sepolicy/common/property_contexts"
+ # mtk mpbe property
+@@ -1436,14 +1470,4 @@
+ #line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+-#line 1 "vendor/xiaomi/proprietary/minidump/sepolicy/property_contexts"
+-vendor.minidump.is.valid     u:object_r:vendor_minidump64_prop:s0
+-vendor.minidump.crash_reason u:object_r:vendor_minidump64_prop:s0
+-vendor.blackbox.boot_index   u:object_r:vendor_minidump64_prop:s0
+-#line 1 "out/out_hal/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`vendor_boot/vendor_ramdisk00_type1:vendor_service_contexts`**
+
+```diff
+--- a/vendor_ramdisk00_type1:vendor_service_contexts
++++ b/vendor_ramdisk00_type1:vendor_service_contexts
+@@ -122,5 +122,5 @@
+ vendor.mediatek.hardware.apmonitor.IApmService/default u:object_r:mtk_hal_apm_service:s0
+ vendor.mediatek.hardware.dplanner2.IDPlanner/default               u:object_r:mtk_hal_dplanner_service:s0
+-payjoy_access_service                                   u:object_r:payjoy_access_service:s0
++payjoy_access_service  u:object_r:payjoy_access_service:s0
+ vendor.mediatek.hardware.aee.IAee/AEE u:object_r:mtk_hal_aee_service:s0
+ vendor.mediatek.hardware.log.ILog/default                 u:object_r:mtk_hal_log_service:s0
+@@ -136,5 +136,8 @@
+ vendor.tms.tmsese_aidl.ITmsEse/default      u:object_r:tmsese_aidl_service:s0
+ vendor.xiaomi.hardware.aidlbgservice.IBGService/default           u:object_r:hal_aidlbgservice_service:s0
+-vendor.xiaomi.hardware.misys.common.IMiSysImpl/default       u:object_r:hal_misysimpl_service:s0
++vendor.xiaomi.hardware.misys.common.IMiSysImpl/default       u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default            u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.misys.common.IHypSysIntl/default      u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.mtkblackbox.IMtkblackboxImpl/default            u:object_r:hal_misys_vendor_service:s0
+ vendor.xiaomi.hardware.misys.core.IMiSysCore/default       u:object_r:hal_misyscore_service:s0
+ vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default        u:object_r:hal_mtdservice_service:s0
+@@ -150,6 +153,10 @@
+ vendor.xiaomi.hardware.mrm.IMiCertificate/default  u:object_r:hal_mrm_service:s0
+ vendor.xiaomi.hardware.mrm.IMrmRemoteAuth/default  u:object_r:hal_mrm_service:s0
++vendor.xiaomi.hardware.misauth.IMiSharedAuth/default  u:object_r:hal_mrm_service:s0
+ vendor.xiaomi.hardware.mikeybag.IMiKeyBagService/default       u:object_r:hal_mikeybag_service:s0
+ vendor.xiaomi.hardware.mpayjoyca.IPayjoyService/default        u:object_r:hal_mpayjoyca_service:s0
++android.hardware.security.keymint.IKeyMintDevice/strongbox      u:object_r:hal_keymint_service:s0
++android.hardware.security.sharedsecret.ISharedSecret/strongbox  u:object_r:hal_sharedsecret_service:s0
++android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox u:object_r:hal_keymint_service:s0
+ vendor.xiaomi.hardware.micharge.IMiCharge/default   u:object_r:hal_micharge_service:s0
+ vendor.xiaomi.hardware.batteryantiaging.IBatteryAntiAging/default   u:object_r:hal_batteryantiaging_service:s0
+@@ -164,12 +171,9 @@
+ vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default       u:object_r:vendor_hal_displayfeature_xiaomi_service:s0
+ vendor.xiaomi.hardware.display.mihwcextension.IMiHwcExtension/default       u:object_r:vendor_hal_hwcextension_xiaomi_service:s0
++vendor.xiaomi.hardware.framecapturemanager.IFrameCaptureManager/default     u:object_r:vendor_hal_framecapturemanager_xiaomi_service:s0
+ android.hardware.vibrator.IVibrator/vibratorfeature                          u:object_r:hal_vibrator_service:s0
+-vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default       u:object_r:hal_blackboximpl_service:s0
+ sla_management                                       u:object_r:sla_service:s0
+ vendor.xiaomi.cit.wifi.IWifiService/default  u:object_r:hal_cit_wifi_service:s0
+-vendor.xiaomi.hardware.mtkblackbox.IMtkblackboxImpl/default       u:object_r:hal_mtkblackboximpl_service:s0
+ vendor.novatek.hardware.visdisplaysrv.IVisdisplaysrv/default         u:object_r:hal_visdisplaysrv_service:s0
+ vendor.xiaomi.hardware.videoservice.IVideoService/default   u:object_r:hal_videoservice_service:s0
+-android.hardware.security.keymint.IKeyMintDevice/strongbox      u:object_r:hal_keymint_service:s0
+-android.hardware.security.sharedsecret.ISharedSecret/strongbox  u:object_r:hal_sharedsecret_service:s0
+-android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox u:object_r:hal_keymint_service:s0
++vendor.xiaomi.hardware.seaaudio.ISeaAudio/default                       u:object_r:hal_seaaudio_service:s0
+```
+
+**`vendor_boot/vendor_ramdisk01_recovery:vendor_file_contexts`**
+
+```diff
+--- a/vendor_ramdisk01_recovery:vendor_file_contexts
++++ b/vendor_ramdisk01_recovery:vendor_file_contexts
+@@ -14,5 +14,4 @@
+ /(vendor|system/vendor)/bin/bip_ap u:object_r:bip_ap_exec:s0
+ /(vendor|system/vendor)/bin/md_rfs u:object_r:md_rfs_exec:s0
+-/(vendor|system/vendor)/bin/hwinfo                        u:object_r:hwinfo_exec:s0
+ /(vendor|system/vendor)/bin/miwild u:object_r:miwild_exec:s0
+ /(vendor|system/vendor)/bin/minetd u:object_r:minetd_exec:s0
+@@ -47,5 +46,4 @@
+ /(vendor|system/vendor)/bin/wo_stroke                                                   u:object_r:wo_stroke_exec:s0
+ /(vendor|system/vendor)/bin/netdagent u:object_r:netdagent_exec:s0
+-/(vendor|system/vendor)/bin/mtkdump64                  u:object_r:mtkdump64_exec:s0
+ /(vendor|system/vendor)/bin/hw/hostapd                                        u:object_r:hal_wifi_hostapd_default_exec:s0
+ /(vendor|system/vendor)/bin/fuelgauged                                             u:object_r:fuelgauged_exec:s0
+@@ -58,5 +56,4 @@
+ /(vendor|system/vendor)/bin/pwrctl_cmd      u:object_r:pwrctl_cmd_exec:s0
+ /(vendor|system/vendor)/bin/aee_aedv64       u:object_r:aee_aedv_exec:s0
+-/(vendor|system/vendor)/bin/minidump64                  u:object_r:minidump64_exec:s0
+ /(vendor|system/vendor)/bin/gsm0710muxd                                            u:object_r:gsm0710muxd_exec:s0
+ /(vendor|system/vendor)/bin/agnss_proxy                                            u:object_r:agnss_proxy_exec:s0
+@@ -84,4 +81,5 @@
+ /(vendor|system/vendor)/bin/mtk_remotefsd      u:object_r:mtk_remotefsd_exec:s0
+ /(vendor|system/vendor)/bin/aee_aedv64_v2    u:object_r:aee_aedv_exec:s0
++/(vendor|system/vendor)/bin/hypsys_vendor    u:object_r:hal_misys_vendor_default_exec:s0
+ /(odm|vendor|system/vendor)/bin/mtd_mitee     u:object_r:hal_mtdservice_default_exec:s0
+ /(vendor|system/vendor)/bin/charge_logger       u:object_r:charge_logger_exec:s0
+@@ -114,5 +112,4 @@
+ /(vendor|system/vendor)/app/mcRegistry(/.*)?                       u:object_r:mobicore_vendor_file:s0
+ /(odm|vendor/odm|system/vendor)/bin/payjoyca     u:object_r:hal_mpayjoyca_default_exec:s0
+-/(vendor|system/vendor)/bin/monitor_ee_crash           u:object_r:monitor_ee_crash_exec:s0
+ /(vendor|system/vendor)/bin/hw/wpa_supplicant                                 u:object_r:hal_wifi_supplicant_default_exec:s0
+ /(vendor|system/vendor)/bin/vndservicemanager                                 u:object_r:vndservicemanager_exec:s0
+@@ -125,5 +122,4 @@
+ /(vendor|odm|system/vendor)/etc/charger(/.*)?       u:object_r:batteryantiaging_cfg_file:s0
+ /(vendor|system/vendor|odm)/bin/hw/mfp-daemon   u:object_r:hal_fingerprint_default_exec:s0
+-/(vendor|system/vendor)/bin/general_service64           u:object_r:minidump64_exec:s0
+ /(vendor|system/vendor)/bin/nvram_agent_binder                                     u:object_r:mtk_hal_nvramagent_exec:s0
+ /(vendor|system/vendor)/bin/hw/camerahalserver                                              u:object_r:mtk_hal_camera_exec:s0
+@@ -167,4 +163,5 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.boot-service.mtk u:object_r:hal_bootctl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.dolby\.media\.c2@1\.0-service           u:object_r:mediacodec_exec:s0
++/(odm|vendor/odm)/bin/hw/vendor\.xiaomi\.hardware\.seaaudio-service           u:object_r:hal_seaaudio_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service          u:object_r:hal_light_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.power@1\.0-service          u:object_r:hal_power_default_exec:s0
+@@ -183,6 +180,6 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.nxp\.hardware\.nfc@1\.1-service     u:object_r:hal_nfc_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.nxp\.hardware\.nfc@1\.2-service     u:object_r:hal_nfc_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|odm)/bin/hw/vendor\.novatek\.hardware\.visdisplaysrv-service u:object_r:hal_visdisplaysrv_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver-service\.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.automotive\.evs(.*)?          u:object_r:hal_evs_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas@1\.[0-2]-service            u:object_r:hal_cas_default_exec:s0
+@@ -226,9 +223,8 @@
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.mediatek                  u:object_r:mtk_hal_audio_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.pq@2\.2-service u:object_r:mtk_hal_pq_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver@1\.0-service.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.micharge-service     u:object_r:hal_micharge_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.mimd@1\.0-service      u:object_r:hal_mimd_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.blackbox.service     u:object_r:hal_blackboximpl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.swap@1.0-service     u:object_r:hal_swap_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/android\.hardware\.weaver@1\.0-service.nxp          u:object_r:hal_weaver_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.input\.processor-service     u:object_r:hal_input_processor_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.power\.stats@1\.0-service   u:object_r:hal_power_stats_default_exec:s0
+@@ -244,8 +240,4 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.mmagent-service u:object_r:mtk_hal_mmagent_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.mediatek\.hardware\.thp@1\.0-service u:object_r:mtk_hal_thp_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@1.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@2.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@3.0-service     u:object_r:hal_misys_default_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.misys@4.0-service     u:object_r:hal_misys_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas@1\.[0-2]-service-lazy       u:object_r:hal_cas_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.cas-service\.example-lazy       u:object_r:hal_cas_default_exec:s0
+@@ -284,5 +276,4 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.thh@2\.0-service u:object_r:teei_hal_thh_exec:s0
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.tui@2\.0-service u:object_r:teei_hal_tui_exec:s0
+-/(vendor|system/vendor)/bin/hw/vendor.xiaomi.hardware.mtkblackbox.service    u:object_r:hal_mtkblackboximpl_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service-aidl\.example     u:object_r:hal_audio_default_exec:s0
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.automotive\.can@1\.0-service  u:object_r:hal_can_socketcan_exec:s0
+@@ -303,8 +294,7 @@
+ /(vendor|system/vendor)/bin/hw/vendor\.microtrust\.hardware\.capi@2\.0-service            u:object_r:teei_hal_capi_exec:s0
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`vendor_boot/vendor_ramdisk01_recovery:vendor_property_contexts`**
+
+```diff
+--- a/vendor_ramdisk01_recovery:vendor_property_contexts
++++ b/vendor_ramdisk01_recovery:vendor_property_contexts
+@@ -909,4 +909,8 @@
+ # mm video
+ persist.vendor.video.vpp.json.broken          u:object_r:vendor_video_mi_prop:s0
++
++# MIUI ADD: Kernel_32bitTranslate
++ro.vendor.mi_fake_32bit_support                   u:object_r:vendor_mi_32bit_prop:s0
++
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -925,4 +929,14 @@
+ vendor.wallpaper.color.start          u:object_r:vendor_color_prop:s0
+ vendor.wallpaper.color.flag                u:object_r:vendor_color_prop:s0
++#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
++#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/xiaomi/proprietary/misys/hypsys/hypsys_vendor/common/default/sepolicy/common/modules_policy/property_contexts"
++# BSPLogProcessor
++vendor.minidump.is.valid     u:object_r:vendor_minidump64_prop:s0
++vendor.minidump.crash_reason u:object_r:vendor_minidump64_prop:s0
++vendor.blackbox.boot_index   u:object_r:vendor_minidump64_prop:s0
++vendor.ramdump.devpath       u:object_r:vendor_minidump64_prop:s0
++persist.vendor.hypsys_vendor.s3start_count  u:object_r:vendor_minidump64_prop:s0
++persist.vendor.stability.enable_dfd  u:object_r:vendor_persist_stability_enable_dfd:s0
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -963,7 +977,11 @@
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/xiaomi/proprietary/miface/impl/res/sepolicy/common/property_contexts"
+ 
+-vendor.miface.*         u:object_r:vendor_miface_prop:s0
+-ro.vendor.miface.*      u:object_r:vendor_miface_prop:s0
+-persist.vendor.miface.* u:object_r:vendor_miface_prop:s0
++vendor.miface.                  u:object_r:vendor_miface_prop:s0
++ro.vendor.miface.               u:object_r:vendor_miface_prop:s0
++persist.vendor.miface.          u:object_r:vendor_miface_prop:s0
++
++vendor.debug.miface.            u:object_r:vendor_miface_debug_prop:s0
++ro.vendor.debug.miface.         u:object_r:vendor_miface_debug_prop:s0
++persist.vendor.debug.miface.    u:object_r:vendor_miface_debug_prop:s0
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -977,4 +995,10 @@
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/xiaomi/proprietary/mpayjoyca/aidl/default/sepolicy/property_contexts"
+ persist.vendor.sys.pay.payjoy              u:object_r:vendor_payment_security_prop:s0
++#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
++#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/nxp/opensource/keymaster/SNxxx/sepolicy/property_contexts"
++# NFC properties
++vendor.nfc.min_firmware     u:object_r:vendor_nfc_prop:s0
++vendor.strongbox.triggerhmac   u:object_r:vendor_strongbox_prop:s0
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+@@ -1225,4 +1249,6 @@
+ vendor.display.enable_fb_scaling         u:object_r:vendor_displayfeature_prop:s0
+ 
++ro.vendor.display.enable_unlock_insert_black_frame     u:object_r:vendor_displayfeature_prop:s0
++
+ ro.vendor.display.nature_mode.enable   u:object_r:vendor_displayfeature_prop:s0
+ 
+@@ -1403,4 +1429,12 @@
+ # property for frc support
+ ro.vendor.gpp.frc.support        u:object_r:vendor_displayfeature_prop:s0
++
++# property for game sr
++ro.vendor.xiaomi.sr.support        u:object_r:vendor_displayfeature_prop:s0
++
++# property for adaptivehdr2
++ro.vendor.display.adaptive_hdr2.enable    u:object_r:vendor_displayfeature_prop:s0
++#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
++
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/xiaomi/proprietary/mpbe/sepolicy/common/property_contexts"
+ # mtk mpbe property
+@@ -1430,14 +1464,4 @@
+ #line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+ 
+-#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/namespace_checked/vendor/xiaomi/proprietary/minidump/sepolicy/property_contexts"
+-vendor.minidump.is.valid     u:object_r:vendor_minidump64_prop:s0
+-vendor.minidump.crash_reason u:object_r:vendor_minidump64_prop:s0
+-vendor.blackbox.boot_index   u:object_r:vendor_minidump64_prop:s0
+-#line 1 "out/out_vext/soong/.intermediates/system/sepolicy/contexts/vendor_property_contexts/android_common/gen/newline"
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`vendor_boot/vendor_ramdisk01_recovery:vendor_service_contexts`**
+
+```diff
+--- a/vendor_ramdisk01_recovery:vendor_service_contexts
++++ b/vendor_ramdisk01_recovery:vendor_service_contexts
+@@ -122,5 +122,5 @@
+ vendor.mediatek.hardware.apmonitor.IApmService/default u:object_r:mtk_hal_apm_service:s0
+ vendor.mediatek.hardware.dplanner2.IDPlanner/default               u:object_r:mtk_hal_dplanner_service:s0
+-payjoy_access_service                                   u:object_r:payjoy_access_service:s0
++payjoy_access_service  u:object_r:payjoy_access_service:s0
+ vendor.mediatek.hardware.aee.IAee/AEE u:object_r:mtk_hal_aee_service:s0
+ vendor.mediatek.hardware.log.ILog/default                 u:object_r:mtk_hal_log_service:s0
+@@ -136,5 +136,8 @@
+ vendor.tms.tmsese_aidl.ITmsEse/default      u:object_r:tmsese_aidl_service:s0
+ vendor.xiaomi.hardware.aidlbgservice.IBGService/default           u:object_r:hal_aidlbgservice_service:s0
+-vendor.xiaomi.hardware.misys.common.IMiSysImpl/default       u:object_r:hal_misysimpl_service:s0
++vendor.xiaomi.hardware.misys.common.IMiSysImpl/default       u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default            u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.misys.common.IHypSysIntl/default      u:object_r:hal_misys_vendor_service:s0
++vendor.xiaomi.hardware.mtkblackbox.IMtkblackboxImpl/default            u:object_r:hal_misys_vendor_service:s0
+ vendor.xiaomi.hardware.misys.core.IMiSysCore/default       u:object_r:hal_misyscore_service:s0
+ vendor.xiaomi.hardware.aidl.mtdservice.IMTService/default        u:object_r:hal_mtdservice_service:s0
+@@ -146,6 +149,10 @@
+ vendor.xiaomi.hardware.mrm.IMiCertificate/default  u:object_r:hal_mrm_service:s0
+ vendor.xiaomi.hardware.mrm.IMrmRemoteAuth/default  u:object_r:hal_mrm_service:s0
++vendor.xiaomi.hardware.misauth.IMiSharedAuth/default  u:object_r:hal_mrm_service:s0
+ vendor.xiaomi.hardware.mikeybag.IMiKeyBagService/default       u:object_r:hal_mikeybag_service:s0
+ vendor.xiaomi.hardware.mpayjoyca.IPayjoyService/default        u:object_r:hal_mpayjoyca_service:s0
++android.hardware.security.keymint.IKeyMintDevice/strongbox      u:object_r:hal_keymint_service:s0
++android.hardware.security.sharedsecret.ISharedSecret/strongbox  u:object_r:hal_sharedsecret_service:s0
++android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox u:object_r:hal_keymint_service:s0
+ vendor.xiaomi.hardware.micharge.IMiCharge/default   u:object_r:hal_micharge_service:s0
+ vendor.xiaomi.hardware.batteryantiaging.IBatteryAntiAging/default   u:object_r:hal_batteryantiaging_service:s0
+@@ -160,12 +167,9 @@
+ vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default       u:object_r:vendor_hal_displayfeature_xiaomi_service:s0
+ vendor.xiaomi.hardware.display.mihwcextension.IMiHwcExtension/default       u:object_r:vendor_hal_hwcextension_xiaomi_service:s0
++vendor.xiaomi.hardware.framecapturemanager.IFrameCaptureManager/default     u:object_r:vendor_hal_framecapturemanager_xiaomi_service:s0
+ android.hardware.vibrator.IVibrator/vibratorfeature                          u:object_r:hal_vibrator_service:s0
+-vendor.xiaomi.hardware.blackbox.IBlackboxImpl/default       u:object_r:hal_blackboximpl_service:s0
+ sla_management                                       u:object_r:sla_service:s0
+ vendor.xiaomi.cit.wifi.IWifiService/default  u:object_r:hal_cit_wifi_service:s0
+-vendor.xiaomi.hardware.mtkblackbox.IMtkblackboxImpl/default       u:object_r:hal_mtkblackboximpl_service:s0
+ vendor.novatek.hardware.visdisplaysrv.IVisdisplaysrv/default         u:object_r:hal_visdisplaysrv_service:s0
+ vendor.xiaomi.hardware.videoservice.IVideoService/default   u:object_r:hal_videoservice_service:s0
+-android.hardware.security.keymint.IKeyMintDevice/strongbox      u:object_r:hal_keymint_service:s0
+-android.hardware.security.sharedsecret.ISharedSecret/strongbox  u:object_r:hal_sharedsecret_service:s0
+-android.hardware.security.keymint.IRemotelyProvisionedComponent/strongbox u:object_r:hal_keymint_service:s0
++vendor.xiaomi.hardware.seaaudio.ISeaAudio/default                       u:object_r:hal_seaaudio_service:s0
+```
+
+</details>
+
+- **`dtbo_0`**: unchanged
+- **`vendor_boot_dtb_0`**: changed (390.8 KiB -> 390.8 KiB; +0 / -0 nodes, 2 property deltas; subsystems: battery, cpu_pmu)
+
+<details>
+<summary>DTS unified diff for vendor_boot_dtb_0</summary>
+
+```diff
+--- a/vendor_boot_dtb_0.dts
++++ b/vendor_boot_dtb_0.dts
+@@ -2823,5 +2823,5 @@
+ 				boot-mode = <0x22>;
+ 				chg-name = "primary_chg";
+-				chg-tmr = <0x0a>;
++				chg-tmr = <0x0f>;
+ 				chg-tmr-en;
+ 				compatible = "mediatek,mt6375-chg";
+@@ -4632,5 +4632,5 @@
+ 
+ 	pmu-a715 {
+-		compatible = "arm,armv8-pmuv3";
++		compatible = "arm,cortex-a710-pmu";
+ 		interrupt-parent = <0x01>;
+ 		interrupts = <0x01 0x07 0x04 0x31>;
+```
+
+</details>
+
+## Fastboot Images & Dynamic `super` Layout
+
+<details>
+<summary>Fastboot image deltas (41 total: 41 modified, 0 added, 0 removed)</summary>
+
+| File | Status | Old Size | New Size | Delta | New SHA-256 (prefix) | Banners / Notes |
+|---|---|---:|---:|---:|---|---|
+| `images/PGPT_UFS` | changed | 20.0 KiB | 20.0 KiB | 0 B | `06fe923dde7b` | - |
+| `images/apusys.img` | changed | 1.77 MiB | 1.77 MiB | 0 B | `69835ac2af26` | - |
+| `images/audio_dsp.img` | changed | 7.38 MiB | 7.37 MiB | -10.0 KiB | `6428b400b709` | - |
+| `images/boot.img` | changed | 64.00 MiB | 64.00 MiB | 0 B | `178976400b72` | - |
+| `images/ccu.img` | changed | 99.9 KiB | 99.9 KiB | 0 B | `5af6f7622918` | - |
+| `images/connsys_bt.img` | changed | 736.5 KiB | 736.5 KiB | 0 B | `83bbe592baf9` | - |
+| `images/connsys_gnss.img` | changed | 515.3 KiB | 515.3 KiB | 0 B | `8e7d8d9365b1` | - |
+| `images/connsys_wifi.img` | changed | 1.54 MiB | 1.54 MiB | 0 B | `4f3872fbe19b` | - |
+| `images/countrycode.img` | changed | 1.00 MiB | 1.00 MiB | 0 B | `d2ea5d7c4cf7` | - |
+| `images/crclist.txt` | changed | 580 B | 580 B | 0 B | `ad9ca851f8de` | - |
+| `images/download_agent/DA_BR.bin` | changed | 1.16 MiB | 1.18 MiB | +23.2 KiB | `8a3ea1c154fa` | - |
+| `images/download_agent/flash.xml` | changed | 396 B | 491 B | +95 B | `c45efc7ef372` | - |
+| `images/download_agent/flash.xsd` | changed | 715 B | 833 B | +118 B | `fed084825c58` | - |
+| `images/dpm.img` | changed | 629.6 KiB | 629.6 KiB | 0 B | `680006f3d637` | - |
+| `images/dtbo.img` | changed | 8.00 MiB | 8.00 MiB | 0 B | `8032de8230ef` | - |
+| `images/efuse.img` | changed | 4.7 KiB | 4.7 KiB | 0 B | `0207d6e3a57a` | - |
+| `images/gpueb.img` | changed | 611.5 KiB | 611.5 KiB | 0 B | `ecf0b4d061a5` | - |
+| `images/gz.img` | changed | 3.70 MiB | 3.70 MiB | 0 B | `8af2bdcea332` | - |
+| `images/init_boot.img` | changed | 8.00 MiB | 8.00 MiB | 0 B | `5b43612c48ef` | - |
+| `images/lk.img` | changed | 3.49 MiB | 3.51 MiB | +24.7 KiB | `03c6740c221f` | `b2e4d4181_202504281356` -> `84c6ff760_202601071216` |
+| `images/logo.bin` | changed | 3.31 MiB | 3.31 MiB | 0 B | `554ad81e4609` | - |
+| `images/mcf_ota.img` | changed | 32.00 MiB | 31.98 MiB | -16.0 KiB | `444cde0cdd7e` | - |
+| `images/mcupm.img` | changed | 724.6 KiB | 724.6 KiB | 0 B | `52263cb1b373` | - |
+| `images/modem.img` | changed | 87.23 MiB | 87.30 MiB | +76.5 KiB | `5539c6d58071` | `MOLY.NR17.R1.MP3.TC8.PR3.SP.V1.P63`, `MOLY.NR17.R1.MP3.TC8.PR3.SP.V1.P63_2025` -> `MOLY.NR17.R1.MP3.TC8.PR3.SP.V2.P35`, `MOLY.NR17.R1.MP3.TC8.PR3.SP.V2.P35_2026` |
+| `images/mvpu_algo.img` | changed | 58.1 KiB | 58.1 KiB | 0 B | `445a2e5d390d` | - |
+| `images/pi_img.img` | changed | 77.6 KiB | 77.6 KiB | 0 B | `233b512412b9` | - |
+| `images/preloader_degas.bin` | changed | 732.0 KiB | 732.9 KiB | +920 B | `32b6792997d8` | `20250428-135621` -> `20260107-121632` |
+| `images/scatter_checksum.xml` | changed | 2.5 KiB | 2.5 KiB | -1 B | `2545f8d9ae99` | - |
+| `images/scp.img` | changed | 3.14 MiB | 3.19 MiB | +48.0 KiB | `09283ef1da86` | - |
+| `images/sparsecrclist.txt` | changed | 726 B | 760 B | +34 B | `e4197ca58f57` | - |
+| `images/spmfw.img` | changed | 21.0 KiB | 21.0 KiB | 0 B | `977a2579d3ba` | - |
+| `images/sspm.img` | changed | 742.8 KiB | 742.8 KiB | 0 B | `e0669146e42d` | - |
+| `images/super.img` | changed | 7.61 GiB | 8.10 GiB | +498.55 MiB | `11fd99fc4f4d` | - |
+| `images/tee.img` | changed | 4.13 MiB | 4.13 MiB | +4.5 KiB | `2f70cec63eae` | - |
+| `images/userdata.img` | changed | 5.83 MiB | 5.83 MiB | 0 B | `9f2b6efbb4cd` | - |
+| `images/vbmeta.img` | changed | 8.0 KiB | 12.0 KiB | +4.0 KiB | `3b7b206a493c` | - |
+| `images/vbmeta_system.img` | changed | 4.0 KiB | 4.0 KiB | 0 B | `35edd686d29b` | - |
+| `images/vbmeta_vendor.img` | changed | 4.0 KiB | 4.0 KiB | 0 B | `f6a5710a3591` | - |
+| `images/vcp.img` | changed | 1.84 MiB | 1.84 MiB | 0 B | `bb2be5e406c4` | - |
+| `images/vendor_boot.img` | changed | 64.00 MiB | 64.00 MiB | 0 B | `bf40f8a21244` | - |
+| `misc.txt` | changed | 161 B | 161 B | 0 B | `5f15df07ab5f` | - |
+
+</details>
+
+<details>
+<summary>Flashing script & scatter changes (2 script(s), 0 scatter entry(s))</summary>
+
+**`crclist.txt`**
+
+```diff
+--- a/crclist.txt
++++ b/crclist.txt
+@@ -1,29 +1,29 @@
+ CRC-LIST
+-vendor_boot_a 0x86a96148
+-init_boot_a 0xbe5883e3
+-mcupm_a 0xdb05110d
+-mcf_ota_a 0x58dd59da
+-gz_a 0x508c36b8
+-spmfw_a 0x476dfa10
+-mvpu_algo_a 0xa8f1aad4
+-pi_img_a 0x1f87d749
+-connsys_bt_a 0xee322138
+-connsys_gnss_a 0x2e3caff9
+-vbmeta_vendor_a 0x8e469191
+-connsys_wifi_a 0x511644cc
+-preloader2 0x3fed3a54
+-dtbo_a 0xa50c8abd
+-gpueb_a 0x639e9045
+-vbmeta_a 0x7c9a3a7e
+-scp_a 0x13c44bb6
+-boot_a 0x2381b6cf
+-preloader1 0x3fed3a54
+-lk_a 0x27254a18
+-ccu_a 0xcac88445
+-vcp_a 0x9995ff3f
+-apusys_a 0x1d6569a
+-dpm_a 0x5fe4bddf
+-sspm_a 0xd66c1c18
+-tee_a 0x52663d23
+-vbmeta_system_a 0xef81466a
+-logo_a 0x91f16047
++vendor_boot_a 0xdf57950b
++init_boot_a 0xa4f15eaf
++mcupm_a 0x516f6464
++mcf_ota_a 0x40f84d94
++gz_a 0x371c3925
++spmfw_a 0x3d1de3da
++mvpu_algo_a 0xc300c883
++pi_img_a 0xfcc49fbd
++connsys_bt_a 0xac4a9491
++connsys_gnss_a 0x429728a1
++vbmeta_vendor_a 0x99f9773d
++connsys_wifi_a 0xc0712553
++preloader2 0xc6e24cba
++dtbo_a 0x61aea0c
++gpueb_a 0x5803772e
++vbmeta_a 0x71270b58
++scp_a 0xa4409888
++boot_a 0xf9ee809a
++preloader1 0xc6e24cba
++lk_a 0x471d1337
++ccu_a 0x9c3c826a
++vcp_a 0x3075f081
++apusys_a 0x8d682484
++dpm_a 0x6a0c4e0c
++sspm_a 0xd4a7da4a
++tee_a 0xa1d2e0fa
++vbmeta_system_a 0xa5762b98
++logo_a 0x45a9d7b7
+```
+
+**`sparsecrclist.txt`**
+
+```diff
+--- a/sparsecrclist.txt
++++ b/sparsecrclist.txt
+@@ -1,3 +1,3 @@
+ SPARSECRC-LIST
+-super 62 0x402365d3 0x5dfa17c1 0x9991ba9b 0xacdc310a 0x558077f4 0xaff411c1 0x410eb2b7 0x5af1c3ff 0x3255198f 0x68d2bdb1 0x9c043593 0x11542d12 0xff362fcc 0x59592c1b 0x94914ee8 0xf469f6a6 0x67b721f 0x142a1d62 0x8d4e506f 0x869f1cdc 0xc7e26f63 0x723acdfa 0xd210f983 0xd3e57fe6 0x9e65ccda 0x7bccb35b 0x30b665b1 0x8a221ccd 0xfb4f6615 0x2b74642f 0x39491375 0x44f17a3 0x10f6f0d2 0xdc3c3358 0xff4f12e3 0xb0ba34fd 0x5b9b102a 0xc260acc9 0x5ec8b984 0xac606492 0x9d217bc4 0x3ef7eb19 0xe59cdfd6 0xb8b655e8 0x2d4354cf 0xae2b6f89 0xf8503197 0xbd460f8f 0xc0a98a9c 0x16aeda8c 0x448ddc4e 0xa5528099 0x12918657 0xf81e8991 0xec64ecaa 0x3416aded 0x2e61ae7c 0xa161b051 0x53f7a1e1 0x54acef1e 0x7efc0def 0xc19ae929
+-userdata 1 0x678d9f17
++super 65 0xf9fd2877 0x929b20d8 0x3b24c70a 0x30eac839 0xefa94e06 0xa981c9e6 0xbaadbff9 0xae646ad5 0x7601c1ba 0xa4d485e5 0xe7b1f0e9 0xa9a78539 0x6a001bfd 0xfee93a1b 0xf82aadb8 0x6dd26028 0x3bd01fc2 0xd9a5a577 0x4ca3f75a 0xde8888e8 0x6b12f7fc 0xf6aa6e62 0xa4baa723 0xf8240e8f 0x18002139 0x15908179 0x8dc041fb 0x3ab55210 0x99b2ed79 0x33dadcc9 0xcdf83a6d 0x211e7ac8 0x544a9da7 0x16272031 0x33ec387f 0x48c20bfb 0xaabad613 0x5f9f4608 0xae6b1fbd 0x1f197a14 0xde07345f 0x1e7ba58e 0x66025a69 0x49fcd26a 0x88e4f583 0x7b22bc18 0x1dcbf351 0xf2e76660 0x6b2da3c0 0x2c8fe7f 0x4439174c 0xc439876e 0x142d131b 0x202657f9 0x16acda6e 0xd9569ddc 0x41044581 0x98e657ea 0xbc7193ea 0x870c29c7 0xf67e2526 0xb99c619b 0x4660c4dd 0x27b3182c 0xcc95c97a
++userdata 1 0xf7bf81dc
+```
+
+
+</details>
+
+| Dynamic Partition | Group | Status | Old Size | New Size | Delta | Files (Old -> New) |
+|---|---|---|---:|---:|---:|---:|
+| `mi_ext` | `main_a` | resized | 756.37 MiB | 791.99 MiB | +35.62 MiB | 189 -> 268 |
+| `odm` | `main_a` | resized | 885.24 MiB | 895.46 MiB | +10.22 MiB | 1166 -> 1181 |
+| `odm_dlkm` | `main_a` | unchanged | 340.0 KiB | 340.0 KiB | 0 B | 5 -> 5 |
+| `product` | `main_a` | resized | 2.97 GiB | 3.17 GiB | +206.91 MiB | 1679 -> 1838 |
+| `system` | `main_a` | resized | 782.83 MiB | 832.29 MiB | +49.46 MiB | 4011 -> 4137 |
+| `system_dlkm` | `main_a` | resized | 7.10 MiB | 7.12 MiB | +24.0 KiB | 71 -> 71 |
+| `system_ext` | `main_a` | resized | 692.80 MiB | 880.83 MiB | +188.04 MiB | 2377 -> 2698 |
+| `vendor` | `main_a` | resized | 1.59 GiB | 1.60 GiB | +9.70 MiB | 6041 -> 6055 |
+| `vendor_dlkm` | `main_a` | resized | 17.13 MiB | 17.20 MiB | +68.0 KiB | 250 -> 253 |
+
+## System Properties (`*.prop`)
+
+| Partition | Key | Change | From | To |
+|---|---|---|---|---|
+| `mi_ext` | `ro.build.version.smr_baseversion` | removed | `OS2.0.6.0.VNEMIDC` | - |
+| `mi_ext` | `ro.config.payjoy_enable` | added | - | `true` |
+| `mi_ext` | `ro.mi.os.custfeatureresolve` | added | - | `true` |
+| `mi_ext` | `ro.mi.os.flavor` | removed | `phone` | - |
+| `mi_ext` | `ro.mi.os.version.code` | changed | `2` | `3` |
+| `mi_ext` | `ro.mi.os.version.incremental` | changed | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `mi_ext` | `ro.mi.os.version.name` | changed | `OS2.0` | `OS3.0` |
+| `mi_ext` | `ro.vendor.imeisv` | changed | `07` | `14` |
+| `odm` | `debug.sf.default_idle_timer_ms` | added | - | `1100` |
+| `odm` | `persist.sys.dng.addjpeg.enable` | added | - | `0` |
+| `odm` | `persist.sys.smartpower.display_camera_for_mid_to_low_end_devices_enable` | added | - | `true` |
+| `odm` | `persist.vendor.sensor.onetrack` | added | - | `true` |
+| `odm` | `ro.miui.minet.ftun` | added | - | `100` |
+| `odm` | `ro.product.camera.livephoto.support` | added | - | `3` |
+| `odm` | `ro.vendor.audio.seaaudio.model` | added | - | `true` |
+| `odm` | `ro.vendor.seaaudio.model` | added | - | `/odm/etc/TcnRecordmodel_6897_w8a16pcq_np7_0_4_nhwc.minn` |
+| `product` | `bluetooth.profile.map.server.enabled` | added | - | `true` |
+| `product` | `debug.extractor.ignore_version` | added | - | `true` |
+| `product` | `persist.miui.launcher.wmark` | added | - | `10` |
+| `product` | `persist.miui.miperf.enable` | changed | `true` | `false` |
+| `product` | `persist.miui.slide.wmark` | added | - | `60` |
+| `product` | `persist.sys.computility.cpulevel` | added | - | `4` |
+| `product` | `persist.sys.computility.gpulevel` | added | - | `4` |
+| `product` | `persist.sys.computility.version` | added | - | `2025` |
+| `product` | `persist.sys.dynamicbuffer.max_adjust_num` | added | - | `1` |
+| `product` | `persist.sys.first.frame.accelerates` | added | - | `true` |
+| `product` | `persist.sys.hwui.enable_texture_optimize` | added | - | `true` |
+| `product` | `persist.sys.hyper_transition_v` | added | - | `2` |
+| `product` | `persist.sys.launch_response_optimization.enable` | added | - | `true` |
+| `product` | `persist.sys.mdlog_dumpback` | removed | `2` | - |
+| `product` | `persist.sys.mi.prerender` | added | - | `true` |
+| `product` | `persist.sys.miui.unfairMemory.enable` | added | - | `true` |
+| `product` | `persist.sys.mmms.throttled.thread` | changed | `8448` | `6400` |
+| `product` | `persist.sys.offlinelog.bootlog` | added | - | `true` |
+| `product` | `persist.sys.perf_turbo_type` | added | - | `19` |
+| `product` | `persist.sys.spc.process.tracker.enable` | added | - | `true` |
+| `product` | `persist.sys.stability.PrereadEnable` | added | - | `false` |
+| `product` | `persist.sys.turbosched.home_boost` | added | - | `true` |
+| `product` | `persist.vendor.adapt.sampler` | removed | `true` | - |
+| `product` | `persist.vendor.bt.a2dp.samplerate` | removed | `true` | - |
+| `product` | `persist.vendor.mdlog.max_dump_file_count` | removed | `10,*.muxz,*.bin` | - |
+| `product` | `persist.vendor.mdlog.need_dump` | removed | `1` | - |
+| `product` | `ro.appsearch.feature.enable_isolated_storage` | added | - | `""` |
+| `product` | `ro.com.google.gmsversion` | changed | `15_202411` | `16_202510_FRC` |
+| `product` | `ro.config.notification_sound` | added | - | `unknown` |
+| `product` | `ro.config.ringtone` | added | - | `unknown` |
+| `product` | `ro.crypto.metadata_init_delete_all_keys.enabled` | added | - | `false` |
+| `product` | `ro.product.ab_ota_partitions` | changed | `boot,product,system,system_ext,vendor` | `init_boot,product,system,system_ext,vendor` |
+| `product` | `ro.product.build.version.release` | changed | `15` | `16` |
+| `product` | `ro.product.build.version.release_or_codename` | changed | `15` | `16` |
+| `product` | `ro.product.build.version.sdk` | changed | `35` | `36` |
+| `product` | `ro.product.build.version.sdk_full` | added | - | `36.0` |
+| `product` | `ro.product.page_size` | added | - | `4096` |
+| `product` | `ro.product.product.cert` | removed | `""` | - |
+| `product` | `ro.product.product.manufacturer` | changed | `Xiaomi` | `unknown` |
+| `product` | `ro.product.product.marketname` | removed | `""` | - |
+| `product` | `ro.product.product.name` | changed | `degas` | `miproduct_degas` |
+| `product` | `ro.vendor.audio.active.detection` | added | - | `2` |
+| `product` | `screen.time.manage.multi.app` | added | - | `true` |
+| `product` | `vendor.boostfwk.frameprefetcher` | added | - | `0` |
+| `system` | `bluetooth.device_id.vendor_id` | added | - | `0x038F` |
+| `system` | `dalvik.vm.madvise.artfile.size` | removed | `4294967295` | - |
+| `system` | `dalvik.vm.ps-min-first-save-ms` | changed | `8000` | `150000` |
+| `system` | `debug.sf.enable_transaction_tracing` | removed | `false` | - |
+| `system` | `persist.hyper.barfollow_anim` | added | - | `true` |
+| `system` | `persist.mtk_telecom_max_ringingcall_number` | added | - | `1` |
+| `system` | `persist.sys.gps.selfRecovery` | added | - | `3` |
+| `system` | `persist.sys.mdlog_dumpback` | added | - | `2` |
+| `system` | `persist.vendor.mdlog.max_dump_file_count` | added | - | `10,*.muxz,*.bin` |
+| `system` | `persist.vendor.mdlog.need_dump` | added | - | `1` |
+| `system` | `persist.vendor.mtk_rtt_support` | added | - | `1` |
+| `system` | `persist.vendor.pms_removable` | added | - | `1` |
+| `system` | `ro.audio.flinger_standbytime_ms` | changed | `1000` | `2000` |
+| `system` | `ro.build.backported_fixes.alias_bitset.long_list` | added | - | `18` |
+| `system` | `ro.build.version.known_codenames` | changed | `Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream` | `Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava` |
+| `system` | `ro.build.version.release` | changed | `15` | `16` |
+| `system` | `ro.build.version.release_or_codename` | changed | `15` | `16` |
+| `system` | `ro.build.version.release_or_preview_display` | changed | `15` | `16` |
+| `system` | `ro.build.version.sdk` | changed | `35` | `36` |
+| `system` | `ro.build.version.sdk_full` | added | - | `36.0` |
+| `system` | `ro.build.version.security_patch` | changed | `2025-04-01` | `2026-01-01` |
+| `system` | `ro.build.version.trunk` | changed | `15` | `16` |
+| `system` | `ro.cp_system_other_odex` | added | - | `1` |
+| `system` | `ro.llndk.api_level` | added | - | `202504` |
+| `system` | `ro.logd.auditd.events` | removed | `false` | - |
+| `system` | `ro.logd.auditd.main` | removed | `false` | - |
+| `system` | `ro.mediatek.version.branch` | changed | `alps-mp-v0.mssi1.tc8sp2` | `alps-mp-b0.mssi1.tc8sp2` |
+| `system` | `ro.mediatek.version.release` | changed | `alps-mp-v0.mp1.tc8sp2-V1` | `alps-mp-b0.mp1.tc8sp2-V1` |
+| `system` | `ro.miui.allow_app_playbackcapture` | added | - | `true` |
+| `system` | `ro.miui.support_audiorecord_compress` | added | - | `true` |
+| `system` | `ro.miui.support_submix_multichannel` | added | - | `true` |
+| `system` | `ro.system.build.version.release` | changed | `15` | `16` |
+| `system` | `ro.system.build.version.release_or_codename` | changed | `15` | `16` |
+| `system` | `ro.system.build.version.sdk` | changed | `35` | `36` |
+| `system` | `ro.system.build.version.sdk_full` | added | - | `36.0` |
+| `system` | `ro.system.product.cpu.abilist` | changed | `arm64-v8a,armeabi-v7a,armeabi` | `arm64-v8a` |
+| `system` | `ro.system.product.cpu.abilist32` | changed | `armeabi-v7a,armeabi` | `""` |
+| `system_ext` | `persist.settings.on_animation_consume.enabled` | added | - | `true` |
+| `system_ext` | `persist.sys.oom_crash_on_watchdog` | removed | `true` | - |
+| `system_ext` | `persist.sys.stability.dmabuf_highest_line` | added | - | `3145728` |
+| `system_ext` | `persist.sys.stability.enable_fd_leak_abort` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.enable_pss_leak_abort` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.enable_res_leak_abort` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.enable_slab_monitor` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.enable_thread_leak_abort` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.get_tpa_hprof` | added | - | `false` |
+| `system_ext` | `persist.sys.stability.monitor_third_party_app` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.nativehangII.enable` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.nativehangII.resume` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.pss_highest_line` | added | - | `6291456` |
+| `system_ext` | `persist.sys.stability.window_monitor.enabled` | added | - | `true` |
+| `system_ext` | `persist.sys.stability.window_monitor.kill_threshold` | added | - | `500` |
+| `system_ext` | `persist.sys.stability.window_monitor.kill_when_leak` | added | - | `true` |
+| `system_ext` | `persist.sys.support_view_mishadow` | added | - | `true` |
+| `system_ext` | `persist.sys.support_window_mishadow` | added | - | `true` |
+| `system_ext` | `persist.sys.whole_machine_d_status_enable` | added | - | `false` |
+| `system_ext` | `ro.mi.os.soc.vendor` | added | - | `mtk` |
+| `system_ext` | `ro.multiwin.fulldecor_support` | added | - | `true` |
+| `system_ext` | `ro.product.system_ext.cert` | removed | `""` | - |
+| `system_ext` | `ro.product.system_ext.manufacturer` | changed | `Xiaomi` | `unknown` |
+| `system_ext` | `ro.product.system_ext.marketname` | removed | `""` | - |
+| `system_ext` | `ro.system_ext.build.version.release` | changed | `15` | `16` |
+| `system_ext` | `ro.system_ext.build.version.release_or_codename` | changed | `15` | `16` |
+| `system_ext` | `ro.system_ext.build.version.sdk` | changed | `35` | `36` |
+| `system_ext` | `ro.system_ext.build.version.sdk_full` | added | - | `36.0` |
+| `vendor` | `AUDIO_CAMERA_GAIN` | removed | `true` | - |
+| `vendor` | `AUDIO_FEATURE_REVERSE_MIC_DIRECTION_SUPPORT` | removed | `true` | - |
+| `vendor` | `AUDIO_FEATURE_SEPARATE_RCV_SPK_CALL_TX` | removed | `true` | - |
+| `vendor` | `persist.vendor.vt.multi_profile_support` | added | - | `1` |
+| `vendor` | `ro.camera.disableHeicUltraHDR` | added | - | `1` |
+| `vendor` | `ro.config.media_vol_steps` | removed | `30` | - |
+| `vendor` | `ro.vendor.audio.camera.ble.record.disable` | added | - | `true` |
+| `vendor` | `ro.vendor.audio.camera_gain` | added | - | `true` |
+| `vendor` | `ro.vendor.audio.dolby.dax.version` | added | - | `DAX3_3.8.5.20_r1` |
+| `vendor` | `ro.vendor.audio.media_vol_stepless` | added | - | `30` |
+| `vendor` | `ro.vendor.audio.reverse_mic` | added | - | `true` |
+| `vendor` | `ro.vendor.audio.separate_rcv_spk_call_tx` | added | - | `true` |
+| `vendor` | `ro.vendor.build.dont_use_vabc` | added | - | `true` |
+| `vendor` | `ro.vendor.build.security_patch` | changed | `2025-04-01` | `2026-01-01` |
+| `vendor` | `ro.vendor.mtk_external_sim_support` | added | - | `1` |
+| `vendor` | `vendor.audio.spatializer_enable_stereo` | added | - | `true` |
+| `system_ext` (`etc/mtklog-config.prop`) | `com.mediatek.log.modem.maxsize` | changed | `2000` | `8000` |
+
+- Regional `cust`/`opcust` `*.prop` profiles folded: `mi_ext` (3 removed, 6 keys), `system_ext` (226 added, 226 removed, 4972 keys)
+
+<details>
+<summary>Build-metadata property updates (44 keys)</summary>
+
+| Partition | Key | From | To |
+|---|---|---|---|
+| `odm` | `ro.odm.build.date` | `Mon Apr 28 13:51:10 UTC 2025` | `Wed Jan  7 12:11:44 UTC 2026` |
+| `odm` | `ro.odm.build.date.utc` | `1745848270` | `1767787904` |
+| `odm` | `ro.odm.build.fingerprint` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `odm` | `ro.odm.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `odm_dlkm` | `ro.odm_dlkm.build.date` | `Mon Apr 28 13:51:10 UTC 2025` | `Wed Jan  7 12:11:44 UTC 2026` |
+| `odm_dlkm` | `ro.odm_dlkm.build.date.utc` | `1745848270` | `1767787904` |
+| `odm_dlkm` | `ro.odm_dlkm.build.fingerprint` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `odm_dlkm` | `ro.odm_dlkm.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `product` | `ro.product.build.date` | `Mon Apr 28 21:55:19 CST 2025` | `Wed Jan  7 20:17:00 CST 2026` |
+| `product` | `ro.product.build.date.utc` | `1745848519` | `1767788220` |
+| `product` | `ro.product.build.fingerprint` | `Xiaomi/degas/missi:15/AP3A.240905.015.A2/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas/missi:16/BP2A.250605.031.A3/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `product` | `ro.product.build.id` | `AP3A.240905.015.A2` | `BP2A.250605.031.A3` |
+| `product` | `ro.product.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `system` | `ro.build.date` | `Mon Apr 28 21:54:57 CST 2025` | `Wed Jan  7 20:16:41 CST 2026` |
+| `system` | `ro.build.date.utc` | `1745848497` | `1767788201` |
+| `system` | `ro.build.description` | `missi-user 15 AP3A.240905.015.A2 OS2.0.8.0.VNEMIDC release-keys` | `missi-user 16 BP2A.250605.031.A3 OS3.0.3.0.WNEMIDC release-keys` |
+| `system` | `ro.build.display.id` | `AP3A.240905.015.A2` | `BP2A.250605.031.A3` |
+| `system` | `ro.build.host` | `pangu-build-component-system-173037-kc3vr-7gxq7-1p1mr` | `pangu-build-component-system-931307-9xmb3-5c6z8-x1b2z` |
+| `system` | `ro.build.id` | `AP3A.240905.015.A2` | `BP2A.250605.031.A3` |
+| `system` | `ro.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `system` | `ro.system.build.date` | `Mon Apr 28 21:54:57 CST 2025` | `Wed Jan  7 20:16:41 CST 2026` |
+| `system` | `ro.system.build.date.utc` | `1745848497` | `1767788201` |
+| `system` | `ro.system.build.fingerprint` | `Xiaomi/missi/missi:15/AP3A.240905.015.A2/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/missi/missi:16/BP2A.250605.031.A3/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `system` | `ro.system.build.id` | `AP3A.240905.015.A2` | `BP2A.250605.031.A3` |
+| `system` | `ro.system.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `system_dlkm` | `ro.system_dlkm.build.date` | `Mon Apr 28 13:51:10 UTC 2025` | `Wed Jan  7 12:11:44 UTC 2026` |
+| `system_dlkm` | `ro.system_dlkm.build.date.utc` | `1745848270` | `1767787904` |
+| `system_dlkm` | `ro.system_dlkm.build.fingerprint` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `system_dlkm` | `ro.system_dlkm.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `system_ext` | `ro.system_ext.build.date` | `Mon Apr 28 21:54:57 CST 2025` | `Wed Jan  7 20:16:41 CST 2026` |
+| `system_ext` | `ro.system_ext.build.date.utc` | `1745848497` | `1767788201` |
+| `system_ext` | `ro.system_ext.build.fingerprint` | `Xiaomi/missi/missi:15/AP3A.240905.015.A2/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/missi/missi:16/BP2A.250605.031.A3/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `system_ext` | `ro.system_ext.build.id` | `AP3A.240905.015.A2` | `BP2A.250605.031.A3` |
+| `system_ext` | `ro.system_ext.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `vendor` | `ro.vendor.build.date` | `Mon Apr 28 13:51:10 UTC 2025` | `Wed Jan  7 12:11:44 UTC 2026` |
+| `vendor` | `ro.vendor.build.date.utc` | `1745848270` | `1767787904` |
+| `vendor` | `ro.vendor.build.fingerprint` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `vendor` | `ro.vendor.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `vendor_dlkm` | `ro.vendor_dlkm.build.date` | `Mon Apr 28 13:51:10 UTC 2025` | `Wed Jan  7 12:11:44 UTC 2026` |
+| `vendor_dlkm` | `ro.vendor_dlkm.build.date.utc` | `1745848270` | `1767787904` |
+| `vendor_dlkm` | `ro.vendor_dlkm.build.fingerprint` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/degas_global/degas:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `vendor_dlkm` | `ro.vendor_dlkm.build.version.incremental` | `OS2.0.8.0.VNEMIDC` | `OS3.0.3.0.WNEMIDC` |
+| `odm` (`etc/degas_jp_kd_build.prop`) | `ro.odm.build.fingerprint` | `Xiaomi/XIG07_jp_kdi/XIG07:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/XIG07_jp_kdi/XIG07:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+| `odm` (`etc/degas_jp_kd_build.prop`) | `ro.vendor.build.fingerprint` | `Xiaomi/XIG07_jp_kdi/XIG07:14/UP1A.231005.007/OS2.0.8.0.VNEMIDC:user/release-keys` | `Xiaomi/XIG07_jp_kdi/XIG07:14/UP1A.231005.007/OS3.0.3.0.WNEMIDC:user/release-keys` |
+
+</details>
+
+## VINTF HALs, Features, Init & SELinux
+
+- HAL added: `odm/etc/vintf/manifest/mrm.xml:vendor.xiaomi.hardware.misauth` (format=aidl;transport=;versions=1;fqnames=)
+- HAL added: `odm/etc/vintf/manifest/vendor.xiaomi.hardware.seaaudio.xml:vendor.xiaomi.hardware.seaaudio` (format=aidl;transport=;versions=1;fqnames=)
+- HAL added: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.mtdservice` (format=hidl;transport=;versions=1.0-3;fqnames=)
+- HAL added: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.otrpagent` (format=hidl;transport=;versions=2.0;fqnames=)
+- HAL added: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.tidaservice` (format=hidl;transport=;versions=1.0-2;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.audio.core` (format=aidl;transport=;versions=1-3;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.audio.effect` (format=aidl;transport=;versions=1-3;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.authsecret` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.audiocontrol` (format=aidl;transport=;versions=2-5;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.can` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.evs` (format=aidl;transport=;versions=1-2;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.ivn` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.occupant_awareness` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.remoteaccess` (format=aidl;transport=;versions=1-2;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.automotive.vehicle` (format=aidl;transport=;versions=1-4;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.biometrics.face` (format=aidl;transport=;versions=3-4;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.biometrics.fingerprint` (format=aidl;transport=;versions=3-5;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth.audio` (format=aidl;transport=;versions=3-5;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth.finder` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth.lmp_event` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth.ranging` (format=aidl;transport=;versions=1-2;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.bluetooth.socket` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.boot` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.broadcastradio` (format=aidl;transport=;versions=1-3;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.camera.provider` (format=aidl;transport=;versions=1-3;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.cas` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.confirmationui` (format=aidl;transport=;versions=;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.contexthub` (format=aidl;transport=;versions=3-4;fqnames=)
+- HAL added: `system/system/etc/vintf/compatibility_matrix.202504.xml:android.hardware.drm` (format=aidl;transport=;versions=;fqnames=)
+- ... and 82 more added HALs in diff JSON
+- HAL removed: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.mikeybag`
+- HAL removed: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.mpayjoyca`
+- HAL removed: `product/etc/vintf/compatibility_matrix.xml:vendor.xiaomi.hardware.mrm`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.202404.xml:vendor.dolby.hardware.dms`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.media.c2`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.nfc`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.vibrator`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:arm.mali.platform`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:com.fingerprints.extension`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:com.fingerprints.extension3`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.dolby.dvs`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.dolby.hardware.dms`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.goodix.hardware.biometrics.fingerprint`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.wifi.hostapd_ext`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.nxp.hardware.nfc`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.qti.sla.service`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.aidl.minet`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.aidl.miwill`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.cit.wifi`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.aidlbgservice`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.aon`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.batteryantiaging`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.bgservice`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.cld`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.displayfeature`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.dtool`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.dtool1`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.fbo`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.fingerprintextension`
+- HAL removed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.fx.tunnel`
+- ... and 14 more removed HALs in diff JSON
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.202404.xml:android.hardware.audio.sounddose` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.biometrics.fingerprint` (`format=aidl;transport=;versions=3;fqnames=` -> `format=aidl;transport=;versions=4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.config` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.data` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.ims` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.messaging` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.modem` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.network` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.sim` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.radio.voice` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:android.hardware.soundtrigger3` (`format=aidl;transport=;versions=2;fqnames=` -> `format=aidl;transport=;versions=3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.camera.aovservice` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.engineermode` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.gnss` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.mmlpq` (`format=aidl;transport=;versions=2-3;fqnames=` -> `format=aidl;transport=;versions=2-4;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.mtkpower` (`format=aidl;transport=;versions=2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.mtkpower_applist` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.mtkradioex.ims` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.mediatek.hardware.mtkradioex.modem` (`format=aidl;transport=;versions=1-3;fqnames=` -> `format=aidl;transport=;versions=1-5;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.blackbox` (`format=aidl;transport=;versions=;fqnames=` -> `format=aidl;transport=;versions=1-2;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.misys` (`format=hidl;transport=;versions=4.0;fqnames=` -> `format=hidl;transport=;versions=1.0,2.0,3.0,4.0;fqnames=`)
+- HAL changed: `system/system/etc/vintf/compatibility_matrix.device.xml:vendor.xiaomi.hardware.mtkblackbox` (`format=aidl;transport=;versions=1-2;fqnames=` -> `format=aidl;transport=;versions=1-3;fqnames=`)
+- HAL changed: `system/system/etc/vintf/manifest/android.system.keystore2-service.xml:android.system.keystore2` (`format=aidl;transport=;versions=4;fqnames=IKeystoreService/default` -> `format=aidl;transport=;versions=5;fqnames=IKeystoreService/default`)
+- HAL changed: `system/system/etc/vintf/manifest/manifest_android.frameworks.cameraservice.service.xml:android.frameworks.cameraservice.service` (`format=aidl;transport=;versions=2;fqnames=ICameraService/default` -> `format=aidl;transport=;versions=3;fqnames=ICameraService/default`)
+- HAL changed: `system/system/etc/vintf/manifest/mtksf_ext-mtk-default.xml:vendor.mediatek.framework.mtksf_ext` (`format=aidl;transport=;versions=4;fqnames=IMtkSF_ext/default` -> `format=aidl;transport=;versions=9;fqnames=IMtkSF_ext/default`)
+- HAL changed: `vendor/etc/vintf/manifest/AHBF-V3-service.xml:android.hardware.biometrics.fingerprint` (`format=aidl;transport=;versions=3;fqnames=IFingerprint/virtual` -> `format=aidl;transport=;versions=3;fqnames=IFingerprint/default`)
+- HAL changed: `vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml:vendor.xiaomi.hardware.misys.common` (`format=aidl;transport=;versions=3;fqnames=IMiSysImpl/default` -> `format=aidl;transport=;versions=3;fqnames=IHypSysIntl/default,IMiSysImpl/default`)
+- System features: +3 / -0 (+`android.software.freeform_window_management`, +`com.google.android.mainline.patchlevel.2`, +`com.mediatek.hardware.vow.gva.tflite`)
+- Init `.rc` & `fstab`: +12 / -14 / ~57 files
+- SELinux policy: types +92/-35, attributes +1733/-1643, allow rules 23995 -> 24445 (+450), contexts +399/-125
+
+<details>
+<summary>Init `.rc` & `fstab` details (+12 / -14 / ~57)</summary>
+
+- Added: `odm/etc/init/vendor.xiaomi.hardware.seaaudio.rc`
+- Added: `system/system/etc/init/hw/mediaserver.zygote64MTK.rc`
+- Added: `system/system/etc/init/hw/mediaserver.zygote64_32MTK.rc`
+- Added: `system/system/etc/init/init-mmd-prop.rc`
+- Added: `system/system/etc/init/prefetch.rc`
+- Added: `system/system/etc/init/tradeinmode.rc`
+- Added: `system_ext/etc/init/init.launch_boost.rc`
+- Added: `system_ext/etc/init/init.miui.dumpaudiobinderInfo.rc`
+- Added: `system_ext/etc/init/init.restore_aconfig_perm.rc`
+- Added: `system_ext/etc/init/mediaserver_dynamicMTK.rc`
+- Added: `system_ext/etc/init/mtk_usermodehelper.rc`
+- Added: `vendor/etc/init/hypsys_vendor.rc`
+- Removed: `system/system/etc/init/UprobeStats.rc`
+- Removed: `system/system/etc/init/hw/mediaserver.zygote64.rc`
+- Removed: `system/system/etc/init/hw/mediaserver.zygote64_32.rc`
+- Removed: `system_ext/etc/init/batterywarning.rc`
+- Removed: `system_ext/etc/init/hw/init.usb.rc`
+- Removed: `system_ext/etc/init/init.miuitcptracker.rc`
+- Removed: `system_ext/etc/init/mediaserver_dynamic.rc`
+- Removed: `system_ext/etc/init/monitor_crash_ssi.rc`
+- Removed: `system_ext/etc/init/mtkdump_ssi.rc`
+- Removed: `vendor/etc/init/init.hwinfo.rc`
+- Removed: `vendor/etc/init/monitor_ee_crash.rc`
+- Removed: `vendor/etc/init/mtkdump.rc`
+- Removed: `vendor/etc/init/vendor.xiaomi.hardware.misys.common-service.rc`
+- Removed: `vendor/etc/init/vendor.xiaomi.hardware.mtkblackbox.rc`
+
+**`odm/etc/init/vendor.xiaomi.hardware.mpayjoyca-service.rc`**
+
+```diff
+--- a/odm/etc/init/vendor.xiaomi.hardware.mpayjoyca-service.rc
++++ b/odm/etc/init/vendor.xiaomi.hardware.mpayjoyca-service.rc
+@@ -3,5 +3,9 @@
+     user system
+     group system
++    oneshot
++    disabled
++    interface aidl vendor.xiaomi.hardware.mpayjoyca.IPayjoyService/default
+ 
+-on property:vold.decrypt=trigger_restart_framework
++on property:sys.boot_completed=1
++    setprop ro.vendor.oem.boot_completed ${sys.boot_completed}
+     start vendor.mpayjoyca
+```
+
+**`odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc`**
+
+```diff
+--- a/odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
++++ b/odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
+@@ -147,7 +147,7 @@
+     seclabel u:r:vendor_touch_init_shell:s0
+ 
+-service touch-kmsg-init-sh /system/vendor/bin/sh /odm/etc/tp_kmsg_init.sh
+-    class main
+-    group root system
+-    oneshot
+-    seclabel u:r:vendor_touch_init_shell:s0
++#service touch-kmsg-init-sh /system/vendor/bin/sh /odm/etc/tp_kmsg_init.sh
++#    class main
++#    group root system
++#    oneshot
++#    seclabel u:r:vendor_touch_init_shell:s0
+```
+
+**`system/init.environ.rc`**
+
+```diff
+--- a/system/init.environ.rc
++++ b/system/init.environ.rc
+@@ -11,4 +11,6 @@
+     export EXTERNAL_STORAGE /sdcard
+     export ASEC_MOUNTPOINT /mnt/asec
++    # Additional environment variables will be appended here during build (see Android.bp).
++    # DO NOT ADD additional sections like 'on <event>' here.
+     
+     
+```
+
+**`system/system/etc/init/aconfigd.rc`**
+
+```diff
+--- a/system/system/etc/init/aconfigd.rc
++++ b/system/system/etc/init/aconfigd.rc
+@@ -1,3 +1,3 @@
+-service aconfigd-platform-init /system/bin/aconfigd --platform_init
++service system_aconfigd_mainline_init /system/bin/aconfigd-system mainline-init
+     class core
+     user system
+@@ -6,8 +6,6 @@
+     disabled # does not start with the core class
+     file /dev/kmsg w
+-    #turn it on when b/312444587 completes
+-    #reboot_on_failure reboot
+ 
+-service aconfigd-mainline-init /system/bin/aconfigd --mainline_init
++service system_aconfigd_platform_init /system/bin/aconfigd-system platform-init
+     class core
+     user system
+@@ -16,8 +14,6 @@
+     disabled # does not start with the core class
+     file /dev/kmsg w
+-    #turn it on when b/312444587 completes
+-    #reboot_on_failure reboot
+ 
+-service aconfigd /system/bin/aconfigd
++service system_aconfigd_socket_service /system/bin/aconfigd-system start-socket
+     class core
+     user system
+@@ -26,5 +22,10 @@
+     disabled # does not start with the core class
+     file /dev/kmsg w
+-    #turn it on when b/312444587 completes
+-    #reboot_on_failure reboot
+-    socket aconfigd stream 666 system system
++    socket aconfigd_system stream 666 system system
++
++on post-fs
++    mkdir /metadata/aconfig 0775 root system
++    mkdir /metadata/aconfig/flags 0770 root system
++    mkdir /metadata/aconfig/maps 0775 root system
++    mkdir /metadata/aconfig/boot 0775 root system
++    exec_start system_aconfigd_platform_init
+```
+
+**`system/system/etc/init/atrace.rc`**
+
+```diff
+--- a/system/system/etc/init/atrace.rc
++++ b/system/system/etc/init/atrace.rc
+@@ -64,8 +64,12 @@
+     chmod 0666 /sys/kernel/debug/tracing/events/cpuhp/cpuhp_pause/enable
+     chmod 0666 /sys/kernel/tracing/events/cpuhp/cpuhp_pause/enable
+-    chmod 0666 /sys/kernel/debug/tracing/events/power/gpu_frequency/enable
+-    chmod 0666 /sys/kernel/tracing/events/power/gpu_frequency/enable
+-    chmod 0666 /sys/kernel/debug/tracing/events/power/gpu_work_period/enable
+-    chmod 0666 /sys/kernel/tracing/events/power/gpu_work_period/enable
++
++    # MIUI DEL: Display_Displayfeature
++    # chmod 0666 /sys/kernel/debug/tracing/events/power/gpu_frequency/enable
++    # chmod 0666 /sys/kernel/tracing/events/power/gpu_frequency/enable
++    # chmod 0666 /sys/kernel/debug/tracing/events/power/gpu_work_period/enable
++    # chmod 0666 /sys/kernel/tracing/events/power/gpu_work_period/enable
++    # END Display_Displayfeature
++
+     chmod 0666 /sys/kernel/debug/tracing/events/power/suspend_resume/enable
+     chmod 0666 /sys/kernel/tracing/events/power/suspend_resume/enable
+@@ -190,4 +194,9 @@
+     chmod 0666 /sys/kernel/debug/tracing/events/printk/console/enable
+     chmod 0666 /sys/kernel/tracing/events/printk/console/enable
++    # MIUI ADD: Performance_MemoryEnhance
++    chmod 0666 /sys/kernel/tracing/events/bpf_trace/bpf_trace_printk/enable
++    chmod 0666 /sys/kernel/debug/tracing/events/bpf_trace/bpf_trace_printk/enable
++    # END Performance_MemoryEnhance
++
+ 
+     # disk
+@@ -222,4 +231,16 @@
+     chmod 0666 /sys/kernel/tracing/events/block/block_rq_complete/enable
+     chmod 0666 /sys/kernel/debug/tracing/events/block/block_rq_complete/enable
++    # MIUI ADD: Storage_LogEnhance
++    chmod 0666 /sys/kernel/debug/tracing/events/block/block_rq_insert/enable
++    chmod 0666 /sys/kernel/tracing/events/block/block_rq_insert/enable
++    chmod 0666 /sys/kernel/debug/tracing/events/block/block_bio_remap/enable
++    chmod 0666 /sys/kernel/tracing/events/block/block_bio_remap/enable
++    chmod 0666 /sys/kernel/debug/tracing/events/block/block_bio_queue/enable
++    chmod 0666 /sys/kernel/tracing/events/block/block_bio_queue/enable
++    chmod 0666 /sys/kernel/debug/tracing/events/block/block_bio_complete/enable
++    chmod 0666 /sys/kernel/tracing/events/block/block_bio_complete/enable
++    chmod 0666 /sys/kernel/debug/tracing/events/ufs/ufshcd_command/enable
++    chmod 0666 /sys/kernel/tracing/events/ufs/ufshcd_command/enable
++    # END Storage_LogEnhance
+ 
+     # filemap events for iorapd
+@@ -317,95 +338,4 @@
+     write /sys/kernel/tracing/tracing_on 0
+ 
+-# Only create the tracing instance if persist.mm_events.enabled
+-# Attempting to remove the tracing instance after it has been created
+-# will likely fail with EBUSY as it would be in use by traced_probes.
+-on mm_events_property_available && property:persist.mm_events.enabled=true
+-# Create MM Events Tracing Instance for Kmem Activity Trigger
+-    mkdir /sys/kernel/debug/tracing/instances/mm_events 0755 system system
+-    mkdir /sys/kernel/tracing/instances/mm_events 0755 system system
+-
+-# Read and set per CPU buffer size
+-    chmod 0666 /sys/kernel/debug/tracing/instances/mm_events/buffer_size_kb
+-    chmod 0666 /sys/kernel/tracing/instances/mm_events/buffer_size_kb
+-
+-# Set the default buffer size to the minimum
+-    write /sys/kernel/debug/tracing/instances/mm_events/buffer_size_kb 1
+-    write /sys/kernel/tracing/instances/mm_events/buffer_size_kb 1
+-
+-# Read and enable tracing
+-    chmod 0666 /sys/kernel/debug/tracing/instances/mm_events/tracing_on
+-    chmod 0666 /sys/kernel/tracing/instances/mm_events/tracing_on
+-
+-# Tracing disabled by default
+-    write /sys/kernel/debug/tracing/instances/mm_events/tracing_on 0
+-    write /sys/kernel/tracing/instances/mm_events/tracing_on 0
+-
+-# Read and truncate kernel trace
+-    chmod 0666 /sys/kernel/debug/tracing/instances/mm_events/trace
+-    chmod 0666 /sys/kernel/tracing/instances/mm_events/trace
+-
+-# Enable trace events
+-    chmod 0666 /sys/kernel/debug/tracing/instances/mm_events/events/vmscan/mm_vmscan_direct_reclaim_begin/enable
+-    chmod 0666 /sys/kernel/tracing/instances/mm_events/events/vmscan/mm_vmscan_direct_reclaim_begin/enable
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`system/system/etc/init/audioserver.rc`**
+
+```diff
+--- a/system/system/etc/init/audioserver.rc
++++ b/system/system/etc/init/audioserver.rc
+@@ -3,6 +3,11 @@
+     user audioserver
+     # media gid needed for /dev/fm (radio) and for /data/misc/media (tee)
++# MIUI ADD: Audio_DecoupledMtk
++#   group audio camera drmrpc media mediadrm net_bt net_bt_admin net_bw_acct wakelock
+     group audio camera drmrpc media mediadrm net_bt net_bt_admin net_bw_acct wakelock log system
+-    capabilities BLOCK_SUSPEND
++# END Audio_DecoupledMtk
++# MIUI ADD: Audio_TurboPerf
++    capabilities BLOCK_SUSPEND SYS_NICE
++# END Audio_TurboPerf
+     # match rtprio cur / max with sensor service as we handle AR/VR HID sensor data.
+     rlimit rtprio 10 10
+@@ -14,4 +19,7 @@
+     onrestart restart vendor.audio-hal-4-0-msd
+     onrestart restart audio_proxy_service
++# MIUI ADD: Audio_DecoupledMtk
++    onrestart restart audio_parameter_parser_service
++# END Audio_DecoupledMtk
+ 
+ on property:vts.native_server.on=1
+@@ -19,7 +27,9 @@
+ on property:vts.native_server.on=0
+     start audioserver
++# MIUI ADD: Audio_DecoupledMtk
+ #[ALPS04217601] restart AudioServer to sync with AudioService
+ on property:vold.decrypt=trigger_reset_main
+     restart audioserver
++# END Audio_DecoupledMtk
+ 
+ on property:init.svc.audioserver=stopped
+@@ -29,4 +39,7 @@
+     stop vendor.audio-hal-4-0-msd
+     stop audio_proxy_service
++# MIUI ADD: Audio_DecoupledMtk
++    stop audio_parameter_parser_service
++# END Audio_DecoupledMtk
+     # See b/155364397. Need to have HAL service running for VTS.
+     # Can't use 'restart' because then HAL service would restart
+@@ -37,4 +50,13 @@
+     start vendor.audio-hal-4-0-msd
+     start audio_proxy_service
++# MIUI ADD: Audio_DecoupledMtk
++    start audio_parameter_parser_service
++# END Audio_DecoupledMtk
++
++on property:init.svc.audioserver=running && property:vts.native_server.on=1
++    # See b/378773354. To ensure the audioserver disable when
++    # running test suite, this would cover the double start
++    # request from init that caused test flaky.
++    stop audioserver
+ 
+ on property:init.svc.audioserver=running
+@@ -44,4 +66,7 @@
+     start vendor.audio-hal-4-0-msd
+     start audio_proxy_service
++    #MIUI ADD: Audio_MIUIAudioFrame
++    start audioshell_system
++    #END Audio_MIUIAudioFrame
+ 
+ on property:sys.audio.restart.hal=1
+@@ -53,4 +78,7 @@
+     stop vendor.audio-hal-4-0-msd
+     stop audio_proxy_service
++# MIUI ADD: Audio_DecoupledMtk
++    stop audio_parameter_parser_service
++# END Audio_DecoupledMtk
+     start vendor.audio-hal
+     start vendor.audio-hal-aidl
+@@ -58,4 +86,7 @@
+     start vendor.audio-hal-4-0-msd
+     start audio_proxy_service
++# MIUI ADD: Audio_DecoupledMtk
++    start audio_parameter_parser_service
++# END Audio_DecoupledMtk
+     # reset the property
+     setprop sys.audio.restart.hal 0
+@@ -64,5 +95,7 @@
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`system/system/etc/init/bootanim.rc`**
+
+```diff
+--- a/system/system/etc/init/bootanim.rc
++++ b/system/system/etc/init/bootanim.rc
+@@ -3,7 +3,10 @@
+     # MIUI MOD: DMS_BootAnimationPolicy
+     # user graphics
+-    user audioserver
++    user system
+     # END DMS_BootAnimationPolicy
+     group graphics audio
++    # MIUI ADD: Performance_DisplayFluencyEnhance
++    capabilities SYS_NICE
++    # END Performance_DisplayFluencyEnhance
+     disabled
+     oneshot
+```
+
+**`system/system/etc/init/cameraserver.rc`**
+
+```diff
+--- a/system/system/etc/init/cameraserver.rc
++++ b/system/system/etc/init/cameraserver.rc
+@@ -1,7 +1,2 @@
+-# MIUI ADD: Camera_PerformanceEnhance
+-on property:persist.sys.camera.cameraservice.uid_idle=1
+-    exec_background /system/bin/micompactmemory ${persist.vendor.camera.provider.pid} anon
+-# END Camera_PerformanceEnhance
+-
+ service cameraserver /system/bin/cameraserver
+     class main
+```
+
+**`system/system/etc/init/hw/init.rc`**
+
+```diff
+--- a/system/system/etc/init/hw/init.rc
++++ b/system/system/etc/init/hw/init.rc
+@@ -14,4 +14,8 @@
+ # Cgroups are mounted right before early-init using list from /etc/cgroups.json
+ on early-init
++    # MIUI ADD: Stability_DebugEnhance
++    write /proc/bootprof "INIT:early-init"
++    # END Stability_DebugEnhance
++
+     # Disable sysrq from keyboard
+     write /proc/sys/kernel/sysrq 0
+@@ -28,23 +32,29 @@
+     restorecon /postinstall
+ 
+-    mkdir /acct/uid
+-
+     # memory.pressure_level used by lmkd
+     chown root system /dev/memcg/memory.pressure_level
+     chmod 0040 /dev/memcg/memory.pressure_level
+-    # app mem cgroups, used by activity manager, lmkd and zygote
+-    mkdir /dev/memcg/apps/ 0755 system system
+-    # cgroup for system_server and surfaceflinger
+-    mkdir /dev/memcg/system 0550 system system
+ 
+     # MIUI ADD: Performance_MemoryEnhance
++    write /proc/sys/vm/swappiness 100
++    write /dev/memcg/memory.swappiness 100
++
+     # cgroup for MemoryFreezeProcess
+     mkdir /dev/memcg/freeze-app 0755 system system
+     write /dev/memcg/freeze-app/memory.swappiness 60
+-    # END Performance_MemoryEnhance
+-
+-    # MIUI ADD: Performance_MemoryEnhance
+     mkdir /dev/memcg/protected-app 0755 system system
+     # END Performance_MemoryEnhance
++
++    # app mem cgroups, used by activity manager, lmkd and zygote
++    mkdir /dev/memcg/apps/ 0755 system system
++    # MIUI ADD: Stability_DecoupledQcom
++    write /dev/memcg/apps/memory.swappiness 100
++    # END Stability_DecoupledQcom
++
++    # cgroup for system_server and surfaceflinger
++    mkdir /dev/memcg/system 0550 system system
++    # MIUI ADD: Stability_DecoupledQcom
++    write /dev/memcg/system/memory.swappiness 100
++    # END Stability_DecoupledQcom
+ 
+     # symlink the Android specific /dev/tun to Linux expected /dev/net/tun
+@@ -64,4 +74,8 @@
+     mkdir /linkerconfig/bootstrap 0755
+     mkdir /linkerconfig/default 0755
++
++    # Greatly extend dm-verity's Merkle tree cache timeout.  The default timeout
++    # is much too short and is unnecessary, given that there is also a shrinker.
++    write /sys/module/dm_bufio/parameters/max_age_seconds 86400
+ 
+     # Disable dm-verity hash prefetching, since it doesn't help performance
+@@ -81,4 +95,7 @@
+     start ueventd
+ 
++    # Mount tracefs (with GID=AID_READTRACEFS)
++    mount tracefs tracefs /sys/kernel/tracing gid=3012
++
+     # Run apexd-bootstrap so that APEXes that provide critical libraries
+     # become available. Note that this is executed as exec_start to ensure that
+@@ -91,7 +108,4 @@
+     mkdir /dev/boringssl/selftest 0755 root root
+ 
+-    # Mount tracefs (with GID=AID_READTRACEFS)
+-    mount tracefs tracefs /sys/kernel/tracing gid=3012
+-
+     # create sys dirctory
+     mkdir /dev/sys 0755 system system
+@@ -102,4 +116,9 @@
+     # checker programs.
+     mkdir /dev/fscklogs 0770 root system
++
++    # MIUI ADD: UWB_MIUIUWBFrame
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`system/system/etc/init/hw/init.usb.configfs.rc`**
+
+```diff
+--- a/system/system/etc/init/hw/init.usb.configfs.rc
++++ b/system/system/etc/init/hw/init.usb.configfs.rc
+@@ -1,3 +1,7 @@
+-on property:sys.usb.config=none && property:sys.usb.configfs=1
++# MIUI ADD: Charger_Healthd
++on boot
++    setprop persist.adb.tls_server.enable 0
++
++on property:sys.usb.config=none && property:sys.usb.configfs=1 && property:persist.adb.tls_server.enable=0
+     write /config/usb_gadget/g1/UDC "none"
+     stop adbd
+@@ -9,6 +13,22 @@
+     rm /config/usb_gadget/g1/configs/b.1/f2
+     rm /config/usb_gadget/g1/configs/b.1/f3
++    #MIUI DEL:Charger_MIUIChargerFrame
++    #rmdir /config/usb_gadget/g1/functions/rndis.gs4
++    #END Charger_MIUIChargerFrame
++    setprop sys.usb.state ${sys.usb.config}
++
++# Don't stop adbd if Wi-Fi ADB is on
++on property:sys.usb.config=none && property:sys.usb.configfs=1 && property:persist.adb.tls_server.enable=1
++    write /config/usb_gadget/g1/UDC "none"
++    setprop sys.usb.ffs.ready 0
++    write /config/usb_gadget/g1/bDeviceClass 0
++    write /config/usb_gadget/g1/bDeviceSubClass 0
++    write /config/usb_gadget/g1/bDeviceProtocol 0
++    rm /config/usb_gadget/g1/configs/b.1/f1
++    rm /config/usb_gadget/g1/configs/b.1/f2
++    rm /config/usb_gadget/g1/configs/b.1/f3
+     rmdir /config/usb_gadget/g1/functions/rndis.gs4
+     setprop sys.usb.state ${sys.usb.config}
++# END Charger_Healthd
+ 
+ on property:init.svc.adbd=stopped
+@@ -24,5 +44,10 @@
+     setprop sys.usb.state ${sys.usb.config}
+ 
+-on property:sys.usb.config=mtp && property:sys.usb.configfs=1
++
++# MIUI ADD: Charger_Healthd
++#MIUI MOD:Charger_MIUIChargerFrame
++#on property:sys.usb.config=mtp && property:sys.usb.configfs=1
++on property:sys.usb.config=mtp && property:sys.usb.configfs=1 && property:ro.boot.ramdump=disable
++#END Charger_MIUIChargerFrame
+     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp"
+     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
+@@ -33,5 +58,8 @@
+     start adbd
+ 
+-on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
++#MIUI MOD:Charger_MIUIChargerFrame
++#on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
++on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1 && property:ro.boot.ramdump=disable
++#END Charger_MIUIChargerFrame
+     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_adb"
+     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
+@@ -39,4 +67,68 @@
+     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+     setprop sys.usb.state ${sys.usb.config}
++
++#MIUI ADD:Charger_MIUIChargerFrame
++on property:sys.usb.config=mtp && property:sys.usb.configfs=1 && property:ro.boot.ramdump=enable && property:vendor.usb.use_ffs_mtp=0
++    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_msc"
++    rm /config/usb_gadget/g1/configs/b.1/f1
++    rm /config/usb_gadget/g1/configs/b.1/f2
++    rm /config/usb_gadget/g1/configs/b.1/f3
++    rm /config/usb_gadget/g1/configs/b.1/f4
++    rm /config/usb_gadget/g1/configs/b.1/f5
++    write /config/usb_gadget/g1/idVendor 0x2717
++    write /config/usb_gadget/g1/idProduct 0xff60
++    write /config/usb_gadget/g1/functions/mass_storage.0/lun.0/file /dev/block/bootdevice/by-name/ramdump
++    symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
++    symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f2
++    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
++    setprop sys.usb.state ${sys.usb.config}
++
++on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1 && property:ro.boot.ramdump=enable && property:vendor.usb.use_ffs_mtp=0
++    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_msc_adb"
++    rm /config/usb_gadget/g1/configs/b.1/f1
++    rm /config/usb_gadget/g1/configs/b.1/f2
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`system/system/etc/init/hw/init.usb.rc`**
+
+```diff
+--- a/system/system/etc/init/hw/init.usb.rc
++++ b/system/system/etc/init/hw/init.usb.rc
+@@ -140,6 +140,2 @@
+     write /sys/class/dual_role_usb/otg_default/power_role ${sys.usb.typec.power_role}
+     setprop sys.usb.typec.state ${sys.usb.typec.power_role}
+-
+-on userspace-reboot-requested
+-  setprop sys.usb.config ""
+-  setprop sys.usb.state ""
+```
+
+**`system/system/etc/init/hw/init.zygote32.rc`**
+
+```diff
+--- a/system/system/etc/init/hw/init.zygote32.rc
++++ b/system/system/etc/init/hw/init.zygote32.rc
+@@ -17,4 +17,7 @@
+     onrestart restart netd
+     onrestart restart wificond
++    # MIUI ADD: WIFI_BugFixUpstream
++    onrestart restart vendor.ipacm
++    # END WIFI_BugFixUpstream
+     task_profiles ProcessCapacityHigh MaxPerformance
+     critical window=${zygote.critical_window.minute:-off} target=zygote-fatal
+```
+
+**`system/system/etc/init/hw/init.zygote64.rc`**
+
+```diff
+--- a/system/system/etc/init/hw/init.zygote64.rc
++++ b/system/system/etc/init/hw/init.zygote64.rc
+@@ -17,4 +17,7 @@
+     onrestart restart netd
+     onrestart restart wificond
++    # MIUI ADD: WIFI_BugFixUpstream
++    onrestart restart vendor.ipacm
++    # END WIFI_BugFixUpstream
+     task_profiles ProcessCapacityHigh MaxPerformance
+     critical window=${zygote.critical_window.minute:-off} target=zygote-fatal
+```
+
+**`system/system/etc/init/keystore2.rc`**
+
+```diff
+--- a/system/system/etc/init/keystore2.rc
++++ b/system/system/etc/init/keystore2.rc
+@@ -14,2 +14,4 @@
+     # The default memlock limit of 65536 bytes is too low for keystore.
+     rlimit memlock unlimited unlimited
++    # Reboot to bootloader if Keystore crashes more than 4 times before `sys.boot_completed`.
++    critical window=0
+```
+
+**`system/system/etc/init/lmkd.rc`**
+
+```diff
+--- a/system/system/etc/init/lmkd.rc
++++ b/system/system/etc/init/lmkd.rc
+@@ -3,5 +3,5 @@
+     user lmkd
+     group lmkd system readproc
+-    capabilities DAC_OVERRIDE KILL IPC_LOCK SYS_NICE SYS_RESOURCE
++    capabilities DAC_OVERRIDE KILL IPC_LOCK SYS_NICE SYS_RESOURCE NET_ADMIN NET_BIND_SERVICE NET_BROADCAST NET_RAW
+     critical
+     socket lmkd seqpacket+passcred 0660 system system
+@@ -45,8 +45,10 @@
+     setprop lmkd.reinit ${sys.boot_completed:-0}
+ 
+-# N19A-V code for BUGN19AUPV-868 by p-shaoweijie at 2024/09/24 start
++# MIUI ADD: Performance_ProcessKillPolicy
++# N19A-W code for changelist by p-tanhongying at 2025/06/19 start
+ #on property:persist.device_config.lmkd_native.thrashing_limit_critical=*
+ #    setprop lmkd.reinit ${sys.boot_completed:-0}
+-# N19A-V code for BUGN19AUPV-868 by p-shaoweijie at 2024/09/24 end
++# N19A-W code for changelist by p-tanhongying at 2025/06/19 end
++# END Performance_ProcessKillPolicy
+ 
+ on property:persist.device_config.lmkd_native.swap_util_max=*
+```
+
+**`system/system/etc/init/netbpfload.rc`**
+
+```diff
+--- a/system/system/etc/init/netbpfload.rc
++++ b/system/system/etc/init/netbpfload.rc
+@@ -1,20 +1,3 @@
+-# zygote-start is what officially starts netd (see //system/core/rootdir/init.rc)
+-# However, on some hardware it's started from post-fs-data as well, which is just
+-# a tad earlier.  There's no benefit to that though, since on 4.9+ P+ devices netd
+-# will just block until bpfloader finishes and sets the bpf.progs_loaded property.
+-#
+-# It is important that we start bpfloader after:
+-#   - /sys/fs/bpf is already mounted,
+-#   - apex (incl. rollback) is initialized (so that in the future we can load bpf
+-#     programs shipped as part of apex mainline modules)
+-#   - logd is ready for us to log stuff
+-#
+-# At the same time we want to be as early as possible to reduce races and thus
+-# failures (before memory is fragmented, and cpu is busy running tons of other
+-# stuff) and we absolutely want to be before netd and the system boot slot is
+-# considered to have booted successfully.
+-#
+-on load_bpf_programs
+-    exec_start bpfloader
++# 2025 2 36 0 0 # 25q2 sdk/api level 36.0 - Android 16 Baklava QPR0
+ 
+ # Note: This will actually execute /apex/com.android.tethering/bin/netbpfload
+```
+
+**`system/system/etc/init/netd.rc`**
+
+```diff
+--- a/system/system/etc/init/netd.rc
++++ b/system/system/etc/init/netd.rc
+@@ -4,4 +4,6 @@
+     user root
+     group root net_admin
++    # apparently some older kernels do not honour CAP_IPC_LOCK for eBPF map allocation
++    rlimit memlock 1073741824 1073741824
+     socket dnsproxyd stream 0660 root inet
+     socket mdns stream 0660 root system
+```
+
+**`system/system/etc/init/perfetto.rc`**
+
+```diff
+--- a/system/system/etc/init/perfetto.rc
++++ b/system/system/etc/init/perfetto.rc
+@@ -20,5 +20,20 @@
+     user nobody
+     group nobody
+-    task_profiles ProcessCapacityHigh HighEnergySaving
++    task_profiles ProcessCapacityHigh
++
++# traced_relay relays its local producer's data to a central traced service
++# running in a different VM or in the host. traced and traced_relay are mutually
++# exclusive, therefore make sure they aren't running at the same time.
++#
++# Note:
++# * The relay socket name is specified by the |traced_relay.relay_port|
++#   system property.
++service traced_relay /system/bin/traced_relay
++    class late_start
++    disabled
++    socket traced_producer stream 0666 root root
++    user nobody
++    group nobody
++    task_profiles ProcessCapacityHigh
+ 
+ service traced_probes /system/bin/traced_probes
+@@ -29,5 +44,5 @@
+     # only on userdebug/eng via selinux (see traced_probes.te).
+     group nobody readproc log readtracefs
+-    task_profiles ProcessCapacityHigh HighEnergySaving
++    task_profiles ProcessCapacityHigh
+     # Clean up procfs configuration even if traced_probes crashes
+     # unexpectedly.
+@@ -35,4 +50,5 @@
+     file /dev/kmsg w
+     capabilities DAC_READ_SEARCH
++    shared_kallsyms
+ 
+ on property:persist.device_config.global_settings.sys_traced=1
+@@ -47,4 +63,13 @@
+ on property:persist.traced.enable=1 && property:debug.atrace.user_initiated=""
+     start traced_probes
++
++# Possible values of persist.traced.enable:
++# - 0=disabled
++# - 1=enabled
++# - 2=relay_mode
++on property:persist.traced.enable=0
++    stop traced
++    stop traced_relay
++    stop traced_probes
+ 
+ on property:persist.traced.enable=1
+@@ -66,32 +91,16 @@
+     mkdir /data/misc/perfetto-configs 0775 root shell
+ 
++    stop traced_relay
+     start traced
+     start traced_probes
+ 
+-on property:persist.traced.enable=0
++on property:persist.traced.enable=2
+     stop traced
+-    stop traced_probes
++    start traced_relay
++    start traced_probes
+ 
+ # Reset the Perfetto guard rail state on boot:
+ on post-fs-data
+     rm /data/misc/perfetto-traces/.guardraildata
+-
+-#############################################################################
+-#  mm_events - Arms a perfetto trace config that is triggered
+-#              on memory pressure (kmem_activity trigger)
+-#############################################################################
+-
+-service mm_events /system/bin/mm_events
+-    class late_start
+-    disabled
+-    oneshot
+-    user nobody
+-    group nobody
+... (truncated at 80 lines; compare full snapshots)
+```
+
+**`system/system/etc/init/servicemanager.rc`**
+
+```diff
+--- a/system/system/etc/init/servicemanager.rc
++++ b/system/system/etc/init/servicemanager.rc
+@@ -4,4 +4,7 @@
+     group system readproc
+     critical
++    # MIUI ADD: Performance_SpeedUI
++    capabilities SYS_NICE
++    # END Performance_SpeedUI
+     file /dev/kmsg w
+     onrestart setprop servicemanager.ready false
+```
+
+**`system/system/etc/init/storaged.rc`**
+
+```diff
+--- a/system/system/etc/init/storaged.rc
++++ b/system/system/etc/init/storaged.rc
+@@ -3,5 +3,4 @@
+     capabilities DAC_READ_SEARCH
+     priority 10
+-    file /d/mmc0/mmc0:0001/ext_csd r
+     task_profiles ServiceCapacityLow
+     user root
+```
+
+**`system/system/etc/init/surfaceflinger.rc`**
+
+```diff
+--- a/system/system/etc/init/surfaceflinger.rc
++++ b/system/system/etc/init/surfaceflinger.rc
+@@ -2,15 +2,21 @@
+     class core animation
+     user system
+-    group graphics drmrpc readproc
++    # MIUI ADD: Display_Framerate
++    group system graphics drmrpc readproc input
++    # END Display_Framerate
+     capabilities SYS_NICE
+     onrestart restart --only-if-running zygote
+     task_profiles HighPerformance
+-    socket pdx/system/vr/display/client     stream 0666 system graphics u:object_r:pdx_display_client_endpoint_socket:s0
+-    socket pdx/system/vr/display/manager    stream 0666 system graphics u:object_r:pdx_display_manager_endpoint_socket:s0
+-    socket pdx/system/vr/display/vsync      stream 0666 system graphics u:object_r:pdx_display_vsync_endpoint_socket:s0
+     # MIUI ADD: Performance_UnfairMem
+     writepid /proc/mi_mem_engine/sf_pid
+     # END Performance_UnfairMem
++    # MIUI ADD: Performance_TurboSched
++    writepid /sys/module/metis/parameters/common_persist_vip_task
++    # END Performance_TurboSched
+ 
++# FIXME:Need to confirm
++# #ifdef XIAOMI_PLATFORM_MTK
++# MTK ADD
+ on property:vendor.debug.sf.restart=1
+      restart surfaceflinger
++# #endif
+```
+
+**`system/system/etc/init/traced_perf.rc`**
+
+```diff
+--- a/system/system/etc/init/traced_perf.rc
++++ b/system/system/etc/init/traced_perf.rc
+@@ -29,4 +29,5 @@
+     capabilities KILL DAC_READ_SEARCH
+     task_profiles ProcessCapacityHigh
++    shared_kallsyms
+ 
+ # Daemon run state:
+```
+
+**`system/system/etc/init/uncrypt.rc`**
+
+```diff
+--- a/system/system/etc/init/uncrypt.rc
++++ b/system/system/etc/init/uncrypt.rc
+@@ -1,7 +1,8 @@
+ service uncrypt /system/bin/uncrypt
+     class main
+-    socket uncrypt stream 660 system system
++    socket uncrypt stream 600 system system
+     disabled
+     oneshot
++    user root
+ 
+ # MIUI ADD: Recovery_StabilityEnhance
+@@ -14,11 +15,13 @@
+ service setup-bcb /system/bin/uncrypt --setup-bcb
+     class main
+-    socket uncrypt stream 660 system system
++    socket uncrypt stream 600 system system
+     disabled
+     oneshot
++    user root
+ 
+ service clear-bcb /system/bin/uncrypt --clear-bcb
+     class main
+-    socket uncrypt stream 660 system system
++    socket uncrypt stream 600 system system
+     disabled
+     oneshot
++    user root
+```
+
+**`system/system/etc/init/update_verifier.rc`**
+
+```diff
+--- a/system/system/etc/init/update_verifier.rc
++++ b/system/system/etc/init/update_verifier.rc
+@@ -1,11 +1,5 @@
+-service update_verifier_nonencrypted /system/bin/update_verifier nonencrypted
++service update_verifier /system/bin/update_verifier
+     user root
+     group cache system
+     priority -20
+     ioprio rt 0
+-
+-service update_verifier /system/bin/update_verifier ${vold.decrypt}
+-    user root
+-    group cache system
+-    priority -20
+-    ioprio rt 0
+```
+
+**`system/system/etc/ueventd.rc`**
+
+```diff
+--- a/system/system/etc/ueventd.rc
++++ b/system/system/etc/ueventd.rc
+@@ -2,5 +2,8 @@
+ import /odm/etc/ueventd.rc
+ 
+-firmware_directories /etc/firmware/ /odm/firmware/ /vendor/firmware/ /firmware/image/
++# MIUI MOD: WIFI_VendorApex
++# firmware_directories /etc/firmware/ /odm/firmware/ /vendor/firmware/ /firmware/image/
++firmware_directories /apex/com.xiaomi.wifi/etc/ /etc/firmware/ /odm/firmware/ /vendor/firmware/ /firmware/image/
++# END WIFI_VendorApex
+ uevent_socket_rcvbuf_size 16M
+ 
+@@ -65,4 +68,12 @@
+ /dev/dri/*                0666   root       graphics
+ 
++#MIUI ADD: Audio_MIUIAudioFrame
++# mius iio devices
++/dev/iio:device*                                        0660   system     system
++/sys/bus/iio/devices/iio:device* buffer/enable                  0600 system system
++/sys/bus/iio/devices/iio:device* scan_elements/in_proximity_en  0600 system system
++/sys/bus/iio/devices/iio:device* scan_elements/in_timestamp_en  0600 system system
++#END Audio_MIUIAudioFrame
++
+ # MIUI ADD: Adapt_MIUIAdaptFrame
+ # mi display feature
+```
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/bootlogoupdater.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/consyslogger.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/emdlogger.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/f2fs.dfc.native@1.0-service.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/hw/init.aee.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/hw/vendor_init_as_system.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/hyper_bpfloader.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/hypsys_system.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.hbt.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.milletmonitor.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.misight.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.miui.cameraopt.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.miui.cust.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.miui.ext.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/init.xiaomi.cammsger.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/mdlogger.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/mobile_log_d.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/mtk-plpath-utils.rc`
+- Modified (inline diff cap reached; compare full snapshots): `system_ext/etc/init/netdiag.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/android.hardware.weaver-service.nxp.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/hw/init.aee.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/hw/init.modem.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/hw/init.mt6897.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/init.factory.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/init.mfp-daemon.aidl.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/minetd.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/slad.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/vendor.xiaomi.cit.wifi-service.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/vendor.xiaomi.hardware.micharge-service.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc`
+- Modified (inline diff cap reached; compare full snapshots): `vendor/etc/ueventd.rc`
+
+</details>
+
+## Packages & Native Binaries
+
+<details>
+<summary>APK & APEX changes (+22 / -18 / ~380)</summary>
+
+| Kind | Package / Path | Change | Version | Size Delta |
+|---|---|---|---|---:|
+| apex | `com.android.bt` | added | `360499999` | +43.41 MiB |
+| apex | `com.google.android.rkpd` | added | `360832280` | +728.6 KiB |
+| apex | `com.google.android.uwb` | added | `360911260` | +2.83 MiB |
+| apk | `com.android.soundrecorder` | added (moved from `product`) | `7.7.5.3` | +25.27 MiB |
+| apk | `com.mi.appfinder` | added | `1.5.8` | +25.11 MiB |
+| apk | `com.miui.compass` | added (moved from `product`) | `16.2.4.0` | +4.27 MiB |
+| apk | `com.ruge.mcafee_movistar` | added | `1.0.0` | +27.40 MiB |
+| apk | `com.android.dreams.phototable` | added | `16` | +506.4 KiB |
+| apk | `com.android.messaging` | added | `1.0.001` | +10.04 MiB |
+| apk | `com.google.android.gms.policy_sidecar_aps` | added | `251330800025.748366938.748366938` | +28.17 MiB |
+| apk | `com.mediatek.wifi.system.mainline.resources.overlay` | added | `1.0` | +8.3 KiB |
+| apk | `com.mediatek.wifi.system.resources.overlay` | added | `1.0` | +8.3 KiB |
+| apk | `com.miui.thirdappassistant` | added | `5.6-global` | +6.55 MiB |
+| apk | `com.xiaomi.continuity.sdkapp` | added | `5.0.136.10.0625201` | +4.01 MiB |
+| apk | `com.android.avatarpicker` | added (moved from `system`) | `16` | +6.47 MiB |
+| apk | `com.android.statementservice` | added (moved from `system`) | `1.0` | +1.88 MiB |
+| apk | `com.mediatek.location.mtkgeofence` | added | `16` | +20.4 KiB |
+| apk | `com.miui.autoui.ext` | added | `16` | +12.4 KiB |
+| apk | `com.miui.misightservice` | added | `0.9.5` | +9.72 MiB |
+| apk | `com.miui.vsimcore` | added | `1.1.0` | +1.44 MiB |
+| apk | `com.novatek.novavis` | added | `16` | +1.96 MiB |
+| apk | `com.xiaomi.hypercomm` | added | `15.0.0` | +225.6 KiB |
+| apex | `com.android.btservices` | removed | `352090000` | -39.79 MiB |
+| apex | `com.android.nfcservices` | removed | `352090000` | -6.62 MiB |
+| apex | `com.android.profiling` | removed | `352090000` | -756.0 KiB |
+| apex | `com.android.rkpd` | removed | `352090000` | -1.40 MiB |
+| apex | `com.android.uwb` | removed | `352090000` | -4.57 MiB |
+| apex | `com.google.mainline.primary.libs` | removed | `351061000` | -2.50 MiB |
+| apk | `android.miui.overlay` | removed | `1.0.0` | -2.4 KiB |
+| apk | `com.android.camera.overlay` | removed | `5.3.000001.2` | -3.37 MiB |
+| apk | `com.android.soundrecorder` | removed (moved to `mi_ext`) | `6.1.2.3` | -14.88 MiB |
+| apk | `com.android.wifi.system.mainline.resources.overlay` | removed | `1.0` | -8.3 KiB |
+| apk | `com.android.wifi.system.resources.overlay` | removed | `1.0` | -8.3 KiB |
+| apk | `com.miui.compass` | removed (moved to `mi_ext`) | `16.0.6.0` | -4.65 MiB |
+| apk | `com.android.avatarpicker` | removed (moved to `system_ext`) | `15` | -6.22 MiB |
+| apk | `com.android.statementservice` | removed (moved to `system_ext`) | `1.0` | -1.81 MiB |
+| apk | `com.android.stk` | removed | `15` | -6.44 MiB |
+| apk | `com.mediatek.batterywarning` | removed | `15` | -129.0 KiB |
+| apk | `com.mediatek.magtapp` | removed | `15` | -106.0 KiB |
+| apk | `com.trustonic.teeservice` | removed | `15` | -96.9 KiB |
+| apex | `com.android.i18n` | updated | `1` -> `1` | +1.40 MiB |
+| apex | `com.android.runtime` | updated | `1` -> `1` | +604.0 KiB |
+| apex | `com.android.virt` | updated | `2` -> `3` | +10.70 MiB |
+| apex | `com.google.android.adbd` | updated | `351010000` -> `360528200` | +644.0 KiB |
+| apex | `com.google.android.adservices` | updated | `351017080` -> `360918020` | +756.0 KiB |
+| apex | `com.google.android.appsearch` | updated | `351010000` -> `360845360` | +156.0 KiB |
+| apex | `com.google.android.art` | updated | `351011240` -> `360910040` | +4.0 KiB |
+| apex | `com.google.android.cellbroadcast` | updated | `351011020` -> `360913060` | +268.0 KiB |
+| apex | `com.google.android.configinfrastructure` | updated | `351010000` -> `360528200` | +3.77 MiB |
+| apex | `com.google.android.conscrypt` | updated | `351010000` -> `360913040` | +420.0 KiB |
+| apex | `com.google.android.devicelock` | updated | `342410000` -> `343201000` | +108.0 KiB |
+| apex | `com.google.android.extservices` | updated | `350912023` -> `360906083` | +28.0 KiB |
+| apex | `com.google.android.healthfitness` | updated | `351016140` -> `360915160` | +972.0 KiB |
+| apex | `com.google.android.ipsec` | updated | `351010000` -> `360840100` | -20.0 KiB |
+| apex | `com.google.android.media` | updated | `350914000` -> `360913040` | +136.0 KiB |
+| apex | `com.google.android.media.swcodec` | updated | `350914020` -> `360913040` | +888.0 KiB |
+| apex | `com.google.android.mediaprovider` | updated | `351013100` -> `360911460` | +2.16 MiB |
+| apex | `com.google.android.neuralnetworks` | updated | `351010000` -> `360528200` | -12.0 KiB |
+| apex | `com.google.android.ondevicepersonalization` | updated | `351020000` -> `360918020` | +244.0 KiB |
+| apex | `com.google.android.os.statsd` | updated | `350911020` -> `360915040` | -188.0 KiB |
+| apex | `com.google.android.permission` | updated | `351014000` -> `360906160` | +836.0 KiB |
+| apex | `com.google.android.resolv` | updated | `351011000` -> `360911240` | +212.0 KiB |
+| apex | `com.google.android.scheduling` | updated | `351010000` -> `360528200` | 0 B |
+| apex | `com.google.android.sdkext` | updated | `350910000` -> `360840080` | -40.0 KiB |
+| apex | `com.google.android.tethering` | updated | `351010220` -> `360911680` | +2.33 MiB |
+| apex | `com.google.android.tzdata6` | updated | `351010000` -> `360527580` | +16.0 KiB |
+| apex | `com.google.android.wifi` | updated | `351010040` -> `360911300` | +660.0 KiB |
+| apex | `com.android.compos` | updated | `2` -> `3` | +340.0 KiB |
+| apex | `com.android.vndk.v31` | updated | `1` -> `1` | +260.0 KiB |
+| apex | `com.android.vndk.v33` | updated | `1` -> `1` | +32.0 KiB |
+| apex | `com.android.vndk.v34` | updated | `1` -> `1` | +28.0 KiB |
+| apex | `com.google.android.widevine.nonupdatable` | updated | `341910000` -> `343213000` | +32.0 KiB |
+| apk | `com.android.contacts` | updated | `16.6.5.10` -> `17.20.10.23` | +1.21 MiB |
+| apk | `com.android.incallui` | updated | `4.0.1.131` -> `5.0.1.164` | -1.34 MiB |
+| apk | `com.dti.telefonica` | updated | `21.1.0-190` -> `22.3.32-716` | +1.96 MiB |
+| apk | `com.duokan.phone.remotecontroller` | updated | `6.8.5R` -> `7.1.5R` | +6.73 MiB |
+| apk | `com.facebook.katana` | updated | `stub (88.0.20)` -> `stub (121.2.33)` | -69.19 MiB |
+| apk | `com.google.ambient.streaming` | updated | `1.0` -> `1.0` | -2.79 MiB |
+| apk | `com.google.android.apps.bard` | updated | `1.0.667532867` -> `1.0.795460806` | +3.17 MiB |
+| apk | `com.google.android.apps.messaging` | updated | `messages.android_20241029_00_RC01.phone_dynamic` -> `messages.android_20250716_01_RC06.phone_dynamic` | +5.87 MiB |
+| apk | `com.google.android.apps.subscriptions.red` | updated | `1.212.619303886` -> `1.268.772611286` | +4.37 MiB |
+| apk | `com.google.android.as` | updated | `V.5.playstore.oemfull.651703547` -> `B.9.playstore.oemfull.791909054` | +16.07 MiB |
+| apk | `com.google.android.as.oss` | updated | `1.0.release.650247599` -> `1.0.release.811839831` | +8.31 MiB |
+| apk | `com.google.android.contacts` | updated | `4.40.48.672619802` -> `4.64.27.807337001` | +2.34 MiB |
+| apk | `com.google.android.dialer` | updated | `141.0.666893082` -> `192.0.806919635` | +16.73 MiB |
+| apk | `com.lbe.security.miui.carrieroverlay` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.mi.global.bbs` | updated | `5.4.12` -> `5.4.23` | +2.92 MiB |
+| apk | `com.mi.global.shop` | updated | `4.13.0` -> `4.24.1` | -7.68 MiB |
+| apk | `com.mi.globalminusscreen` | updated | `13.33.10` -> `13.33.45` | -1.52 MiB |
+| apk | `com.miui.cotaservice` | updated | `1.13.0.ms` -> `3.0.0.ms` | +27.7 KiB |
+| apk | `com.miui.euicc` | updated | `3.0.8` -> `4.0.5.1` | -172.7 KiB |
+| apk | `com.miui.huanji` | updated | `4.4.1.6` -> `4.5.4.6` | +2.63 MiB |
+| apk | `com.miui.tsmclient` | updated | `24.06.27.1.g` -> `25.05.27.1.g` | -51.9 KiB |
+| apk | `com.miui.videoplayer` | updated | `2025022506(MiVideo-GROM)` -> `2025060105(MiVideo-GROM)` | -1.78 MiB |
+| apk | `com.miui.yellowpage` | updated | `16.202409140` -> `23.0.251030` | +258.6 KiB |
+| apk | `com.payjoy.access` | updated | `5.1.2.0` -> `5.1.4.3` | +1.57 MiB |
+| apk | `com.tencent.soter.soterserver` | updated | `2.0.240826` -> `2.0.250708` | +8.0 KiB |
+| apk | `com.trustonic.telecoms.setup` | updated | `1.4.1-20241114131432` -> `1.5.3-20251023153806` | -8.0 KiB |
+| apk | `com.xiaomi.calendar` | updated | `16.4.0` -> `G-17.0.10` | +3.28 MiB |
+| apk | `com.xiaomi.glgm` | updated | `3.6.7.9` -> `3.6.7.22` | +1.13 MiB |
+| apk | `com.xiaomi.joyose` | updated | `2.3.92` -> `2.4.77` | +95.8 KiB |
+| apk | `com.xiaomi.midrop` | updated | `3.43.00` -> `3.47.03` | -9.31 MiB |
+| apk | `com.xiaomi.mipicks` | updated | `36.0.2.0` -> `39.8.5.0` | +4.50 MiB |
+| apk | `com.xiaomi.payment` | updated | `1.13.0-global` -> `1.15.0-global` | -16.3 KiB |
+| apk | `com.xiaomi.scanner` | updated | `13.2204.10` -> `13.2204.21` | +683.3 KiB |
+| apk | `org.ifaa.aidl.manager` | updated | `1.0.240903` -> `1.0.250812` | 0 B |
+| apk | `android.aosp.overlay` | updated | `15` -> `16` | +4.0 KiB |
+| apk | `android.aosp.overlay.telephony` | updated | `15` -> `16` | 0 B |
+| apk | `android.auto_generated_characteristics_rro` | updated | `15` -> `16` | 0 B |
+| apk | `android.autoinstalls.config.Xiaomi.model` | updated | `1` -> `1` | +195 B |
+| apk | `android.miui.home.launcher.res` | updated | `15` -> `16` | 0 B |
+| apk | `android.miui.overlay` | updated | `15` -> `16` | 0 B |
+| apk | `android.miui.overlay.telephony` | updated | `15` -> `16` | 0 B |
+| apk | `android.miui.poco.launcher.res` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.angle` | updated | `100` -> `100` | +500.0 KiB |
+| apk | `com.android.bluetooth.overlay` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.camera` | updated | `5.3.001170.0` -> `6.2.000800.1` | +6.77 MiB |
+| apk | `com.android.carrierconfig.overlay.miui` | updated | `15` -> `16` | +77.6 KiB |
+| apk | `com.android.chrome` | updated | `130.0.6723.86` -> `140.0.7339.207` | +6.75 MiB |
+| apk | `com.android.companiondevicemanager.auto_generated_characteristics_rro` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.deskclock` | updated | `16.24.0` -> `17.30.0` | +3.51 MiB |
+| apk | `com.android.hotwordenrollment.okgoogle` | updated | `15` -> `16` | +137.1 KiB |
+| apk | `com.android.hotwordenrollment.xgoogle` | updated | `15` -> `16` | +101.1 KiB |
+| apk | `com.android.imsserviceentitlement` | updated | `15` -> `16` | +521.3 KiB |
+| apk | `com.android.inputsettings.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.internal.display.cutout.emulation.corner` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.internal.display.cutout.emulation.double` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.internal.display.cutout.emulation.hole` | updated | `1.0` -> `1.0` | -4.0 KiB |
+| apk | `com.android.internal.display.cutout.emulation.tall` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.internal.display.cutout.emulation.waterfall` | updated | `1.0` -> `1.0` | -4.0 KiB |
+| apk | `com.android.internal.systemui.navbar.gestural` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.internal.systemui.navbar.threebutton` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.internal.systemui.navbar.transparent` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.managedprovisioning.overlay` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.networkstack.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.nfc` | updated | `15` -> `16` | +5.52 MiB |
+| apk | `com.android.overlay.circletosearch` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.overlay.gmscontactprovider` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.overlay.gmssettingprovider` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.overlay.gmssettings` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.overlay.systemui` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.phone.auto_generated_characteristics_rro` | updated | `15` -> `16` | +162 B |
+| apk | `com.android.phone.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.providers.downloads.ui` | updated | `24.09.06.106` -> `25.10.21.101` | -149.0 KiB |
+| apk | `com.android.providers.settings.overlay` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.providers.telephony.auto_generated_characteristics_rro` | updated | `15` -> `16` | +8.0 KiB |
+| apk | `com.android.providers.telephony.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.role.notes.enabled` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.server.telecom.overlay.miui` | updated | `15` -> `16` | +16.0 KiB |
+| apk | `com.android.settings.intelligence` | updated | `15` -> `16` | +57.2 KiB |
+| apk | `com.android.settings.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.systemui.gesture.line.overlay` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.systemui.navigation.bar.overlay` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.systemui.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.android.theme.font.notoserifsource` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.android.thememanager` | updated | `2.7.3.39-global` -> `3.0.2.25-global` | -39.25 MiB |
+| apk | `com.android.thememanager.customizethemeconfig.config.overlay` | updated | `1.0` -> `1.0` | +4.0 KiB |
+| apk | `com.android.updater` | updated | `8.8.4` -> `9.1.7` | -2.59 MiB |
+| apk | `com.android.vending` | updated | `43.5.26-31 [0] [PR] 693462648` -> `48.1.28-31 [0] [PR] 811267161` | +11.73 MiB |
+| apk | `com.android.wifi.resources.xiaomi` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.bsp.catchlog` | updated | `1.2.1` -> `1.3.7` | +298.0 KiB |
+| apk | `com.google.android.accessibility.switchaccess` | updated | `1.15.0.647194712` -> `1.16.1.798952610` | +703.2 KiB |
+| apk | `com.google.android.aicore` | updated | `0.stub.618919160` -> `0.stub.oem.aicore_stub_for_android_B_RC02.728786427` | 0 B |
+| apk | `com.google.android.apps.docs` | updated | `2.24.337.1.all.alldpi` -> `2.25.380.0.all.alldpi` | +5.22 MiB |
+| apk | `com.google.android.apps.maps` | updated | `11.131.0102` -> `25.27.04.777251107` | +10.36 MiB |
+| apk | `com.google.android.apps.photos` | updated | `7.11.0.705590205` -> `7.47.0.810631069` | +16.65 MiB |
+| apk | `com.google.android.apps.restore` | updated | `1.0.655144737` -> `1.0.802985534` | +3.24 MiB |
+| apk | `com.google.android.apps.safetyhub` | updated | `2024.06.27.647248839.release_gms` -> `2025.08.06.791860033.0-release_gms` | -531.2 KiB |
+| apk | `com.google.android.apps.tachyon` | updated | `259.0.664552474.duo.android_20240818.16_p0` -> `326.0.810633361.duo.android_20250922.02_p1` | +16.55 MiB |
+| apk | `com.google.android.apps.wellbeing` | updated | `1.15.657317133 (643127)` -> `1.32.800272665 (762847)` | +3.46 MiB |
+| apk | `com.google.android.apps.youtube.music` | updated | `7.16.52` -> `8.38.52` | +14.48 MiB |
+| apk | `com.google.android.cellbroadcastreceiver.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.google.android.cellbroadcastservice.overlay.miui` | updated | `15` -> `16` | 0 B |
+| apk | `com.google.android.configupdater` | updated | `15-12154782` -> `16-13928101` | -178.8 KiB |
+| apk | `com.google.android.gm` | updated | `2024.08.18.666993204.Release` -> `2025.09.22.811856720.Release` | +19.81 MiB |
+| apk | `com.google.android.gms` | updated | `24.33.33 (260400-666381490)` -> `25.38.30 (260400-807569344)` | +25.53 MiB |
+| apk | `com.google.android.gms.supervision` | updated | `0.1.stub` -> `1.0.800961816.phone` | +27.96 MiB |
+| apk | `com.google.android.googlequicksearchbox` | updated | `15.46.36.ve.arm64` -> `16.41.36.ve.arm64` | -22.35 MiB |
+| apk | `com.google.android.inputmethod.latin` | updated | `14.4.07.646482735-release-arm64-v8a` -> `16.0.5.804347959-release-arm64-v8a` | +2.73 MiB |
+| apk | `com.google.android.marvin.talkback` | updated | `15.0.0.639625893` -> `16.1.0.808839780` | +8.58 MiB |
+| apk | `com.google.android.modulemetadata` | updated | `2024-10-01S+` -> `2025-09-01S+` | 0 B |
+| apk | `com.google.android.onetimeinitializer` | updated | `15-12154782` -> `16-13928101` | +828.7 KiB |
+| apk | `com.google.android.overlay.devicelockcontroller` | updated | `1.0` -> `1.0` | -4.0 KiB |
+| apk | `com.google.android.overlay.gmsconfig.common` | updated | `1.0` -> `1.0` | -4.0 KiB |
+| apk | `com.google.android.overlay.gmsconfig.geotz` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.google.android.overlay.gmsconfig.gsa` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.google.android.overlay.gmsconfig.personalsafety` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.google.android.overlay.gmsconfig.photos` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.google.android.overlay.modules.captiveportallogin.forframework` | updated | `1.0` -> `1.0` | 0 B |
+| apk | `com.google.android.overlay.modules.documentsui` | updated | `1.0` -> `1.0` | 0 B |
+| ... | `... and 230 more updated in diff JSON` | - | - | - |
+
+</details>
+
+<details>
+<summary>Native ELF binaries & shared libraries (+337 / -199 / 411 DT_NEEDED changed, 1713 rebuilt)</summary>
+
+- Added `odm/bin/hw/vendor.xiaomi.hardware.seaaudio-service` (aarch64)
+- Added `odm/lib/vendor.xiaomi.hardware.misauth-V1-ndk.so` (arm)
+- Added `odm/lib64/camera/plugins/com.xiaomi.plugin.heifedit.so` (aarch64)
+- Added `odm/lib64/libcameraheif.so` (aarch64)
+- Added `odm/lib64/vendor.xiaomi.hardware.misauth-V1-ndk.so` (aarch64)
+- Added `odm/lib64/vendor.xiaomi.hardware.seaaudio-V1-ndk.so` (aarch64)
+- Added `product/lib/libc++.so` (arm)
+- Added `product/lib/libframesequence.so` (arm)
+- Added `product/lib/libgiftranscode.so` (arm)
+- Added `product/lib64/libc++.so` (aarch64)
+- Added `product/lib64/libframesequence.so` (aarch64)
+- Added `product/lib64/libgiftranscode.so` (aarch64)
+- Added `system/system/bin/aconfigd-system` (aarch64)
+- Added `system/system/bin/alloctop` (aarch64)
+- Added `system/system/bin/cpu-target-features` (aarch64)
+- Added `system/system/bin/pbtombstone` (aarch64)
+- Added `system/system/bin/prefetch` (aarch64)
+- Added `system/system/bin/spkcal` (aarch64)
+- Added `system/system/bin/tinycap` (aarch64)
+- Added `system/system/bin/tinyhostless` (aarch64)
+- Added `system/system/bin/tinymix` (aarch64)
+- Added `system/system/bin/tinypcminfo` (aarch64)
+- Added `system/system/bin/tinyplay` (aarch64)
+- Added `system/system/lib/aconfig_view_accessibility_flags_c_lib.so` (arm)
+- Added `system/system/lib/android.adpf.sessionmanager_aidl-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.audio.common-V4-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.audio.core-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.audio.core.sounddose-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.audio.effect-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.audio.sounddose-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.common-V2-cpp.so` (arm)
+- Added `system/system/lib/android.hardware.common.fmq-V1-cpp.so` (arm)
+- Added `system/system/lib/android.hardware.drm.common-V1-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.gnss-V6-cpp.so` (arm)
+- Added `system/system/lib/android.hardware.graphics.common-V6-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.graphics.composer3-V4-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.power-V6-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.radio-V4-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.secure_element-V1-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.sensors-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.thermal-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.tv.input-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.tv.tuner-V3-ndk.so` (arm)
+- Added `system/system/lib/android.hardware.vibrator-V3-ndk.so` (arm)
+- Added `system/system/lib/android.media.audio.common.types-V4-cpp.so` (arm)
+- Added `system/system/lib/android.media.audio.common.types-V4-ndk.so` (arm)
+- Added `system/system/lib/android.media.audio.eraser.types-V1-ndk.so` (arm)
+- Added `system/system/lib/android.os.statsbootstrap_aidl-cpp.so` (arm)
+- Added `system/system/lib/android.os.vibrator.flags-aconfig-cc.so` (arm)
+- Added `system/system/lib/av-audio-types-aidl-ndk.so` (arm)
+- ... and 287 more added binaries in diff JSON
+- Removed `odm/lib64/temp/libMiPhotoFilter.so` (aarch64)
+- Removed `odm/lib64/temp/libminikin.xiaomi.so` (aarch64)
+- Removed `odm/lib64/temp/librendercore.so` (aarch64)
+- Removed `system/system/bin/aconfigd` (aarch64)
+- Removed `system/system/bin/fsverity_init` (aarch64)
+- Removed `system/system/bin/printflags` (aarch64)
+- Removed `system/system/bin/trace_redactor` (aarch64)
+- Removed `system/system/bin/uprobestats` (aarch64)
+- Removed `system/system/lib/android.hardware.audio.common-V3-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.common@5.0-util.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.common@5.0.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.core-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.core.sounddose-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.effect-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.effect@5.0-util.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.effect@5.0.so` (arm)
+- Removed `system/system/lib/android.hardware.audio.sounddose-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.audio@5.0-util.so` (arm)
+- Removed `system/system/lib/android.hardware.audio@5.0.so` (arm)
+- Removed `system/system/lib/android.hardware.gnss-V3-cpp.so` (arm)
+- Removed `system/system/lib/android.hardware.graphics.common-V5-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.graphics.composer3-V3-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.power-V5-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.radio-V3-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.sensors-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.thermal-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.tv.input-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.tv.tuner-V2-ndk.so` (arm)
+- Removed `system/system/lib/android.hardware.vibrator-V2-cpp.so` (arm)
+- Removed `system/system/lib/android.hardware.vibrator@1.0.so` (arm)
+- Removed `system/system/lib/android.hardware.vibrator@1.1.so` (arm)
+- Removed `system/system/lib/android.hardware.vibrator@1.2.so` (arm)
+- Removed `system/system/lib/android.hardware.vibrator@1.3.so` (arm)
+- Removed `system/system/lib/android.media.audio.common.types-V5-cpp.so` (arm)
+- Removed `system/system/lib/android.media.audio.common.types-V5-ndk.so` (arm)
+- Removed `system/system/lib/av-audio-types-aidl-V1-ndk.so` (arm)
+- Removed `system/system/lib/libaudiohal@5.0.so` (arm)
+- Removed `system/system/lib/libcups.so` (arm)
+- Removed `system/system/lib/libhidcommand_jni.so` (arm)
+- Removed `system/system/lib/libjni_deviceAsWebcam.so` (arm)
+- Removed `system/system/lib/liblayers_proto.so` (arm)
+- Removed `system/system/lib/libmicontinuity_sdk.so` (arm)
+- Removed `system/system/lib/libprintspooler_jni.so` (arm)
+- Removed `system/system/lib/libuinputcommand_jni.so` (arm)
+- Removed `system/system/lib/libvideorecoverystub.so` (arm)
+- Removed `system/system/lib/libwfds.so` (arm)
+- Removed `system/system/lib/libyuv.so` (arm)
+- Removed `system/system/lib/vendor.xiaomi.hardware.bgservice@1.0.so` (arm)
+- Removed `system/system/lib64/android.hardware.audio.common-V3-ndk.so` (aarch64)
+- Removed `system/system/lib64/android.hardware.audio.common@5.0-util.so` (aarch64)
+- ... and 149 more removed binaries in diff JSON
+- Dependencies changed `odm/bin/mrmd_mitee`: +vendor.xiaomi.hardware.misauth-V1-ndk.so
+- Dependencies changed `odm/bin/mtd_mitee`: -libbase.so
+- Dependencies changed `odm/bin/payjoyca`: +libbinder.so
+- Dependencies changed `odm/bin/payjoyca_test`: +libbinder.so
+- Dependencies changed `odm/lib/libmiriskmanager_mitee.so`: +vendor.xiaomi.hardware.misauth-V1-ndk.so
+- Dependencies changed `odm/lib/libmpayjoy.so`: +libbinder.so
+- Dependencies changed `odm/lib64/camera/plugins/com.xiaomi.plugin.videofilter.so`: +libMiPhotoFilter.so; -libMiVideoFilter.so
+- Dependencies changed `odm/lib64/camera/plugins/com.xiaomi.plugin.watermark.so`: +libMiPhotoFilter.so
+- Dependencies changed `odm/lib64/libmiriskmanager_mitee.so`: +vendor.xiaomi.hardware.misauth-V1-ndk.so
+- Dependencies changed `odm/lib64/libmpayjoy.so`: +libbinder.so
+- Dependencies changed `system/system/bin/abb`: +libprocessgroup.so
+- Dependencies changed `system/system/bin/aflags`: -libaconfig_device_paths.dylib.so,libaconfig_rust_proto.dylib.so,libaconfig_storage_file.dylib.so,libaconfig_storage_protos.dylib.so,libclap.dylib.so,libclap_lex.dylib.so,libnix.dylib.so,libprotobuf.dylib.so,libregex.dylib.so
+- Dependencies changed `system/system/bin/apexd`: +apexd_flags_c_lib.so,libfs_mgr.so,server_configurable_flags.so
+- Dependencies changed `system/system/bin/atrace`: -libpdx_default_transport.so
+- Dependencies changed `system/system/bin/audioserver`: +android.hardware.audio.core.sounddose-V3-ndk.so,android.media.audio-aconfig-cc.so,android.media.audio.common.types-V4-cpp.so,audio-permission-aidl-cpp.so,com.android.media.audioserver-aconfig-cc.so,libaudiopermission.so,libdynamicaudiolog.so,libeffectsconfig.so,libmisight.so,soc_flags_lib_cc.so; -android.hardware.audio.core.sounddose-V2-ndk.so,android.media.audio.common.types-V5-cpp.so,libmedia.so,libvoicechange.so,vendor.dolby_3_8_5.hardware.dms@2.0.so
+- Dependencies changed `system/system/bin/bpfloader`: +libandroid_logger.dylib.so,libanyhow.dylib.so,libbpf.so,libbpf_android.so,liblibbpf_rs.dylib.so,liblog_rust.dylib.so,libstd.dylib.so; -libbase.so,libc++.so,libdl.so,liblog.so,libm.so
+- Dependencies changed `system/system/bin/cameraserver`: +android.hardware.common-V2-cpp.so,android.hardware.common.fmq-V1-cpp.so,android.hardware.graphics.common-V6-ndk.so,libguiflags.so,libtinyxml2.so; -android.companion.virtualdevice.flags-aconfig-cc.so,android.hardware.graphics.common-V5-ndk.so
+- Dependencies changed `system/system/bin/credstore`: +android.hardware.security.keymint-V4-ndk.so; -android.hardware.security.keymint-V3-ndk.so
+- Dependencies changed `system/system/bin/debuggerd`: +libprocessgroup.so
+- Dependencies changed `system/system/bin/dump.erofs`: -libc++.so
+- Dependencies changed `system/system/bin/fsck.erofs`: -libc++.so
+- Dependencies changed `system/system/bin/gatekeeperd`: +android.hardware.security.keymint-V4-ndk.so; -android.hardware.security.keymint-V3-ndk.so
+- Dependencies changed `system/system/bin/gpuservice`: +gpuservice_multiuser_flags_c_lib.so,libaconfig_storage_read_api_cc.so,libprotobuf-cpp-lite.so,server_configurable_flags.so
+- Dependencies changed `system/system/bin/gsid`: -libprocessgroup.so
+- Dependencies changed `system/system/bin/hw/android.system.suspend-service`: +libaconfig_storage_read_api_cc.so,server_configurable_flags.so
+- Dependencies changed `system/system/bin/init`: +libkeyutils.so,soc_flags_lib_cc.so; -libhidl-gen-utils.so
+- Dependencies changed `system/system/bin/keystore_cli_v2`: +android.system.keystore2-V5-ndk.so; -android.system.keystore2-V4-ndk.so
+- Dependencies changed `system/system/bin/lpdumpd`: -libsnapshot.so
+- Dependencies changed `system/system/bin/mediaserver32`: +libaconfig_storage_read_api_cc.so,libbase.so,libbinder_ndk.so,server_configurable_flags.so
+- Dependencies changed `system/system/bin/mediaserver64`: +libaconfig_storage_read_api_cc.so,libbase.so,libbinder_ndk.so,server_configurable_flags.so
+- Dependencies changed `system/system/bin/mkfs.erofs`: -libc++.so
+- Dependencies changed `system/system/bin/ndc`: +netd_aidl_interface-V17-cpp.so; -netd_aidl_interface-V15-cpp.so
+- Dependencies changed `system/system/bin/netd`: +netd_aidl_interface-V17-cpp.so; -netd_aidl_interface-V15-cpp.so
+- Dependencies changed `system/system/bin/otapreopt_chroot`: +libfs_mgr.so
+- Dependencies changed `system/system/bin/prng_seeder`: +libanstyle.dylib.so,libclap_builder.dylib.so,librustutils.dylib.so; -libclap.dylib.so,libcutils.so
+- Dependencies changed `system/system/bin/screencap`: +libhwui.so
+- Dependencies changed `system/system/bin/servicemanager`: +libperfetto_c.so
+- Dependencies changed `system/system/bin/sfdo`: +libclap_builder.dylib.so; -libclap.dylib.so,libonce_cell.dylib.so
+- Dependencies changed `system/system/bin/sgdisk`: +liblog.so
+- Dependencies changed `system/system/bin/storaged`: +android.hardware.health-V4-ndk.so; -android.hardware.health-V3-ndk.so
+- Dependencies changed `system/system/bin/surfaceflinger`: +android.adpf.sessionmanager_aidl-ndk.so,android.hardware.drm.common-V1-ndk.so,android.hardware.graphics.allocator-V2-ndk.so,android.hardware.graphics.common-V6-ndk.so,android.hardware.graphics.composer3-V4-ndk.so,android.os.flags-aconfig-cc-host.so,libcrypto.so,libstatslog_surfaceflinger.so,libtracing_perfetto.so,libutilscallstack.so,libvndksupport.so,vendor.mediatek.framework.mtksf_ext-V9-ndk.so; -android.hardware.graphics.composer3-V3-ndk.so,android.hardware.power-V5-ndk.so,libmstylus.so,vendor.mediatek.framework.mtksf_ext-V4-ndk.so
+- Dependencies changed `system/system/bin/toybox`: -libprocessgroup.so
+- Dependencies changed `system/system/bin/update_engine`: +libupdate_engine_stable-V3-cpp.so; -libupdate_engine_stable-V2-cpp.so
+- Dependencies changed `system/system/bin/update_engine_client`: +libbase.so
+- Dependencies changed `system/system/bin/virtual_camera`: +android.companion.virtualdevice.flags-aconfig-cc.so
+- Dependencies changed `system/system/bin/vold`: +android.system.keystore2-V5-ndk.so,libkeyutils.so,liblp.so; -android.system.keystore2-V4-ndk.so
+- Dependencies changed `system/system/bin/vold_prepare_subdirs`: +libmisight.so
+- Dependencies changed `system/system/bin/wificond`: +android.system.keystore2-V5-ndk.so; -android.system.keystore2-V4-ndk.so
+- Dependencies changed `system/system/bin/ziptool`: +liblog.so
+- Dependencies changed `system/system/lib/aaudio-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/aconfig_mediacodec_flags_c_lib.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/aconfig_text_flags_c_lib.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android.companion.virtualdevice.flags-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android.database.sqlite-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android.frameworks.sensorservice-V1-ndk.so`: +android.hardware.sensors-V3-ndk.so; -android.hardware.sensors-V2-ndk.so
+- Dependencies changed `system/system/lib/android.hardware.drm-V1-ndk.so`: +android.hardware.drm.common-V1-ndk.so
+- Dependencies changed `system/system/lib/android.hardware.graphics.allocator-V2-ndk.so`: +android.hardware.graphics.common-V6-ndk.so; -android.hardware.graphics.common-V5-ndk.so
+- Dependencies changed `system/system/lib/android.media.audiopolicy-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android.os.flags-aconfig-cc-host.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android.os.flags-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/android_location_flags_c_lib.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/audioclient-types-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/audioflinger-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/audiopolicy-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so,volumegroupcallback-aidl-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/audiopolicy-types-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/av-types-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/camera_platform_flags_c_lib.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/com.android.media.aaudio-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/com.android.media.audio-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/com.android.media.audioclient-aconfig-cc.so`: -server_configurable_flags.so
+- Dependencies changed `system/system/lib/effect-aidl-cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/graphicbuffersource-aidl-ndk.so`: +android.hardware.graphics.common-V6-ndk.so; -android.hardware.graphics.common-V5-ndk.so
+- Dependencies changed `system/system/lib/libEGL.so`: +libaconfig_storage_read_api_cc.so,libegl_flags.so,libz.so
+- Dependencies changed `system/system/lib/libaaudio.so`: +libaudiofoundation.so
+- Dependencies changed `system/system/lib/libaaudio_internal.so`: +android.media.audio.common.types-V4-cpp.so,libaudiofoundation.so,libbase.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/libadbd_fs.so`: +libprocessgroup.so
+- Dependencies changed `system/system/lib/libandroid.so`: +android.hardware.power-V6-ndk.so,dynamic_instrumentation_manager_aidl-cpp.so; -android.hardware.power-V5-ndk.so
+- Dependencies changed `system/system/lib/libandroid_runtime.so`: +android.hardware.common-V2-cpp.so,android.hardware.common-V2-ndk.so,android.hardware.common.fmq-V1-cpp.so,android.hardware.common.fmq-V1-ndk.so,android.media.audio.common.types-V4-cpp.so,camera_platform_flags_c_lib.so,libaconfig_storage_read_api_cc.so,libdebugstore_cxx.so,libfmq.so,libmediautils.so,libxqos.so,soc_flags_lib_cc.so,volumegroupcallback-aidl-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- Dependencies changed `system/system/lib/libandroid_servers.so`: +android.hardware.gnss-V6-cpp.so,android.hardware.graphics.common-V6-ndk.so,android.hardware.power-V6-ndk.so,android.hardware.thermal-V3-ndk.so,android.hardware.tv.input-V3-ndk.so,android.hardware.vibrator-V3-ndk.so,android.os.vibrator.flags-aconfig-cc.so,android_location_flags_c_lib.so; -android.hardware.gnss-V3-cpp.so,android.hardware.graphics.common-V5-ndk.so,android.hardware.power-V5-ndk.so,android.hardware.thermal-V2-ndk.so,android.hardware.tv.input-V2-ndk.so,android.hardware.vibrator-V2-cpp.so,android.hardware.vibrator@1.0.so,android.hardware.vibrator@1.1.so,android.hardware.vibrator@1.2.so,android.hardware.vibrator@1.3.so
+- Dependencies changed `system/system/lib/libaudio_aidl_conversion_common_cpp.so`: +android.media.audio.common.types-V4-cpp.so; -android.media.audio.common.types-V5-cpp.so
+- ... and 331 more dependency changes in diff JSON
+
+</details>
+
+### Partition Filesystem Summary
+
+| Partition | Added | Removed | Modified | Unchanged | Derived Folded |
+|---|---:|---:|---:|---:|---:|
+| `mi_ext` | 102 | 23 | 38 | 128 | 0 |
+| `odm` | 25 | 10 | 188 | 968 | 0 |
+| `odm_dlkm` | 0 | 0 | 1 | 4 | 0 |
+| `product` | 372 | 213 | 533 | 933 | 170 |
+| `system` | 340 | 214 | 2387 | 1410 | 1067 |
+| `system_dlkm` | 0 | 0 | 62 | 9 | 0 |
+| `system_ext` | 899 | 578 | 1269 | 530 | 595 |
+| `vendor` | 26 | 12 | 273 | 5756 | 0 |
+| `vendor_dlkm` | 3 | 0 | 242 | 8 | 0 |
+
+> Note: 49 diff hunk/table section(s) were truncated in Markdown/JSON (`boot_ramdisk:vendor_boot/vendor_ramdisk00_type1:vendor_file_contexts, boot_ramdisk:vendor_boot/vendor_ramdisk00_type1:vendor_property_contexts, boot_ramdisk:vendor_boot/vendor_ramdisk01_recovery:vendor_file_contexts, boot_ramdisk:vendor_boot/vendor_ramdisk01_recovery:vendor_property_contexts, kernel_modules:changed_md_list, vintf:hals_md_list, init_and_fstab:system/system/etc/init/atrace.rc, init_and_fstab:system/system/etc/init/audioserver.rc`, ...).
