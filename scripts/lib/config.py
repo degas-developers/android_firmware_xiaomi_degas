@@ -61,6 +61,7 @@ class DiffConfig:
 
     snapshot_asset_name: str = "snapshot.json.gz"
     diffs_subdir: str = "diffs"
+    diffs_branch: str = "diffs"
     derived_artifact_extensions: tuple[str, ...] = DEFAULT_DERIVED_ARTIFACT_EXTENSIONS
     metadata_prop_patterns: tuple[str, ...] = DEFAULT_METADATA_PROP_PATTERNS
     text_file_patterns: tuple[str, ...] = DEFAULT_TEXT_FILE_PATTERNS
@@ -114,6 +115,13 @@ class DeviceConfig:
         """Return target `owner/repo`, preferring explicit override, then `GITHUB_REPOSITORY`."""
         return override or os.environ.get("GITHUB_REPOSITORY") or self.default_repository
 
+    def diff_md_url(self, repo: str, region: str, release_tag: str, md_asset: str) -> str:
+        """Return the browser-viewable Markdown URL on `diffs_branch`, or release download URL."""
+        branch = self.diff.diffs_branch.strip()
+        if branch:
+            return f"https://github.com/{repo}/blob/{branch}/{region}/{md_asset}"
+        return f"https://github.com/{repo}/releases/download/{release_tag}/{md_asset}"
+
 
 def load_config(path: str | Path | None = None) -> DeviceConfig:
     """Load and validate `config/device.json` into a `DeviceConfig` instance."""
@@ -140,6 +148,7 @@ def load_config(path: str | Path | None = None) -> DeviceConfig:
     diff_cfg = DiffConfig(
         snapshot_asset_name=str(diff_raw.get("snapshot_asset_name", "snapshot.json.gz")),
         diffs_subdir=str(diff_raw.get("diffs_subdir", "diffs")),
+        diffs_branch=str(diff_raw.get("diffs_branch", "diffs")),
         derived_artifact_extensions=tuple(
             diff_raw.get("derived_artifact_extensions", DEFAULT_DERIVED_ARTIFACT_EXTENSIONS)
         ),

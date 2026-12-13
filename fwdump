@@ -29,6 +29,7 @@ from scripts import (  # noqa: E402
     publish_release,
     restore_firmware,
     snapshot_firmware,
+    sync_diffs_branch,
     update_index,
     validate_manifests,
 )
@@ -56,6 +57,7 @@ SCRIPT_DISPATCH = {
     "diff": diff_firmware.main,
     "plan-diffs": plan_diffs.main,
     "apply-diff-results": apply_diff_results.main,
+    "sync-diffs-branch": sync_diffs_branch.main,
 }
 
 
@@ -551,6 +553,7 @@ def print_help() -> None:
         "  diff                Compare two builds or snapshots into .md and .json reports\n"
         "  plan-diffs          Plan sequential oldest-to-newest diff pairs per region\n"
         "  apply-diff-results  Merge diff result JSON files into manifests/diffs/\n"
+        "  sync-diffs-branch   Mirror diff-*.md reports to the orphan diffs branch\n"
         "  index               Regenerate README.md tables and index.json\n"
         "  restore             Download a release and reconstruct flashable fastboot files\n\n"
         "Composite commands:\n"

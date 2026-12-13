@@ -443,6 +443,7 @@ All automation lives in `scripts/` as modular, single-purpose Python scripts tha
 | `./fwdump diff` | `scripts/diff_firmware.py` | Compare two firmware releases or `snapshot.json.gz` files into `diff-<from>-to-<to>.md` and `.json` reports. |
 | `./fwdump plan-diffs` | `scripts/plan_diffs.py` | Walk each region strictly oldest-to-newest to plan undiffed consecutive build pairs and emit the Actions matrix. |
 | `./fwdump apply-diff-results` | `scripts/apply_diff_results.py` | Merge diff result JSON files and live GitHub diff assets into `manifests/diffs/*.json`. |
+| `./fwdump sync-diffs-branch` | `scripts/sync_diffs_branch.py` | Mirror rendered `diff-*.md` reports to the orphan `diffs` branch for browser viewing. |
 | `./fwdump index` | `scripts/update_index.py` | Regenerate the ordered `README.md` firmware and diff tables and `index.json` (`--check` fails on drift). |
 | `./fwdump restore` | `scripts/restore_firmware.py` | End-user tool: fetch a release (or selected files), verify SHA-256 checksums, join split parts, and rebuild the flashable folder tree. |
 | `./fwdump dump <ver>` | *(composite)* | Run `probe -> download -> extract --delete-archive -> snapshot -> publish` end-to-end with automatic temporary directory cleanup. |
@@ -498,7 +499,7 @@ flowchart LR
 1. **Dual-source discovery:** `check_updates.py` cross-checks Mi Community's `getlinepackagelist` API (which publishes `global_dc` / `MIDC`) with XiaomiFirmwareUpdater's `miui-updates-tracker` feeds (which catch `id`, `tr`, and regional builds omitted from Mi Community), then verifies every candidate directly against Xiaomi's live CDNs (`cdnorg.d.miui.com` and `bn.d.miui.com`).
 2. **New-release preemption:** `plan_dumps.py` places the newest pending build of each region in Tier 1 ahead of historical backfill, so newly released HyperOS updates are mirrored immediately even while older versions are still backfilling.
 3. **Atomic publishing and single-commit sync:** Matrix jobs upload to draft releases, verify all asset byte sizes before publishing, and pass small result artifacts to `finalize`, which commits updated `manifests/*.json`, `manifests/diffs/*.json`, `README.md`, and `index.json` in a single race-free commit.
-4. **Sequential per-region diffing:** New dumps automatically include `snapshot.json.gz`, allowing `dump.yml`'s `finalize` job to diff newly ready adjacent pairs immediately and attach `diff-<from>-to-<to>.{md,json}` plus a Markdown summary block directly to the newer GitHub Release. Meanwhile, `diff.yml` walks historical releases independently per region from oldest to newest (`v_0 -> v_1`, `v_1 -> v_2`, ...) while rendering the `README.md` tables and `index.json` latest to oldest.
+4. **Sequential per-region diffing:** New dumps automatically include `snapshot.json.gz`, allowing `dump.yml`'s `finalize` job to diff newly ready adjacent pairs immediately, attach `diff-<from>-to-<to>.{md,json}` plus a Markdown summary block to the newer GitHub Release, and mirror the `.md` reports to the orphan `diffs` branch for direct browser viewing. Meanwhile, `diff.yml` walks historical releases independently per region from oldest to newest (`v_0 -> v_1`, `v_1 -> v_2`, ...) while rendering the `README.md` tables and `index.json` latest to oldest.
 
 ---
 

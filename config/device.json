@@ -99,6 +99,7 @@
   "diff": {
     "snapshot_asset_name": "snapshot.json.gz",
     "diffs_subdir": "diffs",
+    "diffs_branch": "diffs",
     "derived_artifact_extensions": [
       ".odex",
       ".vdex",

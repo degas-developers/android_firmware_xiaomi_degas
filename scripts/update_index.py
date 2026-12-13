@@ -107,14 +107,14 @@ def render_latest_table(
         access = _build_access_cell(newest, config, repo)
         if newest.get("status") == "released" and newest["version"] in diff_by_to:
             d = diff_by_to[newest["version"]]
-            diff_url = f"https://github.com/{repo}/releases/download/{d['release_tag']}/{d['md_asset']}"
+            diff_url = config.diff_md_url(repo, region_key, d["release_tag"], d["md_asset"])
             access = f"{access} \u00b7 [Diff]({diff_url})"
         elif newest.get("status") != "released" and newest_released:
             rel_links = _release_links(repo, newest_released["release_tag"], config.direct_assets)
             if newest_released["version"] in diff_by_to:
                 d = diff_by_to[newest_released["version"]]
                 rel_links.append(
-                    f"[Diff](https://github.com/{repo}/releases/download/{d['release_tag']}/{d['md_asset']})"
+                    f"[Diff]({config.diff_md_url(repo, region_key, d['release_tag'], d['md_asset'])})"
                 )
             latest_rel_links = " \u00b7 ".join(rel_links)
             access = f"{access} (latest dump `{newest_released['version']}`: {latest_rel_links})"
@@ -164,7 +164,7 @@ def render_archive_sections(
             access = _build_access_cell(build, config, repo)
             if build.get("status") == "released" and build["version"] in diff_by_to:
                 d = diff_by_to[build["version"]]
-                diff_url = f"https://github.com/{repo}/releases/download/{d['release_tag']}/{d['md_asset']}"
+                diff_url = config.diff_md_url(repo, region_key, d["release_tag"], d["md_asset"])
                 access = f"{access} \u00b7 [Diff]({diff_url})"
             blocks.append(
                 f"| `{build['version']}` | {build['hyperos']} | {build['android']} | "
@@ -233,10 +233,11 @@ def render_diffs_sections(
                 sp_col = sp_t if sp_f == sp_t else f"{sp_f} -> {sp_t}"
 
                 tag = entry["release_tag"]
+                md_url = config.diff_md_url(repo, region_key, tag, entry["md_asset"])
                 reports = " \u00b7 ".join(
                     [
                         f"[Summary]({base}/tag/{tag})",
-                        f"[diff.md]({base}/download/{tag}/{entry['md_asset']})",
+                        f"[diff.md]({md_url})",
                         f"[diff.json]({base}/download/{tag}/{entry['json_asset']})",
                     ]
                 )
@@ -285,10 +286,12 @@ def build_index_json(
         diff_by_to: dict[str, dict[str, Any]] = {}
         for d in raw_diffs:
             tag = d["release_tag"]
+            md_dl_url = f"{base_releases}/download/{tag}/{d['md_asset']}"
             enriched_diff = {
                 **d,
                 "summary_url": f"{base_releases}/tag/{tag}",
-                "md_url": f"{base_releases}/download/{tag}/{d['md_asset']}",
+                "md_url": config.diff_md_url(repo, region_key, tag, d["md_asset"]),
+                "md_download_url": md_dl_url,
                 "json_url": f"{base_releases}/download/{tag}/{d['json_asset']}",
             }
             diff_entries.append(enriched_diff)
@@ -297,6 +300,7 @@ def build_index_json(
                     "from_version": d["from_version"],
                     "summary_url": enriched_diff["summary_url"],
                     "md_url": enriched_diff["md_url"],
+                    "md_download_url": md_dl_url,
                     "json_url": enriched_diff["json_url"],
                     "highlights": d["highlights"],
                 }

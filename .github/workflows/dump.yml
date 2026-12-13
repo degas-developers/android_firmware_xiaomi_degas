@@ -213,6 +213,7 @@ jobs:
           ./fwdump apply-diff-results --sync-github "${diff_files[@]}"
           ./fwdump validate
           ./fwdump index
+          ./fwdump sync-diffs-branch --push
 
       - name: Write workflow summary
         env:

@@ -184,6 +184,9 @@ def test_end_to_end_diff_queue_and_readme_index(tmp_path: Path, monkeypatch: Any
     assert "diff-OS1.0.6.0.UNEMIDC-to-OS2.0.5.0.VNEMIDC.md" in uploaded_assets["OS2.0.5.0.VNEMIDC"]
     assert "diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in uploaded_assets["OS3.0.6.0.WNEMIDC"]
     assert "### Changes Since `OS2.0.5.0.VNEMIDC`" in updated_bodies["OS3.0.6.0.WNEMIDC"]
+    assert "blob/diffs/global_dc/diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in (
+        updated_bodies["OS3.0.6.0.WNEMIDC"]
+    )
 
     res_files = sorted(str(p) for p in results_dir.glob("*.json"))
     assert len(res_files) == 2
@@ -238,17 +241,22 @@ def test_end_to_end_diff_queue_and_readme_index(tmp_path: Path, monkeypatch: Any
     latest_section = readme_text.split(update_index.LATEST_START)[1].split(update_index.LATEST_END)[0]
     archive_section = readme_text.split(update_index.ARCHIVE_START)[1].split(update_index.ARCHIVE_END)[0]
     diffs_section = readme_text.split(update_index.DIFFS_START)[1].split(update_index.DIFFS_END)[0]
-    assert "diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in latest_section
-    assert "diff-OS1.0.6.0.UNEMIDC-to-OS2.0.5.0.VNEMIDC.md" in archive_section
-    assert "diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in archive_section
+    assert "blob/diffs/global_dc/diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in latest_section
+    assert "blob/diffs/global_dc/diff-OS1.0.6.0.UNEMIDC-to-OS2.0.5.0.VNEMIDC.md" in archive_section
+    assert "blob/diffs/global_dc/diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in archive_section
     assert "2/2 diffs" in diffs_section
     assert diffs_section.index("OS3.0.6.0.WNEMIDC") < diffs_section.index("OS1.0.6.0.UNEMIDC")
-    assert "diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in diffs_section
+    assert "blob/diffs/global_dc/diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md" in diffs_section
 
     idx_data = json.loads(index_json.read_text(encoding="utf-8"))
     assert idx_data["summary"]["total_diffs"] == 2
     assert idx_data["regions"]["global_dc"]["diff_count"] == 2
-    assert idx_data["regions"]["global_dc"]["builds"][0]["diff"]["from_version"] == "OS2.0.5.0.VNEMIDC"
+    latest_diff = idx_data["regions"]["global_dc"]["builds"][0]["diff"]
+    assert latest_diff["from_version"] == "OS2.0.5.0.VNEMIDC"
+    assert latest_diff["md_url"].endswith(
+        "/blob/diffs/global_dc/diff-OS2.0.5.0.VNEMIDC-to-OS3.0.6.0.WNEMIDC.md"
+    )
+    assert "/releases/download/" in latest_diff["md_download_url"]
 
 
 def test_retroactive_unsnapshotted_releases_and_new_dump_republish(

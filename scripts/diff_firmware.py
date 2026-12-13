@@ -1933,6 +1933,7 @@ def render_release_diff_summary(
     report: dict[str, Any],
     repo: str,
     release_tag: str,
+    config: DeviceConfig | None = None,
 ) -> str:
     """Render a concise diff summary block suitable for embedding in GitHub Release Notes."""
     frm = report["from"]
@@ -1940,6 +1941,18 @@ def render_release_diff_summary(
     hi = report["highlights"]
     md_asset, json_asset = diff_asset_names(frm["version"], to["version"])
     base_dl = f"https://github.com/{repo}/releases/download/{release_tag}"
+    region = report.get("region")
+    if config and config.diff.diffs_branch.strip() and region:
+        view_url = config.diff_md_url(repo, region, release_tag, md_asset)
+        reports_line = (
+            f"Full reports: [View diff.md]({view_url}) | "
+            f"[Download diff.md]({base_dl}/{md_asset}) | "
+            f"[{json_asset}]({base_dl}/{json_asset})"
+        )
+    else:
+        reports_line = (
+            f"Full reports: [{md_asset}]({base_dl}/{md_asset}) | [{json_asset}]({base_dl}/{json_asset})"
+        )
 
     hos = f"{hi.get('hyperos_from') or '-'} -> {hi.get('hyperos_to') or '-'}"
     and_v = f"{hi.get('android_from') or '-'} -> {hi.get('android_to') or '-'}"
@@ -1975,7 +1988,7 @@ def render_release_diff_summary(
         f"| Fastboot / Super / Props | {counts_s} |",
         f"| Packages (APK / APEX) | {pkgs_s} |",
         "",
-        f"Full reports: [{md_asset}]({base_dl}/{md_asset}) | [{json_asset}]({base_dl}/{json_asset})",
+        reports_line,
     ]
     return "\n".join(lines)
 
@@ -2021,7 +2034,7 @@ def publish_diff_artifacts(
                 f"got {remote_size}, expected {local_size}"
             )
 
-    summary_md = render_release_diff_summary(report, repo, to_ver)
+    summary_md = render_release_diff_summary(report, repo, to_ver, config=config)
     current_body = release.get("body") or ""
     updated_body = publish_release.upsert_release_diff_summary(current_body, summary_md)
     if updated_body != current_body:
