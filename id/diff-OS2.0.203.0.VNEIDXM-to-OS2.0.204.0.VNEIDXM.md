@@ -314,7 +314,7 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+4 / -0 / 0 DT_NEEDED changed, 16 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+4 / -0 / 0 DT_NEEDED changed, 0 symbol ABI changed, 16 rebuilt)</summary>
 
 - Added `system_ext/lib/extractors/libglmidiextractor.so` (arm)
 - Added `system_ext/lib/extractors/libglmp4extractor.so` (arm)

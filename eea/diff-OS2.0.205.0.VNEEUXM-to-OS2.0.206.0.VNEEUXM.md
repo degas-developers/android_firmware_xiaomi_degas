@@ -327,8 +327,11 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 29 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 3 symbol ABI changed, 26 rebuilt)</summary>
 
+- Symbols changed `vendor/lib/nfc_nci.nqx.default.hw.so`: +imports (2): `getpid`, `kill`
+- Symbols changed `vendor/lib64/nfc_nci.nqx.default.hw.so`: +imports (2): `getpid`, `kill`
+- Symbols changed `vendor/lib64/libmicamera_hal_core.so`: +imports (1): `strcmp`
 
 </details>
 

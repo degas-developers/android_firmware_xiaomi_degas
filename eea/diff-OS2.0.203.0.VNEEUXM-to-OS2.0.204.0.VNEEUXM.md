@@ -311,7 +311,7 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 24 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 0 symbol ABI changed, 24 rebuilt)</summary>
 
 
 </details>

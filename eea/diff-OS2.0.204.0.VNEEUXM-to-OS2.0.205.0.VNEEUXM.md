@@ -369,7 +369,7 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 25 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 0 symbol ABI changed, 25 rebuilt)</summary>
 
 
 </details>

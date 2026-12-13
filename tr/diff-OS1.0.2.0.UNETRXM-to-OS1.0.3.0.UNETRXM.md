@@ -493,10 +493,20 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+1 / -0 / 1 DT_NEEDED changed, 41 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+1 / -0 / 1 DT_NEEDED changed, 10 symbol ABI changed, 32 rebuilt)</summary>
 
 - Added `system_ext/bin/virtual_keyboard` (aarch64)
 - Dependencies changed `system/system/lib64/libmicontinuity_sdk.so`: +libandroid.so
+- Symbols changed `system/system/lib64/libmicontinuity_sdk.so`: +imports (7): `__cmsg_nxthdr`, `freeifaddrs`, `getifaddrs`, `if_indextoname`, `if_nametoindex`, `recvmsg`, `sendmsg`; +exports (1): `Java_com_xiaomi_continuity_channel_NChannel_hasFragmentSupport`; -imports (4): `__strrchr_chk`, `ferror`, `fgets`, `setbuf`
+- Symbols changed `system/system/lib64/libinputflinger.so`: -exports (3): `_ZN7android15inputdispatcher15InputDispatcher17finishDragAndDropEiff`, `_ZNK7android15inputdispatcher15InputDispatcher25findTouchedWindowAtLockedEiffbb`, `_ZNK7android15inputdispatcher15InputDispatcher29findTouchedSpyWindowsAtLockedEiffb`; +exports (3): `_ZN7android15inputdispatcher15InputDispatcher17finishDragAndDropEiffb`, `_ZNK7android15inputdispatcher15InputDispatcher25findTouchedWindowAtLockedEiffbbb`, `_ZNK7android15inputdispatcher15InputDispatcher29findTouchedSpyWindowsAtLockedEiffbb`
+- Symbols changed `system/system/lib64/libsurfaceflinger.so`: -exports (1): `_ZTCN7android7LayerFEE0_NS_17compositionengine7LayerFEE`; +exports (2): `_ZNK7android17compositionengine4impl6Output18isBlackScreenLayerEi`, `_ZTCN7android7LayerFEE232_NS_17compositionengine7LayerFEE`
+- Symbols changed `system/system/lib64/libwilhelm.so`: +imports (1): `_ZN7android10AudioTrack20stopAndJoinCallbacksEv`
+- Symbols changed `system/system/lib64/libaudiopolicyengineconfigurable.so`: +exports (1): `_ZN7android20AudioInputDescriptor12updateClientERKNS_2spINS_22RecordClientDescriptorEEE`
+- Symbols changed `system/system/lib64/libaudiopolicyenginedefault.so`: +exports (1): `_ZN7android20AudioInputDescriptor12updateClientERKNS_2spINS_22RecordClientDescriptorEEE`
+- Symbols changed `system/system/lib64/libaudiopolicymanagerdefault.so`: +exports (1): `_ZN7android20AudioInputDescriptor12updateClientERKNS_2spINS_22RecordClientDescriptorEEE`
+- Symbols changed `system_ext/lib64/libaudiopolicycustomextensions.so`: +exports (1): `_ZN7android20AudioInputDescriptor12updateClientERKNS_2spINS_22RecordClientDescriptorEEE`
+- Symbols changed `vendor/lib64/libmialgoengine.so`: +exports (1): `_ZN7midebug16MiDebugInterface12sIsCinematicE`
+- Symbols changed `vendor/lib64/libmicamera_hal_core.so`: +exports (1): `_ZN7midebug16MiDebugInterface12sIsCinematicE`
 
 </details>
 
@@ -514,4 +524,4 @@
 | `vendor` | 2 | 0 | 30 | 5992 | 0 |
 | `vendor_dlkm` | 0 | 0 | 10 | 239 | 0 |
 
-> Note: 1 diff hunk/table section(s) were truncated in Markdown/JSON (`vintf:hals_md_list`).
+> Note: 1 section(s) were bounded in Markdown previews (full file, property, context, and symbol lists are in diff JSON): `vintf:hals_md_list`.

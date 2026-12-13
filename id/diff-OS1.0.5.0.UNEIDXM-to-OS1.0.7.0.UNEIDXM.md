@@ -376,8 +376,11 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 16 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 3 symbol ABI changed, 13 rebuilt)</summary>
 
+- Symbols changed `vendor/bin/monitor_ee_crash`: +imports (2): `access`, `inotify_rm_watch`
+- Symbols changed `odm/lib64/camera/plugins/com.xiaomi.plugin.watermark.so`: +exports (2): `VP8LHuffmanTablesAllocate`, `VP8LHuffmanTablesDeallocate`
+- Symbols changed `vendor/lib64/libmtkmipc-ril.so`: +exports (1): `_ZN16RtmCatController16handleSimRefreshERKN7android2spI10RfxMessageEE`
 
 </details>
 
@@ -395,4 +398,4 @@
 | `vendor` | 0 | 0 | 22 | 6002 | 0 |
 | `vendor_dlkm` | 0 | 0 | 239 | 10 | 0 |
 
-> Note: 1 diff hunk/table section(s) were truncated in Markdown/JSON (`kernel_modules:changed_md_list`).
+> Note: 1 section(s) were bounded in Markdown previews (full file, property, context, and symbol lists are in diff JSON): `kernel_modules:changed_md_list`.

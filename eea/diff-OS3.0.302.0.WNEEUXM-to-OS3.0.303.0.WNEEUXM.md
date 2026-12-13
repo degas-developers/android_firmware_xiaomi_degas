@@ -330,8 +330,10 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 78 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 2 symbol ABI changed, 76 rebuilt)</summary>
 
+- Symbols changed `system/system/lib/android_location_flags_c_lib.so`: +exports (2): `android_location_flags_cache_emergency_callback_mode`, `android_location_flags_check_bypass_permission_before_emergency_mode`
+- Symbols changed `system/system/lib64/android_location_flags_c_lib.so`: +exports (2): `android_location_flags_cache_emergency_callback_mode`, `android_location_flags_check_bypass_permission_before_emergency_mode`
 
 </details>
 

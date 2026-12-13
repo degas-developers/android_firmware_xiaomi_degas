@@ -385,8 +385,9 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 20 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 1 symbol ABI changed, 19 rebuilt)</summary>
 
+- Symbols changed `vendor/lib64/libmtkmipc-ril.so`: +exports (1): `_ZN16RtmCatController16handleSimRefreshERKN7android2spI10RfxMessageEE`
 
 </details>
 
@@ -404,4 +405,4 @@
 | `vendor` | 0 | 0 | 28 | 5996 | 0 |
 | `vendor_dlkm` | 0 | 0 | 239 | 10 | 0 |
 
-> Note: 1 diff hunk/table section(s) were truncated in Markdown/JSON (`kernel_modules:changed_md_list`).
+> Note: 1 section(s) were bounded in Markdown previews (full file, property, context, and symbol lists are in diff JSON): `kernel_modules:changed_md_list`.

@@ -302,8 +302,9 @@
 </details>
 
 <details>
-<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 71 rebuilt)</summary>
+<summary>Native ELF binaries & shared libraries (+0 / -0 / 0 DT_NEEDED changed, 1 symbol ABI changed, 70 rebuilt)</summary>
 
+- Symbols changed `system/system/bin/dumpsys`: +imports (2): `__write_chk`, `fcntl`; -imports (1): `_ZN7android4base10WriteFullyENS0_11borrowed_fdEPKvm`
 
 </details>
 
