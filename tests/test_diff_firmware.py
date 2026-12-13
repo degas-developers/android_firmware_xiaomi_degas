@@ -551,7 +551,9 @@ def test_major_upgrade_edge_cases_features_rc_cap_splits_vermagic_banners_props_
 
     md = diff_firmware.render_diff_markdown(report, config)
     assert "- System features: +0 / -1 (-`android.software.contextualsearch`)" in md
-    assert "Modified (inline diff cap reached; compare full snapshots)" in md
+    assert "... and 2 more modified init/fstab files in diff JSON" in md
+    assert len(report["init_and_fstab"]["changed"]) == config.diff.max_inline_patch_files + 2
+    assert all(v["lines"] for v in report["init_and_fstab"]["changed"].values())
     assert "see diff JSON): `" not in md
     assert "`com.google.android.networkstack (NetworkStackGoogle-hdpi.apk)`" in md
     assert "`com.google.android.networkstack (NetworkStackGoogle-ldpi.apk)`" in md
@@ -905,6 +907,144 @@ def test_secondary_prop_files_disambiguated_in_markdown_table() -> None:
         "`Xiaomi 14T` | `degas` |" in md
     )
     assert "| `system` (`system/system_dlkm/etc/build.prop`) | `ro.dlkm.old` | removed | `1` | - |" in md
+
+
+def test_uncapped_json_lists_and_elf_symbol_diffs_and_v1_compat() -> None:
+    config = load_config()
+    old_snap = _make_snapshot(
+        "OS3.0.6.0.WNEMIDC",
+        build_date="2026-03-21",
+        hyperos="3.0",
+        security_patch="2026-02-01",
+        anti_version="1",
+        rollback_idx=0,
+    )
+    new_snap = _make_snapshot(
+        "OS3.0.304.0.WNEMIDC",
+        build_date="2026-10-20",
+        hyperos="3.1",
+        security_patch="2026-10-01",
+        anti_version="1",
+        rollback_idx=0,
+    )
+
+    # 1) >75 modified files in vendor + >110 DT props + >110 SELinux contexts -> uncapped in diff.json.
+    old_snap["partitions"]["vendor"] = {
+        "entries": {},
+        "props": {},
+        "packages": {},
+        "elf": {},
+        "kernel_modules": {},
+        "texts": {},
+    }
+    new_snap["partitions"]["vendor"] = {
+        "entries": {},
+        "props": {},
+        "packages": {},
+        "elf": {},
+        "kernel_modules": {},
+        "texts": {},
+    }
+    for i in range(75):
+        rel = f"lib64/camera_blob_{i:02d}.so"
+        old_snap["partitions"]["vendor"]["entries"][rel] = {"t": "f", "size": 1000, "sha256": f"o_{i}"}
+        new_snap["partitions"]["vendor"]["entries"][rel] = {"t": "f", "size": 1024, "sha256": f"n_{i}"}
+        old_snap["partitions"]["vendor"]["elf"][rel] = {
+            "arch": "aarch64",
+            "soname": f"camera_blob_{i:02d}.so",
+            "needed": ["libc.so"],
+            "build_id": f"bo_{i}",
+            "symbols_extracted": True,
+            "imports": ["malloc"],
+            "exports": [f"sym_{i}"],
+        }
+        new_snap["partitions"]["vendor"]["elf"][rel] = {
+            "arch": "aarch64",
+            "soname": f"camera_blob_{i:02d}.so",
+            "needed": ["libc.so"],
+            "build_id": f"bn_{i}",
+            "symbols_extracted": True,
+            "imports": ["malloc", f"new_imp_{i}"] if i < 65 else ["malloc"],
+            "exports": [f"sym_{i}", f"new_exp_{i}"] if i < 65 else [f"sym_{i}"],
+        }
+
+    # Explicit ABI removal + import addition test on primary camera blob.
+    old_snap["partitions"]["vendor"]["elf"]["lib64/camera_blob_00.so"]["exports"] = [
+        "cam_legacy_v1",
+        "sym_0",
+    ]
+    new_snap["partitions"]["vendor"]["elf"]["lib64/camera_blob_00.so"]["exports"] = [
+        "cam_open_v2",
+        "sym_0",
+    ]
+
+    old_snap["device_tree"]["dtbo_0"] = {
+        "sha256": "dt_a",
+        "size_bytes": 100,
+        "dts": "/dts-v1/;\n/ {\n  node {\n"
+        + "\n".join(f"    p{i} = <0x{i:x}>;" for i in range(110))
+        + "\n  };\n};\n",
+    }
+    new_snap["device_tree"]["dtbo_0"] = {
+        "sha256": "dt_b",
+        "size_bytes": 120,
+        "dts": "/dts-v1/;\n/ {\n  node {\n"
+        + "\n".join(f"    p{i} = <0x{i + 1:x}>;" for i in range(110))
+        + "\n  };\n};\n",
+    }
+
+    old_snap["partitions"]["system"]["texts"]["etc/selinux/plat_file_contexts"] = "/a u:object_r:a:s0\n"
+    new_snap["partitions"]["system"]["texts"]["etc/selinux/plat_file_contexts"] = "\n".join(
+        f"/p{i} u:object_r:t{i}:s0" for i in range(115)
+    )
+
+    rep = diff_firmware.compute_diff_report(old_snap, new_snap, config)
+    vnd_fs = rep["filesystem_by_partition"]["by_partition"]["vendor"]
+    assert len(vnd_fs["primary_modified"]) == 75
+    assert "primary_modified_sample" not in vnd_fs
+    assert len(rep["device_tree"]["blobs"]["dtbo_0"]["props_changed"]) == 110
+    assert len(rep["selinux"]["contexts_added"]) == 115
+    assert len(rep["native_binaries"]["symbols_changed"]) == 65
+    assert len(rep["native_binaries"]["rebuilt_same_abi"]) == 11
+    assert rep["native_binaries"]["rebuilt_same_abi_count"] == 11
+
+    sym0 = rep["native_binaries"]["symbols_changed"][0]
+    assert sym0["path"] == "vendor/lib64/camera_blob_00.so"
+    assert sym0["exports_removed"] == ["cam_legacy_v1"]
+    assert sym0["exports_added"] == ["cam_open_v2"]
+    assert sym0["imports_added"] == ["new_imp_0"]
+
+    md = diff_firmware.render_diff_markdown(rep, config)
+    assert "65 symbol ABI changed, 11 rebuilt" in md
+    assert "-exports (1): `cam_legacy_v1`" in md
+    assert "+imports (1): `new_imp_0`" in md
+    assert "... and 5 more symbol-changed binaries in diff JSON" in md
+    assert "native_binaries:symbols_changed_md_list" in rep["meta"]["truncated_sections"]
+    assert "device_tree:dtbo_0" in rep["meta"]["truncated_sections"]
+    assert "selinux:contexts_added" not in rep["meta"]["truncated_sections"]
+
+    # 2) v1 snapshot (no symbols_extracted) vs v2 snapshot produces zero false-positive symbol diffs.
+    old_v1 = _make_snapshot(
+        "OS3.0.6.0.WNEMIDC",
+        build_date="2026-03-21",
+        hyperos="3.0",
+        security_patch="2026-02-01",
+        anti_version="1",
+        rollback_idx=0,
+    )
+    new_v2 = _make_snapshot(
+        "OS3.0.304.0.WNEMIDC",
+        build_date="2026-10-20",
+        hyperos="3.1",
+        security_patch="2026-10-01",
+        anti_version="1",
+        rollback_idx=0,
+    )
+    new_v2["partitions"]["system"]["elf"]["system/lib64/libcam.so"]["symbols_extracted"] = True
+    new_v2["partitions"]["system"]["elf"]["system/lib64/libcam.so"]["exports"] = ["cam_fn"]
+    rep_compat = diff_firmware.compute_diff_report(old_v1, new_v2, config)
+    assert rep_compat["native_binaries"]["symbols_changed"] == []
+
 
 
 

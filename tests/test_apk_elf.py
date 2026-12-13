@@ -187,6 +187,9 @@ def test_inspect_elf64_dynamic_and_build_id_and_fail_soft(tmp_path: Path) -> Non
         "soname": "libfoo.so",
         "needed": ["libc.so", "liblog.so"],
         "build_id": "deadbeefcafebabe0123456789abcdef",
+        "symbols_extracted": False,
+        "imports": [],
+        "exports": [],
     }
 
     txt_path = tmp_path / "plain.txt"
@@ -290,3 +293,119 @@ def test_axml_resource_id_map_and_modem_banner_filter(tmp_path: Path) -> None:
     )
     banners = extract_firmware_blob_banners("modem.img", modem_bin)
     assert banners == ["MOLY.NR17.R1.MP3", "XIAOMI-MT6897-000N12A"]
+
+
+def test_inspect_elf64_dynsym_and_stripped_gnu_hash_symbols(tmp_path: Path) -> None:
+    # 1) Section-header ELF64 with .dynsym filtering (LOCAL, SECTION, ABS, boundary markers).
+    strs = [
+        b"",
+        b"malloc",
+        b"ALOGI",
+        b"cam_open",
+        b"g_hal_ops",
+        b"local_helper",
+        b"LIBC",
+        b"__bss_start",
+        b"sec_sym",
+        b"hidden_fn",
+    ]
+    dynstr = b"\0".join(strs) + b"\0"
+
+    def _s_off(tok: bytes) -> int:
+        return dynstr.index(tok)
+
+    dynsym = b"".join(
+        [
+            struct.pack("<IBBHQQ", 0, 0, 0, 0, 0, 0),  # STN_UNDEF
+            struct.pack("<IBBHQQ", _s_off(b"malloc"), 0x12, 0, 0, 0, 0),  # import GLOBAL FUNC
+            struct.pack("<IBBHQQ", _s_off(b"ALOGI"), 0x10, 0, 0, 0, 0),  # import GLOBAL NOTYPE
+            struct.pack("<IBBHQQ", _s_off(b"cam_open"), 0x12, 0, 2, 0x1000, 64),  # export GLOBAL FUNC
+            struct.pack("<IBBHQQ", _s_off(b"g_hal_ops"), 0x21, 0, 2, 0x2000, 32),  # export WEAK OBJECT
+            struct.pack("<IBBHQQ", _s_off(b"local_helper"), 0x02, 0, 2, 0x1100, 16),  # STB_LOCAL ignored
+            struct.pack("<IBBHQQ", _s_off(b"LIBC"), 0x11, 0, 0xFFF1, 0, 0),  # SHN_ABS size=0 ignored
+            struct.pack("<IBBHQQ", _s_off(b"__bss_start"), 0x10, 0, 2, 0x3000, 0),  # linker marker ignored
+            struct.pack("<IBBHQQ", _s_off(b"sec_sym"), 0x13, 0, 2, 0, 0),  # STT_SECTION ignored
+            struct.pack("<IBBHQQ", _s_off(b"hidden_fn"), 0x12, 2, 2, 0x1200, 16),  # STV_HIDDEN ignored
+        ]
+    )
+    shstrtab = b"\0.dynstr\0.dynsym\0.shstrtab\0"
+    ehdr_sz = 64
+    off_dynstr = ehdr_sz
+    off_dynsym = off_dynstr + len(dynstr)
+    off_shstr = off_dynsym + len(dynsym)
+    off_shdr = off_shstr + len(shstrtab)
+
+    ehdr = bytearray(ehdr_sz)
+    ehdr[0:4] = b"\x7fELF"
+    ehdr[4], ehdr[5], ehdr[6] = 2, 1, 1
+    struct.pack_into("<HHI", ehdr, 16, 3, 0xB7, 1)
+    struct.pack_into("<QQ", ehdr, 32, 0, off_shdr)
+    struct.pack_into("<6H", ehdr, 52, ehdr_sz, 0, 0, 64, 4, 3)
+
+    shdrs = b"".join(
+        [
+            struct.pack("<IIQQQQIIQQ", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            struct.pack("<IIQQQQIIQQ", 1, 3, 0, 0, off_dynstr, len(dynstr), 0, 0, 1, 0),
+            struct.pack("<IIQQQQIIQQ", 9, 11, 0, 0, off_dynsym, len(dynsym), 1, 0, 8, 24),
+            struct.pack("<IIQQQQIIQQ", 17, 3, 0, 0, off_shstr, len(shstrtab), 0, 0, 1, 0),
+        ]
+    )
+    p1 = tmp_path / "libcam.so"
+    p1.write_bytes(bytes(ehdr) + dynstr + dynsym + shstrtab + shdrs)
+    m1 = inspect_elf_file(p1)
+    assert m1 is not None
+    assert m1["symbols_extracted"] is True
+    assert m1["imports"] == ["ALOGI", "malloc"]
+    assert m1["exports"] == ["cam_open", "g_hal_ops"]
+
+    # 2) Stripped ELF64 (e_shnum=0) resolved strictly via PT_LOAD + PT_DYNAMIC + DT_GNU_HASH.
+    sdynstr = b"\0libbar.so\0libm.so\0ext_sym\0exp_a\0exp_b\0"
+    sdynsym = b"".join(
+        [
+            struct.pack("<IBBHQQ", 0, 0, 0, 0, 0, 0),
+            struct.pack("<IBBHQQ", sdynstr.index(b"ext_sym"), 0x12, 0, 0, 0, 0),
+            struct.pack("<IBBHQQ", sdynstr.index(b"exp_a"), 0x12, 0, 1, 0x100, 16),
+            struct.pack("<IBBHQQ", sdynstr.index(b"exp_b"), 0x21, 0, 1, 0x200, 8),
+        ]
+    )
+    gnu_hash = struct.pack("<4IQ2I2I", 2, 2, 1, 0, 0, 2, 0, 0, 1)
+
+    off_sdynstr = 64 + 2 * 56
+    off_sdynsym = off_sdynstr + len(sdynstr)
+    off_sgnu = off_sdynsym + len(sdynsym)
+    off_sdyn = off_sgnu + len(gnu_hash)
+
+    dyn = b"".join(
+        [
+            struct.pack("<qQ", 14, sdynstr.index(b"libbar.so")),  # DT_SONAME
+            struct.pack("<qQ", 1, sdynstr.index(b"libm.so")),  # DT_NEEDED
+            struct.pack("<qQ", 5, off_sdynstr),  # DT_STRTAB
+            struct.pack("<qQ", 10, len(sdynstr)),  # DT_STRSZ
+            struct.pack("<qQ", 6, off_sdynsym),  # DT_SYMTAB
+            struct.pack("<qQ", 11, 24),  # DT_SYMENT
+            struct.pack("<qQ", 0x6FFFFEF5, off_sgnu),  # DT_GNU_HASH
+            struct.pack("<qQ", 0, 0),  # DT_NULL
+        ]
+    )
+    tot_sz = off_sdyn + len(dyn)
+    sehdr = bytearray(64)
+    sehdr[0:4] = b"\x7fELF"
+    sehdr[4], sehdr[5], sehdr[6] = 2, 1, 1
+    struct.pack_into("<HHI", sehdr, 16, 3, 0xB7, 1)
+    struct.pack_into("<QQ", sehdr, 32, 64, 0)
+    struct.pack_into("<6H", sehdr, 52, 64, 56, 2, 0, 0, 0)
+    phdrs = b"".join(
+        [
+            struct.pack("<IIQQQQQQ", 1, 5, 0, 0, 0, tot_sz, tot_sz, 4096),  # PT_LOAD
+            struct.pack("<IIQQQQQQ", 2, 6, off_sdyn, off_sdyn, off_sdyn, len(dyn), len(dyn), 8),  # PT_DYNAMIC
+        ]
+    )
+    p2 = tmp_path / "libbar.so"
+    p2.write_bytes(bytes(sehdr) + phdrs + sdynstr + sdynsym + gnu_hash + dyn)
+    m2 = inspect_elf_file(p2)
+    assert m2 is not None
+    assert m2["soname"] == "libbar.so"
+    assert m2["needed"] == ["libm.so"]
+    assert m2["symbols_extracted"] is True
+    assert m2["imports"] == ["ext_sym"]
+    assert m2["exports"] == ["exp_a", "exp_b"]

@@ -582,7 +582,7 @@ def _compare_device_tree(
             "subsystems": sorted(subsystems),
             "nodes_added": nodes_added,
             "nodes_removed": nodes_removed,
-            "props_changed": props_changed[:100],
+            "props_changed": props_changed,
             "props_changed_total": len(props_changed),
             "patch_lines": patch_lines,
             "patch_truncated": truncated,
@@ -821,8 +821,8 @@ def _compare_selinux(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]
         "rule_count_from": rules_a,
         "rule_count_to": rules_b,
         "rule_count_delta": rules_b - rules_a,
-        "contexts_added": sorted(ctx_b - ctx_a)[:100],
-        "contexts_removed": sorted(ctx_a - ctx_b)[:100],
+        "contexts_added": sorted(ctx_b - ctx_a),
+        "contexts_removed": sorted(ctx_a - ctx_b),
         "contexts_added_total": len(ctx_b - ctx_a),
         "contexts_removed_total": len(ctx_a - ctx_b),
     }
@@ -848,16 +848,13 @@ def _compare_init_and_fstab(
     changed_diffs: dict[str, Any] = {}
     for path in sorted(set(ta) & set(tb)):
         if ta[path] != tb[path]:
-            if len(changed_diffs) < config.diff.max_inline_patch_files:
-                lines, trunc = _bounded_unified_diff(
-                    ta[path],
-                    tb[path],
-                    from_label=f"a/{path}",
-                    to_label=f"b/{path}",
-                    max_lines=config.diff.inline_diff_max_lines,
-                )
-            else:
-                lines, trunc = [], True
+            lines, trunc = _bounded_unified_diff(
+                ta[path],
+                tb[path],
+                from_label=f"a/{path}",
+                to_label=f"b/{path}",
+                max_lines=config.diff.inline_diff_max_lines,
+            )
             changed_diffs[path] = {"lines": lines, "truncated": trunc}
 
     return {
@@ -997,6 +994,21 @@ def _compare_packages(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any
     }
 
 
+def _compact_elf_inventory_record(path: str, info: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "path": path,
+        "arch": info.get("arch"),
+        "soname": info.get("soname"),
+        "needed": info.get("needed", []),
+        "build_id": info.get("build_id"),
+        "sha256": info.get("sha256"),
+        "size_bytes": info.get("size_bytes", 0),
+        "symbols_extracted": bool(info.get("symbols_extracted", False)),
+        "imports_count": len(info.get("imports", [])),
+        "exports_count": len(info.get("exports", [])),
+    }
+
+
 def _compare_native_binaries(old: dict[str, Any], new: dict[str, Any]) -> dict[str, Any]:
     ea: dict[str, dict[str, Any]] = {}
     eb: dict[str, dict[str, Any]] = {}
@@ -1009,22 +1021,29 @@ def _compare_native_binaries(old: dict[str, Any], new: dict[str, Any]) -> dict[s
                     "soname": meta.get("soname"),
                     "needed": meta.get("needed", []),
                     "build_id": meta.get("build_id"),
+                    "symbols_extracted": bool(meta.get("symbols_extracted", False)),
+                    "imports": meta.get("imports", []),
+                    "exports": meta.get("exports", []),
                     "sha256": entries.get(rel, {}).get("sha256"),
                     "size_bytes": entries.get(rel, {}).get("size", 0),
                 }
 
-    added = [{"path": p, **eb[p]} for p in sorted(set(eb) - set(ea))]
-    removed = [{"path": p, **ea[p]} for p in sorted(set(ea) - set(eb))]
+    added = [_compact_elf_inventory_record(p, eb[p]) for p in sorted(set(eb) - set(ea))]
+    removed = [_compact_elf_inventory_record(p, ea[p]) for p in sorted(set(ea) - set(eb))]
     deps_changed: list[dict[str, Any]] = []
-    rebuilt_count = 0
+    symbols_changed: list[dict[str, Any]] = []
+    rebuilt_same_abi: list[dict[str, Any]] = []
+    rebuilt_same_deps_count = 0
 
     for p in sorted(set(ea) & set(eb)):
         a, b = ea[p], eb[p]
         if a.get("sha256") == b.get("sha256"):
             continue
+        delta_bytes = b.get("size_bytes", 0) - a.get("size_bytes", 0)
         needed_a = set(a.get("needed", []))
         needed_b = set(b.get("needed", []))
-        if needed_a != needed_b or a.get("soname") != b.get("soname"):
+        dep_diff = needed_a != needed_b or a.get("soname") != b.get("soname")
+        if dep_diff:
             deps_changed.append(
                 {
                     "path": p,
@@ -1032,17 +1051,55 @@ def _compare_native_binaries(old: dict[str, Any], new: dict[str, Any]) -> dict[s
                     "soname_to": b.get("soname"),
                     "needed_added": sorted(needed_b - needed_a),
                     "needed_removed": sorted(needed_a - needed_b),
-                    "delta_bytes": b.get("size_bytes", 0) - a.get("size_bytes", 0),
+                    "delta_bytes": delta_bytes,
                 }
             )
         else:
-            rebuilt_count += 1
+            rebuilt_same_deps_count += 1
+
+        sym_diff = False
+        if a.get("symbols_extracted") and b.get("symbols_extracted"):
+            imp_a, imp_b = set(a.get("imports", [])), set(b.get("imports", []))
+            exp_a, exp_b = set(a.get("exports", [])), set(b.get("exports", []))
+            exp_added = sorted(exp_b - exp_a)
+            exp_removed = sorted(exp_a - exp_b)
+            imp_added = sorted(imp_b - imp_a)
+            imp_removed = sorted(imp_a - imp_b)
+            if exp_added or exp_removed or imp_added or imp_removed:
+                sym_diff = True
+                symbols_changed.append(
+                    {
+                        "path": p,
+                        "soname": b.get("soname") or a.get("soname"),
+                        "exports_added": exp_added,
+                        "exports_removed": exp_removed,
+                        "imports_added": imp_added,
+                        "imports_removed": imp_removed,
+                        "exports_added_count": len(exp_added),
+                        "exports_removed_count": len(exp_removed),
+                        "imports_added_count": len(imp_added),
+                        "imports_removed_count": len(imp_removed),
+                        "delta_bytes": delta_bytes,
+                    }
+                )
+
+        if not dep_diff and not sym_diff:
+            rebuilt_same_abi.append(
+                {
+                    "path": p,
+                    "soname": b.get("soname") or a.get("soname"),
+                    "delta_bytes": delta_bytes,
+                }
+            )
 
     return {
         "added": added,
         "removed": removed,
         "deps_changed": deps_changed,
-        "rebuilt_same_deps_count": rebuilt_count,
+        "symbols_changed": symbols_changed,
+        "rebuilt_same_abi": rebuilt_same_abi,
+        "rebuilt_same_abi_count": len(rebuilt_same_abi),
+        "rebuilt_same_deps_count": rebuilt_same_deps_count,
     }
 
 
@@ -1090,9 +1147,9 @@ def _compare_filesystem(
             "modified": len(modified_paths),
             "unchanged": unchanged,
             "folded_derived_count": derived_changed,
-            "primary_added_sample": primary_added[:50],
-            "primary_removed_sample": primary_removed[:50],
-            "primary_modified_sample": primary_modified[:50],
+            "primary_added": primary_added,
+            "primary_removed": primary_removed,
+            "primary_modified": primary_modified,
         }
 
     return {
@@ -1139,7 +1196,7 @@ def compute_diff_report(
             if tdiff.get("truncated"):
                 truncated_sections.append(f"boot_ramdisk:{bname}/{tpath}")
     for dt_key, dt_info in dt.get("blobs", {}).items():
-        if dt_info.get("patch_truncated") or dt_info.get("props_changed_total", 0) > 100:
+        if dt_info.get("patch_truncated"):
             truncated_sections.append(f"device_tree:{dt_key}")
     km_data = boot.get("kernel_modules", {})
     for sub in ("added", "removed"):
@@ -1163,17 +1220,15 @@ def compute_diff_report(
     for sub in ("added", "removed"):
         if len(init_fs.get(sub, [])) > 50:
             truncated_sections.append(f"init_and_fstab:{sub}_md_list")
+    if len(init_fs.get("changed", {})) > config.diff.max_inline_patch_files:
+        truncated_sections.append("init_and_fstab:changed_md_list")
     for rc_path, rc_diff in init_fs.get("changed", {}).items():
         if rc_diff.get("truncated"):
             truncated_sections.append(f"init_and_fstab:{rc_path}")
-    if selinux.get("contexts_added_total", 0) > len(selinux.get("contexts_added", [])):
-        truncated_sections.append("selinux:contexts_added")
-    if selinux.get("contexts_removed_total", 0) > len(selinux.get("contexts_removed", [])):
-        truncated_sections.append("selinux:contexts_removed")
     for sub, cap in (("added", 80), ("removed", 80), ("updated", 150)):
         if len(pkgs.get(sub, [])) > cap:
             truncated_sections.append(f"packages:{sub}_md_table")
-    for sub, cap in (("added", 50), ("removed", 50), ("deps_changed", 80)):
+    for sub, cap in (("added", 50), ("removed", 50), ("deps_changed", 80), ("symbols_changed", 60)):
         if len(elf.get(sub, [])) > cap:
             truncated_sections.append(f"native_binaries:{sub}_md_list")
 
@@ -1303,6 +1358,13 @@ def _format_pkg_labels(items: list[dict[str, Any]], path_key: str) -> list[str]:
         else:
             labels.append(pkg or rel_path)
     return labels
+
+
+def _fmt_sym_preview(label: str, syms: list[str], limit: int = 8) -> str:
+    shown = ", ".join(f"`{s}`" for s in syms[:limit])
+    if len(syms) > limit:
+        return f"{label} ({len(syms)}): {shown} (+{len(syms) - limit} more in diff JSON)"
+    return f"{label} ({len(syms)}): {shown}"
 
 
 def _fmt_prop_partition(partition: str, prop_file: str | None) -> str:
@@ -1803,7 +1865,9 @@ def render_diff_markdown(report: dict[str, Any], config: DeviceConfig) -> str:
             lines.append(f"- Removed: `{p}`")
         if len(init_fs["removed"]) > 50:
             lines.append(f"- ... and {len(init_fs['removed']) - 50} more removed files in diff JSON")
-        for p, idiff in init_fs["changed"].items():
+        max_rc_md = config.diff.max_inline_patch_files
+        changed_items = list(init_fs["changed"].items())
+        for p, idiff in changed_items[:max_rc_md]:
             if idiff.get("lines"):
                 lines.extend(["", f"**`{p}`**", "", "```diff", *idiff["lines"]])
                 if idiff.get("truncated"):
@@ -1812,8 +1876,10 @@ def render_diff_markdown(report: dict[str, Any], config: DeviceConfig) -> str:
                         "compare full snapshots)"
                     )
                 lines.append("```")
-            elif idiff.get("truncated"):
-                lines.append(f"- Modified (inline diff cap reached; compare full snapshots): `{p}`")
+        if len(changed_items) > max_rc_md:
+            lines.append(
+                f"- ... and {len(changed_items) - max_rc_md} more modified init/fstab files in diff JSON"
+            )
         lines.extend(["", "</details>", ""])
 
     # Packages & Native Binaries.
@@ -1872,9 +1938,12 @@ def render_diff_markdown(report: dict[str, Any], config: DeviceConfig) -> str:
             )
         lines.extend(["", "</details>", ""])
 
+    sym_changed = elf.get("symbols_changed", [])
+    rebuilt_cnt = elf.get("rebuilt_same_abi_count", elf.get("rebuilt_same_deps_count", 0))
     elf_hdr = (
         f"Native ELF binaries & shared libraries (+{len(elf['added'])} / -{len(elf['removed'])} / "
-        f"{len(elf['deps_changed'])} DT_NEEDED changed, {elf['rebuilt_same_deps_count']} rebuilt)"
+        f"{len(elf['deps_changed'])} DT_NEEDED changed, {len(sym_changed)} symbol ABI changed, "
+        f"{rebuilt_cnt} rebuilt)"
     )
     lines.extend(["<details>", f"<summary>{elf_hdr}</summary>", ""])
     for item in elf["added"][:50]:
@@ -1901,6 +1970,30 @@ def render_diff_markdown(report: dict[str, Any], config: DeviceConfig) -> str:
         lines.append(
             f"- ... and {len(elf['deps_changed']) - 80} more dependency changes in diff JSON"
         )
+    if sym_changed:
+        prioritized_syms = sorted(
+            sym_changed,
+            key=lambda x: (
+                -(x.get("exports_removed_count", 0) + x.get("imports_added_count", 0)),
+                -(x.get("exports_added_count", 0) + x.get("imports_removed_count", 0)),
+                x["path"],
+            ),
+        )
+        for item in prioritized_syms[:60]:
+            sym_parts: list[str] = []
+            if item.get("exports_removed"):
+                sym_parts.append(_fmt_sym_preview("-exports", item["exports_removed"]))
+            if item.get("imports_added"):
+                sym_parts.append(_fmt_sym_preview("+imports", item["imports_added"]))
+            if item.get("exports_added"):
+                sym_parts.append(_fmt_sym_preview("+exports", item["exports_added"]))
+            if item.get("imports_removed"):
+                sym_parts.append(_fmt_sym_preview("-imports", item["imports_removed"]))
+            lines.append(f"- Symbols changed `{item['path']}`: {'; '.join(sym_parts)}")
+        if len(sym_changed) > 60:
+            lines.append(
+                f"- ... and {len(sym_changed) - 60} more symbol-changed binaries in diff JSON"
+            )
     lines.extend(["", "</details>", ""])
 
     lines.extend(
@@ -1920,10 +2013,11 @@ def render_diff_markdown(report: dict[str, Any], config: DeviceConfig) -> str:
     trunc_list = report.get("meta", {}).get("truncated_sections", [])
     if trunc_list:
         lines.append(
-            f"> Note: {len(trunc_list)} diff hunk/table section(s) were truncated in Markdown/JSON "
-            f"(`{', '.join(trunc_list[:8])}`"
+            f"> Note: {len(trunc_list)} section(s) were bounded in Markdown previews "
+            f"(full file, property, context, and symbol lists are in diff JSON): "
+            f"`{', '.join(trunc_list[:8])}`"
             + (", ..." if len(trunc_list) > 8 else "")
-            + ")."
+            + "."
         )
         lines.append("")
     return "\n".join(lines)

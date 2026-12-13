@@ -6,6 +6,7 @@ import json
 import re
 import struct
 import zipfile
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,20 @@ ELF_MACHINE_NAMES = {
     0xB7: "aarch64",
     0xF3: "riscv",
 }
+
+LINKER_BOUNDARY_SYMBOLS = frozenset(
+    {
+        "__bss_start",
+        "__bss_start__",
+        "__bss_end__",
+        "_bss_end__",
+        "_edata",
+        "_end",
+        "__end__",
+        "__data_start",
+        "_etext",
+    }
+)
 
 _MODEM_MOLY_RE = re.compile(rb"(MOLY\.[A-Za-z0-9._-]+|XIAOMI-MT\d{4}-[A-Za-z0-9._-]+)")
 _LK_TAG_RE = re.compile(rb"([0-9a-f]{7,12}_20\d{10})")
@@ -189,8 +204,138 @@ def inspect_package_file(path: Path) -> dict[str, Any]:
     return result
 
 
+def _extract_elf_dynsym(
+    fh: Any,
+    file_size: int,
+    ei_class: int,
+    endian: str,
+    sections: list[tuple[int, ...]],
+    dyn_entries: list[tuple[int, int]],
+    dynstr_bytes: bytes,
+    vaddr_to_offset: Callable[[int], int | None],
+) -> tuple[bool, list[str], list[str]]:
+    """Extract sorted dynamic imports and exports from `.dynsym` (with stripped `PT_DYNAMIC` fallback)."""
+    sym_bytes = b""
+    str_bytes = b""
+
+    for sh in sections:
+        sh_type, sh_offset, sh_size, sh_link = sh[1], sh[4], sh[5], sh[6]
+        if sh_type == 11 and 0 < sh_size <= 32 * 1024 * 1024 and sh_offset + sh_size <= file_size:
+            fh.seek(sh_offset)
+            sym_bytes = fh.read(sh_size)
+            if 0 <= sh_link < len(sections):
+                st = sections[sh_link]
+                if 0 < st[5] <= 32 * 1024 * 1024 and st[4] + st[5] <= file_size:
+                    fh.seek(st[4])
+                    str_bytes = fh.read(st[5])
+            if not str_bytes:
+                str_bytes = dynstr_bytes
+            break
+
+    if not sym_bytes and dyn_entries and dynstr_bytes:
+        sym_vaddr = next((v for t, v in dyn_entries if t == 6), None)
+        default_syment = 24 if ei_class == 2 else 16
+        syment = next((v for t, v in dyn_entries if t == 11), default_syment)
+        if sym_vaddr is not None and syment == default_syment:
+            sym_off = vaddr_to_offset(sym_vaddr)
+            nsyms: int | None = None
+            hash_vaddr = next((v for t, v in dyn_entries if t == 4), None)
+            if hash_vaddr is not None:
+                hoff = vaddr_to_offset(hash_vaddr)
+                if hoff is not None and hoff + 8 <= file_size:
+                    fh.seek(hoff)
+                    _nbuckets, nchain = struct.unpack_from(f"{endian}2I", fh.read(8), 0)
+                    nsyms = nchain
+            if nsyms is None:
+                gnu_vaddr = next((v for t, v in dyn_entries if t == 0x6FFFFEF5), None)
+                if gnu_vaddr is not None:
+                    goff = vaddr_to_offset(gnu_vaddr)
+                    if goff is not None and goff + 16 <= file_size:
+                        fh.seek(goff)
+                        nbuckets, symoffset, bloom_size, _bshift = struct.unpack_from(
+                            f"{endian}4I", fh.read(16), 0
+                        )
+                        bloom_word = 8 if ei_class == 2 else 4
+                        buckets_off = goff + 16 + bloom_size * bloom_word
+                        if (
+                            0 < nbuckets <= 2_000_000
+                            and bloom_size <= 2_000_000
+                            and buckets_off + nbuckets * 4 <= file_size
+                        ):
+                            fh.seek(buckets_off)
+                            buckets = struct.unpack_from(f"{endian}{nbuckets}I", fh.read(nbuckets * 4), 0)
+                            max_bucket = max(buckets, default=0)
+                            if max_bucket < symoffset:
+                                nsyms = symoffset
+                            else:
+                                chains_off = buckets_off + nbuckets * 4
+                                idx = max_bucket
+                                pos = chains_off + (max_bucket - symoffset) * 4
+                                steps = 0
+                                while pos + 4 <= file_size and steps < 500_000:
+                                    fh.seek(pos)
+                                    cval = struct.unpack_from(f"{endian}I", fh.read(4), 0)[0]
+                                    if cval & 1:
+                                        nsyms = idx + 1
+                                        break
+                                    idx += 1
+                                    pos += 4
+                                    steps += 1
+            if (
+                sym_off is not None
+                and nsyms is not None
+                and 0 < nsyms <= 500_000
+                and nsyms * syment <= 32 * 1024 * 1024
+                and sym_off + nsyms * syment <= file_size
+            ):
+                fh.seek(sym_off)
+                sym_bytes = fh.read(nsyms * syment)
+                str_bytes = dynstr_bytes
+
+    if not sym_bytes or not str_bytes:
+        return False, [], []
+
+    sym_fmt = f"{endian}IBBHQQ" if ei_class == 2 else f"{endian}IIIBBH"
+    step = struct.calcsize(sym_fmt)
+    imports: set[str] = set()
+    exports: set[str] = set()
+
+    for off in range(step, len(sym_bytes) - step + 1, step):
+        if ei_class == 2:
+            st_name, st_info, st_other, st_shndx, _st_val, st_size = struct.unpack_from(
+                sym_fmt, sym_bytes, off
+            )
+        else:
+            st_name, _st_val, st_size, st_info, st_other, st_shndx = struct.unpack_from(
+                sym_fmt, sym_bytes, off
+            )
+        st_bind = st_info >> 4
+        st_type = st_info & 0xF
+        st_vis = st_other & 0x3
+        if st_bind not in (1, 2, 10) or st_type in (3, 4):
+            continue
+        if st_shndx == 0xFFF1 and st_size == 0:
+            continue
+        if st_name == 0 or st_name >= len(str_bytes):
+            continue
+        end_idx = str_bytes.find(b"\0", st_name)
+        if end_idx < 0:
+            end_idx = len(str_bytes)
+        name = str_bytes[st_name:end_idx].decode("utf-8", errors="replace")
+        if not name or name in LINKER_BOUNDARY_SYMBOLS:
+            continue
+        if st_type not in (0, 1, 2, 6, 10):
+            continue
+        if st_shndx == 0:
+            imports.add(name)
+        elif st_vis in (0, 3):
+            exports.add(name)
+
+    return True, sorted(imports), sorted(exports)
+
+
 def inspect_elf_file(path: Path) -> dict[str, Any] | None:
-    """Read ELF32/ELF64 arch, `SONAME`, `DT_NEEDED`, and GNU Build-ID fail-softly."""
+    """Read ELF32/ELF64 arch, `SONAME`, `DT_NEEDED`, GNU Build-ID, and `.dynsym` symbols fail-softly."""
     try:
         file_size = path.stat().st_size
         if file_size < 64:
@@ -279,24 +424,27 @@ def inspect_elf_file(path: Path) -> dict[str, Any] | None:
                             dyn_bytes = fh.read(p_filesz)
                         break
 
+            dyn_entries: list[tuple[int, int]] = []
             if dyn_bytes:
                 step = struct.calcsize(dyn_fmt)
-                entries = [
+                raw_dyn = [
                     struct.unpack_from(dyn_fmt, dyn_bytes, off)
                     for off in range(0, len(dyn_bytes) - step + 1, step)
                 ]
+                for d_tag, d_val in raw_dyn:
+                    if d_tag == 0:
+                        break
+                    dyn_entries.append((d_tag, d_val))
                 if not dynstr_bytes:
-                    str_vaddr = next((v for t, v in entries if t == 5), None)
-                    str_sz = next((v for t, v in entries if t == 10), 0)
+                    str_vaddr = next((v for t, v in dyn_entries if t == 5), None)
+                    str_sz = next((v for t, v in dyn_entries if t == 10), 0)
                     if str_vaddr is not None and 0 < str_sz <= 16 * 1024 * 1024:
                         str_off = _vaddr_to_offset(str_vaddr)
                         if str_off is not None and str_off + str_sz <= file_size:
                             fh.seek(str_off)
                             dynstr_bytes = fh.read(str_sz)
                 if dynstr_bytes:
-                    for d_tag, d_val in entries:
-                        if d_tag == 0:
-                            break
+                    for d_tag, d_val in dyn_entries:
                         if d_tag in (1, 14) and d_val < len(dynstr_bytes):
                             end_idx = dynstr_bytes.find(b"\0", d_val)
                             if end_idx < 0:
@@ -306,6 +454,17 @@ def inspect_elf_file(path: Path) -> dict[str, Any] | None:
                                 soname = s
                             else:
                                 needed.append(s)
+
+            has_dynsym, imports, exports = _extract_elf_dynsym(
+                fh,
+                file_size,
+                ei_class,
+                endian,
+                sections,
+                dyn_entries,
+                dynstr_bytes,
+                _vaddr_to_offset,
+            )
 
             # Parse GNU Build-ID from SHT_NOTE or PT_NOTE.
             note_blobs: list[bytes] = []
@@ -343,6 +502,9 @@ def inspect_elf_file(path: Path) -> dict[str, Any] | None:
                 "soname": soname,
                 "needed": needed,
                 "build_id": build_id,
+                "symbols_extracted": has_dynsym,
+                "imports": imports,
+                "exports": exports,
             }
     except (OSError, struct.error, IndexError, ValueError) as exc:
         return {"parse_error": str(exc)}
