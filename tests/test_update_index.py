@@ -21,6 +21,8 @@ def test_real_readme_is_synced_and_emoji_free() -> None:
 
     readme_text = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     assert not EMOJI_RE.search(readme_text)
+    assert update_index.DIFFS_START in readme_text
+    assert update_index.DIFFS_END in readme_text
 
 
 def test_archive_is_ordered_latest_to_oldest_and_check_detects_drift(tmp_path: Path) -> None:

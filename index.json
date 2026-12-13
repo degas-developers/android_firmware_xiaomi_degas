@@ -8,7 +8,8 @@
   },
   "summary": {
     "total_builds": 123,
-    "released_builds": 123
+    "released_builds": 123,
+    "total_diffs": 0
   },
   "regions": {
     "global": {
@@ -16,8 +17,11 @@
       "code": "MIXM",
       "build_count": 19,
       "released_count": 19,
+      "diff_count": 0,
+      "expected_diff_count": 18,
       "latest_version": "OS3.0.305.0.WNEMIXM",
       "latest_released_version": "OS3.0.305.0.WNEMIXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.305.0.WNEMIXM",
@@ -41,7 +45,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.305.0.WNEMIXM/degas_global_images_OS3.0.305.0.WNEMIXM_20260916.0000.00_16.0_global_dfdcd114cb.tgz",
             "https://bn.d.miui.com/OS3.0.305.0.WNEMIXM/degas_global_images_OS3.0.305.0.WNEMIXM_20260916.0000.00_16.0_global_dfdcd114cb.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNEMIXM",
@@ -65,7 +70,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNEMIXM/degas_global_images_OS3.0.303.0.WNEMIXM_20260806.0000.00_16.0_global_f26ce211e9.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNEMIXM/degas_global_images_OS3.0.303.0.WNEMIXM_20260806.0000.00_16.0_global_f26ce211e9.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.302.0.WNEMIXM",
@@ -89,7 +95,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.302.0.WNEMIXM/degas_global_images_OS3.0.302.0.WNEMIXM_20260608.0000.00_16.0_global_2c86759df3.tgz",
             "https://bn.d.miui.com/OS3.0.302.0.WNEMIXM/degas_global_images_OS3.0.302.0.WNEMIXM_20260608.0000.00_16.0_global_2c86759df3.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.301.0.WNEMIXM",
@@ -113,7 +120,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.301.0.WNEMIXM/degas_global_images_OS3.0.301.0.WNEMIXM_20260422.0000.00_16.0_global_4b6e5bb286.tgz",
             "https://bn.d.miui.com/OS3.0.301.0.WNEMIXM/degas_global_images_OS3.0.301.0.WNEMIXM_20260422.0000.00_16.0_global_4b6e5bb286.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.4.0.WNEMIXM",
@@ -137,7 +145,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.4.0.WNEMIXM/degas_global_images_OS3.0.4.0.WNEMIXM_20260311.0000.00_16.0_global_c590f859b6.tgz",
             "https://bn.d.miui.com/OS3.0.4.0.WNEMIXM/degas_global_images_OS3.0.4.0.WNEMIXM_20260311.0000.00_16.0_global_c590f859b6.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.3.0.WNEMIXM",
@@ -161,7 +170,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.3.0.WNEMIXM/degas_global_images_OS3.0.3.0.WNEMIXM_20260107.0000.00_16.0_global_fe0a65fc97.tgz",
             "https://bn.d.miui.com/OS3.0.3.0.WNEMIXM/degas_global_images_OS3.0.3.0.WNEMIXM_20260107.0000.00_16.0_global_fe0a65fc97.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.208.0.VNEMIXM",
@@ -185,7 +195,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.208.0.VNEMIXM/degas_global_images_OS2.0.208.0.VNEMIXM_20251217.0000.00_15.0_global_bf44d9d759.tgz",
             "https://bn.d.miui.com/OS2.0.208.0.VNEMIXM/degas_global_images_OS2.0.208.0.VNEMIXM_20251217.0000.00_15.0_global_bf44d9d759.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNEMIXM",
@@ -209,7 +220,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNEMIXM/degas_global_images_OS2.0.206.0.VNEMIXM_20251113.0000.00_15.0_global_8b00d3e074.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNEMIXM/degas_global_images_OS2.0.206.0.VNEMIXM_20251113.0000.00_15.0_global_8b00d3e074.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNEMIXM",
@@ -233,7 +245,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNEMIXM/degas_global_images_OS2.0.205.0.VNEMIXM_20251015.0000.00_15.0_global_9329a66607.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNEMIXM/degas_global_images_OS2.0.205.0.VNEMIXM_20251015.0000.00_15.0_global_9329a66607.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNEMIXM",
@@ -257,7 +270,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNEMIXM/degas_global_images_OS2.0.204.0.VNEMIXM_20250918.0000.00_15.0_global_69499db77e.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNEMIXM/degas_global_images_OS2.0.204.0.VNEMIXM_20250918.0000.00_15.0_global_69499db77e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNEMIXM",
@@ -281,7 +295,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNEMIXM/degas_global_images_OS2.0.203.0.VNEMIXM_20250813.0000.00_15.0_global_42421d4a10.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNEMIXM/degas_global_images_OS2.0.203.0.VNEMIXM_20250813.0000.00_15.0_global_42421d4a10.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.202.0.VNEMIXM",
@@ -305,7 +320,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.202.0.VNEMIXM/degas_global_images_OS2.0.202.0.VNEMIXM_20250626.0000.00_15.0_global_bea07c0802.tgz",
             "https://bn.d.miui.com/OS2.0.202.0.VNEMIXM/degas_global_images_OS2.0.202.0.VNEMIXM_20250626.0000.00_15.0_global_bea07c0802.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.103.0.VNEMIXM",
@@ -329,7 +345,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.103.0.VNEMIXM/degas_global_images_OS2.0.103.0.VNEMIXM_20250428.0000.00_15.0_global_513fde570d.tgz",
             "https://bn.d.miui.com/OS2.0.103.0.VNEMIXM/degas_global_images_OS2.0.103.0.VNEMIXM_20250428.0000.00_15.0_global_513fde570d.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.102.0.VNEMIXM",
@@ -353,7 +370,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.102.0.VNEMIXM/degas_global_images_OS2.0.102.0.VNEMIXM_20250326.0000.00_15.0_global_9f81a16493.tgz",
             "https://bn.d.miui.com/OS2.0.102.0.VNEMIXM/degas_global_images_OS2.0.102.0.VNEMIXM_20250326.0000.00_15.0_global_9f81a16493.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.3.0.VNEMIXM",
@@ -377,7 +395,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.3.0.VNEMIXM/degas_global_images_OS2.0.3.0.VNEMIXM_20250123.0000.00_15.0_global_36823a8468.tgz",
             "https://bn.d.miui.com/OS2.0.3.0.VNEMIXM/degas_global_images_OS2.0.3.0.VNEMIXM_20250123.0000.00_15.0_global_36823a8468.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.2.0.VNEMIXM",
@@ -401,7 +420,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.2.0.VNEMIXM/degas_global_images_OS2.0.2.0.VNEMIXM_20241219.0000.00_15.0_global_294e8195c3.tgz",
             "https://bn.d.miui.com/OS2.0.2.0.VNEMIXM/degas_global_images_OS2.0.2.0.VNEMIXM_20241219.0000.00_15.0_global_294e8195c3.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.8.0.UNEMIXM",
@@ -425,7 +445,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.8.0.UNEMIXM/degas_global_images_OS1.0.8.0.UNEMIXM_20241115.0000.00_14.0_global_11b273fa9b.tgz",
             "https://bn.d.miui.com/OS1.0.8.0.UNEMIXM/degas_global_images_OS1.0.8.0.UNEMIXM_20241115.0000.00_14.0_global_11b273fa9b.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.7.0.UNEMIXM",
@@ -449,7 +470,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.7.0.UNEMIXM/degas_global_images_OS1.0.7.0.UNEMIXM_20241018.0000.00_14.0_global_0337322c8f.tgz",
             "https://bn.d.miui.com/OS1.0.7.0.UNEMIXM/degas_global_images_OS1.0.7.0.UNEMIXM_20241018.0000.00_14.0_global_0337322c8f.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.6.0.UNEMIXM",
@@ -473,17 +495,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.6.0.UNEMIXM/degas_global_images_OS1.0.6.0.UNEMIXM_20240912.0000.00_14.0_global_6bd26d7ea8.tgz",
             "https://bn.d.miui.com/OS1.0.6.0.UNEMIXM/degas_global_images_OS1.0.6.0.UNEMIXM_20240912.0000.00_14.0_global_6bd26d7ea8.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "eea": {
       "name": "Europe (EEA)",
       "code": "EUXM",
       "build_count": 22,
       "released_count": 22,
+      "diff_count": 0,
+      "expected_diff_count": 21,
       "latest_version": "OS4.0.2.0.XNEEUXM",
       "latest_released_version": "OS4.0.2.0.XNEEUXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS4.0.2.0.XNEEUXM",
@@ -507,7 +534,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS4.0.2.0.XNEEUXM/degas_eea_global_images_OS4.0.2.0.XNEEUXM_20261114.0000.00_17.0_eea_16b4547076.tgz",
             "https://bn.d.miui.com/OS4.0.2.0.XNEEUXM/degas_eea_global_images_OS4.0.2.0.XNEEUXM_20261114.0000.00_17.0_eea_16b4547076.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.306.0.WNEEUXM",
@@ -531,7 +559,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.306.0.WNEEUXM/degas_eea_global_images_OS3.0.306.0.WNEEUXM_20260916.0000.00_16.0_eea_be2619498d.tgz",
             "https://bn.d.miui.com/OS3.0.306.0.WNEEUXM/degas_eea_global_images_OS3.0.306.0.WNEEUXM_20260916.0000.00_16.0_eea_be2619498d.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.305.0.WNEEUXM",
@@ -555,7 +584,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.305.0.WNEEUXM/degas_eea_global_images_OS3.0.305.0.WNEEUXM_20260728.0000.00_16.0_eea_1914a77a6d.tgz",
             "https://bn.d.miui.com/OS3.0.305.0.WNEEUXM/degas_eea_global_images_OS3.0.305.0.WNEEUXM_20260728.0000.00_16.0_eea_1914a77a6d.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.304.0.WNEEUXM",
@@ -579,7 +609,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNEEUXM/degas_eea_global_images_OS3.0.304.0.WNEEUXM_20260710.0000.00_16.0_eea_d47994093d.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNEEUXM/degas_eea_global_images_OS3.0.304.0.WNEEUXM_20260710.0000.00_16.0_eea_d47994093d.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNEEUXM",
@@ -603,7 +634,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNEEUXM/degas_eea_global_images_OS3.0.303.0.WNEEUXM_20260520.0000.00_16.0_eea_99e5b08e91.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNEEUXM/degas_eea_global_images_OS3.0.303.0.WNEEUXM_20260520.0000.00_16.0_eea_99e5b08e91.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.302.0.WNEEUXM",
@@ -627,7 +659,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.302.0.WNEEUXM/degas_eea_global_images_OS3.0.302.0.WNEEUXM_20260416.0000.00_16.0_eea_bfbaffc36a.tgz",
             "https://bn.d.miui.com/OS3.0.302.0.WNEEUXM/degas_eea_global_images_OS3.0.302.0.WNEEUXM_20260416.0000.00_16.0_eea_bfbaffc36a.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.9.0.WNEEUXM",
@@ -651,7 +684,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.9.0.WNEEUXM/degas_eea_global_images_OS3.0.9.0.WNEEUXM_20260204.0000.00_16.0_eea_3a20a1a685.tgz",
             "https://bn.d.miui.com/OS3.0.9.0.WNEEUXM/degas_eea_global_images_OS3.0.9.0.WNEEUXM_20260204.0000.00_16.0_eea_3a20a1a685.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.8.0.WNEEUXM",
@@ -675,7 +709,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.8.0.WNEEUXM/degas_eea_global_images_OS3.0.8.0.WNEEUXM_20260127.0000.00_16.0_eea_be487b9a39.tgz",
             "https://bn.d.miui.com/OS3.0.8.0.WNEEUXM/degas_eea_global_images_OS3.0.8.0.WNEEUXM_20260127.0000.00_16.0_eea_be487b9a39.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.6.0.WNEEUXM",
@@ -699,7 +734,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.6.0.WNEEUXM/degas_eea_global_images_OS3.0.6.0.WNEEUXM_20260104.0000.00_16.0_eea_ffda60ba70.tgz",
             "https://bn.d.miui.com/OS3.0.6.0.WNEEUXM/degas_eea_global_images_OS3.0.6.0.WNEEUXM_20260104.0000.00_16.0_eea_ffda60ba70.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.4.0.WNEEUXM",
@@ -723,7 +759,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.4.0.WNEEUXM/degas_eea_global_images_OS3.0.4.0.WNEEUXM_20251126.0000.00_16.0_eea_ea39769fd6.tgz",
             "https://bn.d.miui.com/OS3.0.4.0.WNEEUXM/degas_eea_global_images_OS3.0.4.0.WNEEUXM_20251126.0000.00_16.0_eea_ea39769fd6.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.207.0.VNEEUXM",
@@ -747,7 +784,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.207.0.VNEEUXM/degas_eea_global_images_OS2.0.207.0.VNEEUXM_20251010.0000.00_15.0_eea_45d24a9714.tgz",
             "https://bn.d.miui.com/OS2.0.207.0.VNEEUXM/degas_eea_global_images_OS2.0.207.0.VNEEUXM_20251010.0000.00_15.0_eea_45d24a9714.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNEEUXM",
@@ -771,7 +809,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNEEUXM/degas_eea_global_images_OS2.0.206.0.VNEEUXM_20250903.0000.00_15.0_eea_bedd50c74e.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNEEUXM/degas_eea_global_images_OS2.0.206.0.VNEEUXM_20250903.0000.00_15.0_eea_bedd50c74e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNEEUXM",
@@ -795,7 +834,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNEEUXM/degas_eea_global_images_OS2.0.205.0.VNEEUXM_20250813.0000.00_15.0_eea_f3e2ef6e53.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNEEUXM/degas_eea_global_images_OS2.0.205.0.VNEEUXM_20250813.0000.00_15.0_eea_f3e2ef6e53.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNEEUXM",
@@ -819,7 +859,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNEEUXM/degas_eea_global_images_OS2.0.204.0.VNEEUXM_20250715.0000.00_15.0_eea_33673809da.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNEEUXM/degas_eea_global_images_OS2.0.204.0.VNEEUXM_20250715.0000.00_15.0_eea_33673809da.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNEEUXM",
@@ -843,7 +884,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNEEUXM/degas_eea_global_images_OS2.0.203.0.VNEEUXM_20250617.0000.00_15.0_eea_9c9bb0aa8b.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNEEUXM/degas_eea_global_images_OS2.0.203.0.VNEEUXM_20250617.0000.00_15.0_eea_9c9bb0aa8b.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.105.0.VNEEUXM",
@@ -867,7 +909,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.105.0.VNEEUXM/degas_eea_global_images_OS2.0.105.0.VNEEUXM_20250418.0000.00_15.0_eea_c346f8cc87.tgz",
             "https://bn.d.miui.com/OS2.0.105.0.VNEEUXM/degas_eea_global_images_OS2.0.105.0.VNEEUXM_20250418.0000.00_15.0_eea_c346f8cc87.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.103.0.VNEEUXM",
@@ -891,7 +934,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.103.0.VNEEUXM/degas_eea_global_images_OS2.0.103.0.VNEEUXM_20250313.0000.00_15.0_eea_3f5bf4f474.tgz",
             "https://bn.d.miui.com/OS2.0.103.0.VNEEUXM/degas_eea_global_images_OS2.0.103.0.VNEEUXM_20250313.0000.00_15.0_eea_3f5bf4f474.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.5.0.VNEEUXM",
@@ -915,7 +959,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.5.0.VNEEUXM/degas_eea_global_images_OS2.0.5.0.VNEEUXM_20250120.0000.00_15.0_eea_320d1f79a8.tgz",
             "https://bn.d.miui.com/OS2.0.5.0.VNEEUXM/degas_eea_global_images_OS2.0.5.0.VNEEUXM_20250120.0000.00_15.0_eea_320d1f79a8.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.2.0.VNEEUXM",
@@ -939,7 +984,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.2.0.VNEEUXM/degas_eea_global_images_OS2.0.2.0.VNEEUXM_20241127.0000.00_15.0_eea_efc0929e69.tgz",
             "https://bn.d.miui.com/OS2.0.2.0.VNEEUXM/degas_eea_global_images_OS2.0.2.0.VNEEUXM_20241127.0000.00_15.0_eea_efc0929e69.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.12.0.UNEEUXM",
@@ -963,7 +1009,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.12.0.UNEEUXM/degas_eea_global_images_OS1.0.12.0.UNEEUXM_20241115.0000.00_14.0_eea_1ac4b87319.tgz",
             "https://bn.d.miui.com/OS1.0.12.0.UNEEUXM/degas_eea_global_images_OS1.0.12.0.UNEEUXM_20241115.0000.00_14.0_eea_1ac4b87319.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.11.0.UNEEUXM",
@@ -987,7 +1034,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.11.0.UNEEUXM/degas_eea_global_images_OS1.0.11.0.UNEEUXM_20241018.0000.00_14.0_eea_00f04d6ea0.tgz",
             "https://bn.d.miui.com/OS1.0.11.0.UNEEUXM/degas_eea_global_images_OS1.0.11.0.UNEEUXM_20241018.0000.00_14.0_eea_00f04d6ea0.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.10.0.UNEEUXM",
@@ -1011,17 +1059,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.10.0.UNEEUXM/degas_eea_global_images_OS1.0.10.0.UNEEUXM_20240910.0000.00_14.0_eea_a19881c518.tgz",
             "https://bn.d.miui.com/OS1.0.10.0.UNEEUXM/degas_eea_global_images_OS1.0.10.0.UNEEUXM_20240910.0000.00_14.0_eea_a19881c518.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "global_dc": {
       "name": "Global DC",
       "code": "MIDC",
       "build_count": 6,
       "released_count": 6,
+      "diff_count": 0,
+      "expected_diff_count": 5,
       "latest_version": "OS3.0.304.0.WNEMIDC",
       "latest_released_version": "OS3.0.304.0.WNEMIDC",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.304.0.WNEMIDC",
@@ -1045,7 +1098,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNEMIDC/degas_dc_global_images_OS3.0.304.0.WNEMIDC_20261020.0000.00_16.0_global_dc_339bf3af5f.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNEMIDC/degas_dc_global_images_OS3.0.304.0.WNEMIDC_20261020.0000.00_16.0_global_dc_339bf3af5f.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.6.0.WNEMIDC",
@@ -1069,7 +1123,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.6.0.WNEMIDC/degas_dc_global_images_OS3.0.6.0.WNEMIDC_20260321.0000.00_16.0_global_dc_6141a76109.tgz",
             "https://bn.d.miui.com/OS3.0.6.0.WNEMIDC/degas_dc_global_images_OS3.0.6.0.WNEMIDC_20260321.0000.00_16.0_global_dc_6141a76109.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.3.0.WNEMIDC",
@@ -1093,7 +1148,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.3.0.WNEMIDC/degas_dc_global_images_OS3.0.3.0.WNEMIDC_20260107.0000.00_16.0_global_dc_21e245542e.tgz",
             "https://bn.d.miui.com/OS3.0.3.0.WNEMIDC/degas_dc_global_images_OS3.0.3.0.WNEMIDC_20260107.0000.00_16.0_global_dc_21e245542e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.8.0.VNEMIDC",
@@ -1117,7 +1173,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.8.0.VNEMIDC/degas_dc_global_images_OS2.0.8.0.VNEMIDC_20250428.0000.00_15.0_global_dc_ff7a928061.tgz",
             "https://bn.d.miui.com/OS2.0.8.0.VNEMIDC/degas_dc_global_images_OS2.0.8.0.VNEMIDC_20250428.0000.00_15.0_global_dc_ff7a928061.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.5.0.VNEMIDC",
@@ -1141,7 +1198,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.5.0.VNEMIDC/degas_dc_global_images_OS2.0.5.0.VNEMIDC_20250109.0000.00_15.0_global_dc_25289577d7.tgz",
             "https://bn.d.miui.com/OS2.0.5.0.VNEMIDC/degas_dc_global_images_OS2.0.5.0.VNEMIDC_20250109.0000.00_15.0_global_dc_25289577d7.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.6.0.UNEMIDC",
@@ -1165,17 +1223,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.6.0.UNEMIDC/degas_dc_global_images_OS1.0.6.0.UNEMIDC_20241115.0000.00_14.0_global_dc_77cb79d38d.tgz",
             "https://bn.d.miui.com/OS1.0.6.0.UNEMIDC/degas_dc_global_images_OS1.0.6.0.UNEMIDC_20241115.0000.00_14.0_global_dc_77cb79d38d.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "id": {
       "name": "Indonesia",
       "code": "IDXM",
       "build_count": 18,
       "released_count": 18,
+      "diff_count": 0,
+      "expected_diff_count": 17,
       "latest_version": "OS3.0.305.0.WNEIDXM",
       "latest_released_version": "OS3.0.305.0.WNEIDXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.305.0.WNEIDXM",
@@ -1199,7 +1262,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.305.0.WNEIDXM/degas_id_global_images_OS3.0.305.0.WNEIDXM_20260928.0000.00_16.0_id_d11ac9d4cc.tgz",
             "https://bn.d.miui.com/OS3.0.305.0.WNEIDXM/degas_id_global_images_OS3.0.305.0.WNEIDXM_20260928.0000.00_16.0_id_d11ac9d4cc.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.304.0.WNEIDXM",
@@ -1223,7 +1287,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNEIDXM/degas_id_global_images_OS3.0.304.0.WNEIDXM_20260710.0000.00_16.0_id_08ef6decc6.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNEIDXM/degas_id_global_images_OS3.0.304.0.WNEIDXM_20260710.0000.00_16.0_id_08ef6decc6.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNEIDXM",
@@ -1247,7 +1312,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNEIDXM/degas_id_global_images_OS3.0.303.0.WNEIDXM_20260520.0000.00_16.0_id_53621cf098.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNEIDXM/degas_id_global_images_OS3.0.303.0.WNEIDXM_20260520.0000.00_16.0_id_53621cf098.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.301.0.WNEIDXM",
@@ -1271,7 +1337,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.301.0.WNEIDXM/degas_id_global_images_OS3.0.301.0.WNEIDXM_20260422.0000.00_16.0_id_58518e613e.tgz",
             "https://bn.d.miui.com/OS3.0.301.0.WNEIDXM/degas_id_global_images_OS3.0.301.0.WNEIDXM_20260422.0000.00_16.0_id_58518e613e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.2.0.WNEIDXM",
@@ -1295,7 +1362,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.2.0.WNEIDXM/degas_id_global_images_OS3.0.2.0.WNEIDXM_20260201.0000.00_16.0_id_a66493edf0.tgz",
             "https://bn.d.miui.com/OS3.0.2.0.WNEIDXM/degas_id_global_images_OS3.0.2.0.WNEIDXM_20260201.0000.00_16.0_id_a66493edf0.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNEIDXM",
@@ -1319,7 +1387,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNEIDXM/degas_id_global_images_OS2.0.206.0.VNEIDXM_20251218.0000.00_15.0_id_4443fa20a4.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNEIDXM/degas_id_global_images_OS2.0.206.0.VNEIDXM_20251218.0000.00_15.0_id_4443fa20a4.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNEIDXM",
@@ -1343,7 +1412,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNEIDXM/degas_id_global_images_OS2.0.205.0.VNEIDXM_20251117.0000.00_15.0_id_de67914ae4.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNEIDXM/degas_id_global_images_OS2.0.205.0.VNEIDXM_20251117.0000.00_15.0_id_de67914ae4.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNEIDXM",
@@ -1367,7 +1437,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNEIDXM/degas_id_global_images_OS2.0.204.0.VNEIDXM_20251015.0000.00_15.0_id_8036e1ec36.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNEIDXM/degas_id_global_images_OS2.0.204.0.VNEIDXM_20251015.0000.00_15.0_id_8036e1ec36.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNEIDXM",
@@ -1391,7 +1462,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNEIDXM/degas_id_global_images_OS2.0.203.0.VNEIDXM_20250918.0000.00_15.0_id_b95d26f8c5.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNEIDXM/degas_id_global_images_OS2.0.203.0.VNEIDXM_20250918.0000.00_15.0_id_b95d26f8c5.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.202.0.VNEIDXM",
@@ -1415,7 +1487,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.202.0.VNEIDXM/degas_id_global_images_OS2.0.202.0.VNEIDXM_20250814.0000.00_15.0_id_ecb0461b8c.tgz",
             "https://bn.d.miui.com/OS2.0.202.0.VNEIDXM/degas_id_global_images_OS2.0.202.0.VNEIDXM_20250814.0000.00_15.0_id_ecb0461b8c.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.201.0.VNEIDXM",
@@ -1439,7 +1512,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.201.0.VNEIDXM/degas_id_global_images_OS2.0.201.0.VNEIDXM_20250619.0000.00_15.0_id_1b1ed7e873.tgz",
             "https://bn.d.miui.com/OS2.0.201.0.VNEIDXM/degas_id_global_images_OS2.0.201.0.VNEIDXM_20250619.0000.00_15.0_id_1b1ed7e873.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.102.0.VNEIDXM",
@@ -1463,7 +1537,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.102.0.VNEIDXM/degas_id_global_images_OS2.0.102.0.VNEIDXM_20250506.0000.00_15.0_id_6ef6c4c849.tgz",
             "https://bn.d.miui.com/OS2.0.102.0.VNEIDXM/degas_id_global_images_OS2.0.102.0.VNEIDXM_20250506.0000.00_15.0_id_6ef6c4c849.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.101.0.VNEIDXM",
@@ -1487,7 +1562,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.101.0.VNEIDXM/degas_id_global_images_OS2.0.101.0.VNEIDXM_20250326.0000.00_15.0_id_b1ed3c96a9.tgz",
             "https://bn.d.miui.com/OS2.0.101.0.VNEIDXM/degas_id_global_images_OS2.0.101.0.VNEIDXM_20250326.0000.00_15.0_id_b1ed3c96a9.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.6.0.VNEIDXM",
@@ -1511,7 +1587,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.6.0.VNEIDXM/degas_id_global_images_OS2.0.6.0.VNEIDXM_20250210.0000.00_15.0_id_fd54542849.tgz",
             "https://bn.d.miui.com/OS2.0.6.0.VNEIDXM/degas_id_global_images_OS2.0.6.0.VNEIDXM_20250210.0000.00_15.0_id_fd54542849.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.7.0.UNEIDXM",
@@ -1535,7 +1612,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.7.0.UNEIDXM/degas_id_global_images_OS1.0.7.0.UNEIDXM_20241125.0000.00_14.0_id_962af24a5b.tgz",
             "https://bn.d.miui.com/OS1.0.7.0.UNEIDXM/degas_id_global_images_OS1.0.7.0.UNEIDXM_20241125.0000.00_14.0_id_962af24a5b.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.5.0.UNEIDXM",
@@ -1559,7 +1637,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.5.0.UNEIDXM/degas_id_global_images_OS1.0.5.0.UNEIDXM_20241025.0000.00_14.0_id_1b7368ac46.tgz",
             "https://bn.d.miui.com/OS1.0.5.0.UNEIDXM/degas_id_global_images_OS1.0.5.0.UNEIDXM_20241025.0000.00_14.0_id_1b7368ac46.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.4.0.UNEIDXM",
@@ -1583,7 +1662,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.4.0.UNEIDXM/degas_id_global_images_OS1.0.4.0.UNEIDXM_20240920.0000.00_14.0_id_7b5c5d143c.tgz",
             "https://bn.d.miui.com/OS1.0.4.0.UNEIDXM/degas_id_global_images_OS1.0.4.0.UNEIDXM_20240920.0000.00_14.0_id_7b5c5d143c.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.3.0.UNEIDXM",
@@ -1607,17 +1687,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.3.0.UNEIDXM/degas_id_global_images_OS1.0.3.0.UNEIDXM_20240801.0000.00_14.0_id_95466f1030.tgz",
             "https://bn.d.miui.com/OS1.0.3.0.UNEIDXM/degas_id_global_images_OS1.0.3.0.UNEIDXM_20240801.0000.00_14.0_id_95466f1030.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "ru": {
       "name": "Russia",
       "code": "RUXM",
       "build_count": 18,
       "released_count": 18,
+      "diff_count": 0,
+      "expected_diff_count": 17,
       "latest_version": "OS3.0.304.0.WNERUXM",
       "latest_released_version": "OS3.0.304.0.WNERUXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.304.0.WNERUXM",
@@ -1641,7 +1726,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNERUXM/degas_ru_global_images_OS3.0.304.0.WNERUXM_20261020.0000.00_16.0_ru_d088d5ae5f.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNERUXM/degas_ru_global_images_OS3.0.304.0.WNERUXM_20261020.0000.00_16.0_ru_d088d5ae5f.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNERUXM",
@@ -1665,7 +1751,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNERUXM/degas_ru_global_images_OS3.0.303.0.WNERUXM_20260811.0000.00_16.0_ru_ccf2257d38.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNERUXM/degas_ru_global_images_OS3.0.303.0.WNERUXM_20260811.0000.00_16.0_ru_ccf2257d38.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.302.0.WNERUXM",
@@ -1689,7 +1776,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.302.0.WNERUXM/degas_ru_global_images_OS3.0.302.0.WNERUXM_20260612.0000.00_16.0_ru_790a031709.tgz",
             "https://bn.d.miui.com/OS3.0.302.0.WNERUXM/degas_ru_global_images_OS3.0.302.0.WNERUXM_20260612.0000.00_16.0_ru_790a031709.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.301.0.WNERUXM",
@@ -1713,7 +1801,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.301.0.WNERUXM/degas_ru_global_images_OS3.0.301.0.WNERUXM_20260506.0000.00_16.0_ru_ee4b39e3b9.tgz",
             "https://bn.d.miui.com/OS3.0.301.0.WNERUXM/degas_ru_global_images_OS3.0.301.0.WNERUXM_20260506.0000.00_16.0_ru_ee4b39e3b9.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.2.0.WNERUXM",
@@ -1737,7 +1826,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.2.0.WNERUXM/degas_ru_global_images_OS3.0.2.0.WNERUXM_20260201.0000.00_16.0_ru_64b87fa731.tgz",
             "https://bn.d.miui.com/OS3.0.2.0.WNERUXM/degas_ru_global_images_OS3.0.2.0.WNERUXM_20260201.0000.00_16.0_ru_64b87fa731.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.207.0.VNERUXM",
@@ -1761,7 +1851,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.207.0.VNERUXM/degas_ru_global_images_OS2.0.207.0.VNERUXM_20251218.0000.00_15.0_ru_dbd07e29ef.tgz",
             "https://bn.d.miui.com/OS2.0.207.0.VNERUXM/degas_ru_global_images_OS2.0.207.0.VNERUXM_20251218.0000.00_15.0_ru_dbd07e29ef.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNERUXM",
@@ -1785,7 +1876,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNERUXM/degas_ru_global_images_OS2.0.206.0.VNERUXM_20251117.0000.00_15.0_ru_5f794ad5de.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNERUXM/degas_ru_global_images_OS2.0.206.0.VNERUXM_20251117.0000.00_15.0_ru_5f794ad5de.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNERUXM",
@@ -1809,7 +1901,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNERUXM/degas_ru_global_images_OS2.0.205.0.VNERUXM_20251015.0000.00_15.0_ru_2b5839ee42.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNERUXM/degas_ru_global_images_OS2.0.205.0.VNERUXM_20251015.0000.00_15.0_ru_2b5839ee42.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNERUXM",
@@ -1833,7 +1926,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNERUXM/degas_ru_global_images_OS2.0.204.0.VNERUXM_20250918.0000.00_15.0_ru_681db208a7.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNERUXM/degas_ru_global_images_OS2.0.204.0.VNERUXM_20250918.0000.00_15.0_ru_681db208a7.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNERUXM",
@@ -1857,7 +1951,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNERUXM/degas_ru_global_images_OS2.0.203.0.VNERUXM_20250814.0000.00_15.0_ru_ffb0730f38.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNERUXM/degas_ru_global_images_OS2.0.203.0.VNERUXM_20250814.0000.00_15.0_ru_ffb0730f38.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.202.0.VNERUXM",
@@ -1881,7 +1976,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.202.0.VNERUXM/degas_ru_global_images_OS2.0.202.0.VNERUXM_20250626.0000.00_15.0_ru_ceb92eb6d9.tgz",
             "https://bn.d.miui.com/OS2.0.202.0.VNERUXM/degas_ru_global_images_OS2.0.202.0.VNERUXM_20250626.0000.00_15.0_ru_ceb92eb6d9.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.102.0.VNERUXM",
@@ -1905,7 +2001,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.102.0.VNERUXM/degas_ru_global_images_OS2.0.102.0.VNERUXM_20250506.0000.00_15.0_ru_7917ed60d0.tgz",
             "https://bn.d.miui.com/OS2.0.102.0.VNERUXM/degas_ru_global_images_OS2.0.102.0.VNERUXM_20250506.0000.00_15.0_ru_7917ed60d0.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.101.0.VNERUXM",
@@ -1929,7 +2026,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.101.0.VNERUXM/degas_ru_global_images_OS2.0.101.0.VNERUXM_20250326.0000.00_15.0_ru_fc19b64b6a.tgz",
             "https://bn.d.miui.com/OS2.0.101.0.VNERUXM/degas_ru_global_images_OS2.0.101.0.VNERUXM_20250326.0000.00_15.0_ru_fc19b64b6a.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.4.0.VNERUXM",
@@ -1953,7 +2051,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.4.0.VNERUXM/degas_ru_global_images_OS2.0.4.0.VNERUXM_20250210.0000.00_15.0_ru_29e2738713.tgz",
             "https://bn.d.miui.com/OS2.0.4.0.VNERUXM/degas_ru_global_images_OS2.0.4.0.VNERUXM_20250210.0000.00_15.0_ru_29e2738713.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.2.0.VNERUXM",
@@ -1977,7 +2076,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.2.0.VNERUXM/degas_ru_global_images_OS2.0.2.0.VNERUXM_20250113.0000.00_15.0_ru_85bba2fda1.tgz",
             "https://bn.d.miui.com/OS2.0.2.0.VNERUXM/degas_ru_global_images_OS2.0.2.0.VNERUXM_20250113.0000.00_15.0_ru_85bba2fda1.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.6.0.UNERUXM",
@@ -2001,7 +2101,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.6.0.UNERUXM/degas_ru_global_images_OS1.0.6.0.UNERUXM_20241125.0000.00_14.0_ru_90086d6b72.tgz",
             "https://bn.d.miui.com/OS1.0.6.0.UNERUXM/degas_ru_global_images_OS1.0.6.0.UNERUXM_20241125.0000.00_14.0_ru_90086d6b72.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.3.0.UNERUXM",
@@ -2025,7 +2126,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.3.0.UNERUXM/degas_ru_global_images_OS1.0.3.0.UNERUXM_20240920.0000.00_14.0_ru_1a14474f25.tgz",
             "https://bn.d.miui.com/OS1.0.3.0.UNERUXM/degas_ru_global_images_OS1.0.3.0.UNERUXM_20240920.0000.00_14.0_ru_1a14474f25.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.2.0.UNERUXM",
@@ -2049,17 +2151,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.2.0.UNERUXM/degas_ru_global_images_OS1.0.2.0.UNERUXM_20240814.0000.00_14.0_ru_657fd939e9.tgz",
             "https://bn.d.miui.com/OS1.0.2.0.UNERUXM/degas_ru_global_images_OS1.0.2.0.UNERUXM_20240814.0000.00_14.0_ru_657fd939e9.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "tw": {
       "name": "Taiwan",
       "code": "TWXM",
       "build_count": 20,
       "released_count": 20,
+      "diff_count": 0,
+      "expected_diff_count": 19,
       "latest_version": "OS3.0.304.0.WNETWXM",
       "latest_released_version": "OS3.0.304.0.WNETWXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.304.0.WNETWXM",
@@ -2083,7 +2190,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNETWXM/degas_tw_global_images_OS3.0.304.0.WNETWXM_20261020.0000.00_16.0_tw_107c1654e9.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNETWXM/degas_tw_global_images_OS3.0.304.0.WNETWXM_20261020.0000.00_16.0_tw_107c1654e9.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNETWXM",
@@ -2107,7 +2215,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNETWXM/degas_tw_global_images_OS3.0.303.0.WNETWXM_20260811.0000.00_16.0_tw_18398d0930.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNETWXM/degas_tw_global_images_OS3.0.303.0.WNETWXM_20260811.0000.00_16.0_tw_18398d0930.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.302.0.WNETWXM",
@@ -2131,7 +2240,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.302.0.WNETWXM/degas_tw_global_images_OS3.0.302.0.WNETWXM_20260611.0000.00_16.0_tw_c1263ac0f6.tgz",
             "https://bn.d.miui.com/OS3.0.302.0.WNETWXM/degas_tw_global_images_OS3.0.302.0.WNETWXM_20260611.0000.00_16.0_tw_c1263ac0f6.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.301.0.WNETWXM",
@@ -2155,7 +2265,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.301.0.WNETWXM/degas_tw_global_images_OS3.0.301.0.WNETWXM_20260506.0000.00_16.0_tw_892b2685db.tgz",
             "https://bn.d.miui.com/OS3.0.301.0.WNETWXM/degas_tw_global_images_OS3.0.301.0.WNETWXM_20260506.0000.00_16.0_tw_892b2685db.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.4.0.WNETWXM",
@@ -2179,7 +2290,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.4.0.WNETWXM/degas_tw_global_images_OS3.0.4.0.WNETWXM_20260321.0000.00_16.0_tw_1e81f583ed.tgz",
             "https://bn.d.miui.com/OS3.0.4.0.WNETWXM/degas_tw_global_images_OS3.0.4.0.WNETWXM_20260321.0000.00_16.0_tw_1e81f583ed.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.1.0.WNETWXM",
@@ -2203,7 +2315,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.1.0.WNETWXM/degas_tw_global_images_OS3.0.1.0.WNETWXM_20260107.0000.00_16.0_tw_a6bd46f9d2.tgz",
             "https://bn.d.miui.com/OS3.0.1.0.WNETWXM/degas_tw_global_images_OS3.0.1.0.WNETWXM_20260107.0000.00_16.0_tw_a6bd46f9d2.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.207.0.VNETWXM",
@@ -2227,7 +2340,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.207.0.VNETWXM/degas_tw_global_images_OS2.0.207.0.VNETWXM_20251218.0000.00_15.0_tw_83f43836be.tgz",
             "https://bn.d.miui.com/OS2.0.207.0.VNETWXM/degas_tw_global_images_OS2.0.207.0.VNETWXM_20251218.0000.00_15.0_tw_83f43836be.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNETWXM",
@@ -2251,7 +2365,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNETWXM/degas_tw_global_images_OS2.0.206.0.VNETWXM_20251117.0000.00_15.0_tw_8f7203a607.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNETWXM/degas_tw_global_images_OS2.0.206.0.VNETWXM_20251117.0000.00_15.0_tw_8f7203a607.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNETWXM",
@@ -2275,7 +2390,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNETWXM/degas_tw_global_images_OS2.0.205.0.VNETWXM_20251015.0000.00_15.0_tw_60fcc32e5e.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNETWXM/degas_tw_global_images_OS2.0.205.0.VNETWXM_20251015.0000.00_15.0_tw_60fcc32e5e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNETWXM",
@@ -2299,7 +2415,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNETWXM/degas_tw_global_images_OS2.0.204.0.VNETWXM_20250918.0000.00_15.0_tw_2faa5f4111.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNETWXM/degas_tw_global_images_OS2.0.204.0.VNETWXM_20250918.0000.00_15.0_tw_2faa5f4111.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNETWXM",
@@ -2323,7 +2440,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNETWXM/degas_tw_global_images_OS2.0.203.0.VNETWXM_20250814.0000.00_15.0_tw_9e0b8ab070.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNETWXM/degas_tw_global_images_OS2.0.203.0.VNETWXM_20250814.0000.00_15.0_tw_9e0b8ab070.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.202.0.VNETWXM",
@@ -2347,7 +2465,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.202.0.VNETWXM/degas_tw_global_images_OS2.0.202.0.VNETWXM_20250626.0000.00_15.0_tw_b8b65e41fd.tgz",
             "https://bn.d.miui.com/OS2.0.202.0.VNETWXM/degas_tw_global_images_OS2.0.202.0.VNETWXM_20250626.0000.00_15.0_tw_b8b65e41fd.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.102.0.VNETWXM",
@@ -2371,7 +2490,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.102.0.VNETWXM/degas_tw_global_images_OS2.0.102.0.VNETWXM_20250506.0000.00_15.0_tw_180577c179.tgz",
             "https://bn.d.miui.com/OS2.0.102.0.VNETWXM/degas_tw_global_images_OS2.0.102.0.VNETWXM_20250506.0000.00_15.0_tw_180577c179.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.101.0.VNETWXM",
@@ -2395,7 +2515,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.101.0.VNETWXM/degas_tw_global_images_OS2.0.101.0.VNETWXM_20250326.0000.00_15.0_tw_4062ce280b.tgz",
             "https://bn.d.miui.com/OS2.0.101.0.VNETWXM/degas_tw_global_images_OS2.0.101.0.VNETWXM_20250326.0000.00_15.0_tw_4062ce280b.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.2.0.VNETWXM",
@@ -2419,7 +2540,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.2.0.VNETWXM/degas_tw_global_images_OS2.0.2.0.VNETWXM_20250123.0000.00_15.0_tw_f7baca8673.tgz",
             "https://bn.d.miui.com/OS2.0.2.0.VNETWXM/degas_tw_global_images_OS2.0.2.0.VNETWXM_20250123.0000.00_15.0_tw_f7baca8673.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.1.0.VNETWXM",
@@ -2443,7 +2565,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.1.0.VNETWXM/degas_tw_global_images_OS2.0.1.0.VNETWXM_20250102.0000.00_15.0_tw_0997fbb1c1.tgz",
             "https://bn.d.miui.com/OS2.0.1.0.VNETWXM/degas_tw_global_images_OS2.0.1.0.VNETWXM_20250102.0000.00_15.0_tw_0997fbb1c1.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.6.0.UNETWXM",
@@ -2467,7 +2590,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.6.0.UNETWXM/degas_tw_global_images_OS1.0.6.0.UNETWXM_20241125.0000.00_14.0_tw_308bc18ccf.tgz",
             "https://bn.d.miui.com/OS1.0.6.0.UNETWXM/degas_tw_global_images_OS1.0.6.0.UNETWXM_20241125.0000.00_14.0_tw_308bc18ccf.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.5.0.UNETWXM",
@@ -2491,7 +2615,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.5.0.UNETWXM/degas_tw_global_images_OS1.0.5.0.UNETWXM_20241031.0000.00_14.0_tw_65491dbc55.tgz",
             "https://bn.d.miui.com/OS1.0.5.0.UNETWXM/degas_tw_global_images_OS1.0.5.0.UNETWXM_20241031.0000.00_14.0_tw_65491dbc55.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.3.0.UNETWXM",
@@ -2515,7 +2640,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.3.0.UNETWXM/degas_tw_global_images_OS1.0.3.0.UNETWXM_20240920.0000.00_14.0_tw_c86e7cce74.tgz",
             "https://bn.d.miui.com/OS1.0.3.0.UNETWXM/degas_tw_global_images_OS1.0.3.0.UNETWXM_20240920.0000.00_14.0_tw_c86e7cce74.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.2.0.UNETWXM",
@@ -2539,17 +2665,22 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.2.0.UNETWXM/degas_tw_global_images_OS1.0.2.0.UNETWXM_20240731.0000.00_14.0_tw_97b4cfcd79.tgz",
             "https://bn.d.miui.com/OS1.0.2.0.UNETWXM/degas_tw_global_images_OS1.0.2.0.UNETWXM_20240731.0000.00_14.0_tw_97b4cfcd79.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     },
     "tr": {
       "name": "Turkey",
       "code": "TRXM",
       "build_count": 20,
       "released_count": 20,
+      "diff_count": 0,
+      "expected_diff_count": 19,
       "latest_version": "OS3.0.304.0.WNETRXM",
       "latest_released_version": "OS3.0.304.0.WNETRXM",
+      "latest_diff": null,
       "builds": [
         {
           "version": "OS3.0.304.0.WNETRXM",
@@ -2573,7 +2704,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.304.0.WNETRXM/degas_tr_global_images_OS3.0.304.0.WNETRXM_20261020.0000.00_16.0_tr_66236300f5.tgz",
             "https://bn.d.miui.com/OS3.0.304.0.WNETRXM/degas_tr_global_images_OS3.0.304.0.WNETRXM_20261020.0000.00_16.0_tr_66236300f5.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.303.0.WNETRXM",
@@ -2597,7 +2729,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.303.0.WNETRXM/degas_tr_global_images_OS3.0.303.0.WNETRXM_20260811.0000.00_16.0_tr_1cb433d316.tgz",
             "https://bn.d.miui.com/OS3.0.303.0.WNETRXM/degas_tr_global_images_OS3.0.303.0.WNETRXM_20260811.0000.00_16.0_tr_1cb433d316.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.302.0.WNETRXM",
@@ -2621,7 +2754,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.302.0.WNETRXM/degas_tr_global_images_OS3.0.302.0.WNETRXM_20260612.0000.00_16.0_tr_14620eac5c.tgz",
             "https://bn.d.miui.com/OS3.0.302.0.WNETRXM/degas_tr_global_images_OS3.0.302.0.WNETRXM_20260612.0000.00_16.0_tr_14620eac5c.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.301.0.WNETRXM",
@@ -2645,7 +2779,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.301.0.WNETRXM/degas_tr_global_images_OS3.0.301.0.WNETRXM_20260506.0000.00_16.0_tr_a45b82ac38.tgz",
             "https://bn.d.miui.com/OS3.0.301.0.WNETRXM/degas_tr_global_images_OS3.0.301.0.WNETRXM_20260506.0000.00_16.0_tr_a45b82ac38.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.4.0.WNETRXM",
@@ -2669,7 +2804,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.4.0.WNETRXM/degas_tr_global_images_OS3.0.4.0.WNETRXM_20260321.0000.00_16.0_tr_ae39b2fd33.tgz",
             "https://bn.d.miui.com/OS3.0.4.0.WNETRXM/degas_tr_global_images_OS3.0.4.0.WNETRXM_20260321.0000.00_16.0_tr_ae39b2fd33.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS3.0.1.0.WNETRXM",
@@ -2693,7 +2829,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS3.0.1.0.WNETRXM/degas_tr_global_images_OS3.0.1.0.WNETRXM_20260108.0000.00_16.0_tr_7914f9cf6e.tgz",
             "https://bn.d.miui.com/OS3.0.1.0.WNETRXM/degas_tr_global_images_OS3.0.1.0.WNETRXM_20260108.0000.00_16.0_tr_7914f9cf6e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.207.0.VNETRXM",
@@ -2717,7 +2854,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.207.0.VNETRXM/degas_tr_global_images_OS2.0.207.0.VNETRXM_20251218.0000.00_15.0_tr_30f6ea1300.tgz",
             "https://bn.d.miui.com/OS2.0.207.0.VNETRXM/degas_tr_global_images_OS2.0.207.0.VNETRXM_20251218.0000.00_15.0_tr_30f6ea1300.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.206.0.VNETRXM",
@@ -2741,7 +2879,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.206.0.VNETRXM/degas_tr_global_images_OS2.0.206.0.VNETRXM_20251117.0000.00_15.0_tr_b15b1b1899.tgz",
             "https://bn.d.miui.com/OS2.0.206.0.VNETRXM/degas_tr_global_images_OS2.0.206.0.VNETRXM_20251117.0000.00_15.0_tr_b15b1b1899.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.205.0.VNETRXM",
@@ -2765,7 +2904,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.205.0.VNETRXM/degas_tr_global_images_OS2.0.205.0.VNETRXM_20251015.0000.00_15.0_tr_5fcbe11944.tgz",
             "https://bn.d.miui.com/OS2.0.205.0.VNETRXM/degas_tr_global_images_OS2.0.205.0.VNETRXM_20251015.0000.00_15.0_tr_5fcbe11944.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.204.0.VNETRXM",
@@ -2789,7 +2929,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.204.0.VNETRXM/degas_tr_global_images_OS2.0.204.0.VNETRXM_20250918.0000.00_15.0_tr_c6b8ad955e.tgz",
             "https://bn.d.miui.com/OS2.0.204.0.VNETRXM/degas_tr_global_images_OS2.0.204.0.VNETRXM_20250918.0000.00_15.0_tr_c6b8ad955e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.203.0.VNETRXM",
@@ -2813,7 +2954,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.203.0.VNETRXM/degas_tr_global_images_OS2.0.203.0.VNETRXM_20250814.0000.00_15.0_tr_0f79264eeb.tgz",
             "https://bn.d.miui.com/OS2.0.203.0.VNETRXM/degas_tr_global_images_OS2.0.203.0.VNETRXM_20250814.0000.00_15.0_tr_0f79264eeb.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.202.0.VNETRXM",
@@ -2837,7 +2979,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.202.0.VNETRXM/degas_tr_global_images_OS2.0.202.0.VNETRXM_20250626.0000.00_15.0_tr_73f683d703.tgz",
             "https://bn.d.miui.com/OS2.0.202.0.VNETRXM/degas_tr_global_images_OS2.0.202.0.VNETRXM_20250626.0000.00_15.0_tr_73f683d703.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.102.0.VNETRXM",
@@ -2861,7 +3004,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.102.0.VNETRXM/degas_tr_global_images_OS2.0.102.0.VNETRXM_20250506.0000.00_15.0_tr_2422b274f8.tgz",
             "https://bn.d.miui.com/OS2.0.102.0.VNETRXM/degas_tr_global_images_OS2.0.102.0.VNETRXM_20250506.0000.00_15.0_tr_2422b274f8.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.101.0.VNETRXM",
@@ -2885,7 +3029,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.101.0.VNETRXM/degas_tr_global_images_OS2.0.101.0.VNETRXM_20250326.0000.00_15.0_tr_a43e442450.tgz",
             "https://bn.d.miui.com/OS2.0.101.0.VNETRXM/degas_tr_global_images_OS2.0.101.0.VNETRXM_20250326.0000.00_15.0_tr_a43e442450.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.3.0.VNETRXM",
@@ -2909,7 +3054,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.3.0.VNETRXM/degas_tr_global_images_OS2.0.3.0.VNETRXM_20250123.0000.00_15.0_tr_e258ad7a0e.tgz",
             "https://bn.d.miui.com/OS2.0.3.0.VNETRXM/degas_tr_global_images_OS2.0.3.0.VNETRXM_20250123.0000.00_15.0_tr_e258ad7a0e.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS2.0.2.0.VNETRXM",
@@ -2933,7 +3079,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS2.0.2.0.VNETRXM/degas_tr_global_images_OS2.0.2.0.VNETRXM_20250109.0000.00_15.0_tr_52e2ef0f63.tgz",
             "https://bn.d.miui.com/OS2.0.2.0.VNETRXM/degas_tr_global_images_OS2.0.2.0.VNETRXM_20250109.0000.00_15.0_tr_52e2ef0f63.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.6.0.UNETRXM",
@@ -2957,7 +3104,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.6.0.UNETRXM/degas_tr_global_images_OS1.0.6.0.UNETRXM_20241125.0000.00_14.0_tr_f4b7dd390c.tgz",
             "https://bn.d.miui.com/OS1.0.6.0.UNETRXM/degas_tr_global_images_OS1.0.6.0.UNETRXM_20241125.0000.00_14.0_tr_f4b7dd390c.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.5.0.UNETRXM",
@@ -2981,7 +3129,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.5.0.UNETRXM/degas_tr_global_images_OS1.0.5.0.UNETRXM_20241031.0000.00_14.0_tr_3631e50a35.tgz",
             "https://bn.d.miui.com/OS1.0.5.0.UNETRXM/degas_tr_global_images_OS1.0.5.0.UNETRXM_20241031.0000.00_14.0_tr_3631e50a35.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.3.0.UNETRXM",
@@ -3005,7 +3154,8 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.3.0.UNETRXM/degas_tr_global_images_OS1.0.3.0.UNETRXM_20240920.0000.00_14.0_tr_e12e87c505.tgz",
             "https://bn.d.miui.com/OS1.0.3.0.UNETRXM/degas_tr_global_images_OS1.0.3.0.UNETRXM_20240920.0000.00_14.0_tr_e12e87c505.tgz"
-          ]
+          ],
+          "diff": null
         },
         {
           "version": "OS1.0.2.0.UNETRXM",
@@ -3029,9 +3179,11 @@
           "mirror_urls": [
             "https://cdnorg.d.miui.com/OS1.0.2.0.UNETRXM/degas_tr_global_images_OS1.0.2.0.UNETRXM_20240820.0000.00_14.0_tr_2d18b7bfd3.tgz",
             "https://bn.d.miui.com/OS1.0.2.0.UNETRXM/degas_tr_global_images_OS1.0.2.0.UNETRXM_20240820.0000.00_14.0_tr_2d18b7bfd3.tgz"
-          ]
+          ],
+          "diff": null
         }
-      ]
+      ],
+      "diffs": []
     }
   }
 }

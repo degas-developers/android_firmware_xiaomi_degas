@@ -143,16 +143,17 @@ jobs:
           docker system prune -af 2>/dev/null || true
           df -h
 
-      - name: Install download and extraction accelerators
+      - name: Install download, extraction, and snapshot tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y aria2 pigz
+          sudo apt-get install -y aria2 pigz e2fsprogs erofs-utils device-tree-compiler lz4
 
-      - name: Download, extract, and publish release
+      - name: Download, extract, snapshot, and publish release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           ./fwdump dump "${{ matrix.version }}" \
+            --require-snapshot \
             --work-dir "${{ runner.temp }}/fwdump-${{ matrix.version }}" \
             --result-out "result-${{ matrix.version }}.json"
 
@@ -169,7 +170,7 @@ jobs:
     needs: [prepare, dump]
     if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -197,13 +198,19 @@ jobs:
           path: results
           merge-multiple: true
 
-      - name: Apply results, validate manifests, and update index
+      - name: Apply results, diff ready pairs, validate manifests, and update index
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REINDEX: ${{ inputs.reindex_only }}
         run: |
           shopt -s nullglob
           result_files=(results/*.json)
           ./fwdump apply-results --merge-manifests prepared_manifests --sync-github "${result_files[@]}"
+          if [ "$INPUT_REINDEX" != "true" ]; then
+            ./fwdump diff-queue --only-existing-snapshots --publish --results-dir diff_results || true
+          fi
+          diff_files=(diff_results/*.json)
+          ./fwdump apply-diff-results --sync-github "${diff_files[@]}"
           ./fwdump validate
           ./fwdump index
 
@@ -250,7 +257,9 @@ jobs:
             git reset --hard origin/main
             shopt -s nullglob
             result_files=(results/*.json)
+            diff_files=(diff_results/*.json)
             ./fwdump apply-results --merge-manifests prepared_manifests --sync-github "${result_files[@]}"
+            ./fwdump apply-diff-results --sync-github "${diff_files[@]}"
             ./fwdump validate
             ./fwdump index
             git add manifests/ README.md index.json

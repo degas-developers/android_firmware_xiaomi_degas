@@ -1,0 +1,292 @@
+"""Tests for fail-soft pure-Python APK AXML manifest and ELF `.dynamic` metadata parsers."""
+
+from __future__ import annotations
+
+import struct
+import zipfile
+from pathlib import Path
+
+from scripts.lib.apk_elf import (
+    RES_STRING_POOL_TYPE,
+    RES_XML_RESOURCE_MAP_TYPE,
+    RES_XML_START_ELEMENT_TYPE,
+    extract_firmware_blob_banners,
+    inspect_elf_file,
+    inspect_package_file,
+    parse_axml_manifest_attrs,
+)
+
+
+def _build_synthetic_axml(
+    package: str,
+    version_name: str,
+    version_code: int,
+    *,
+    utf8: bool = True,
+) -> bytes:
+    strings = [
+        "package",
+        "versionCode",
+        "versionName",
+        "manifest",
+        "uses-sdk",
+        "minSdkVersion",
+        package,
+        version_name,
+    ]
+    encoded: list[bytes] = []
+    offsets: list[int] = []
+    cur = 0
+    for s in strings:
+        offsets.append(cur)
+        if utf8:
+            sb = s.encode("utf-8")
+            rec = bytes([len(s), len(sb)]) + sb + b"\0"
+        else:
+            sb = s.encode("utf-16-le")
+            rec = struct.pack("<H", len(s)) + sb + b"\0\0"
+        encoded.append(rec)
+        cur += len(rec)
+
+    str_blob = b"".join(encoded)
+    while len(str_blob) % 4:
+        str_blob += b"\0"
+
+    sp_hdr_sz = 28
+    str_start = sp_hdr_sz + len(offsets) * 4
+    sp_size = str_start + len(str_blob)
+    flags = 0x100 if utf8 else 0
+    sp_chunk = (
+        struct.pack("<HHI5I", RES_STRING_POOL_TYPE, sp_hdr_sz, sp_size, len(strings), 0, flags, str_start, 0)
+        + b"".join(struct.pack("<I", o) for o in offsets)
+        + str_blob
+    )
+
+    # <manifest package=... versionCode=... versionName=...>
+    attrs_manifest = b"".join(
+        [
+            struct.pack("<IIIHBBi", 0xFFFFFFFF, 0, 6, 8, 0, 0x03, 6),  # package
+            struct.pack("<IIIHBBi", 0xFFFFFFFF, 1, 0xFFFFFFFF, 8, 0, 0x10, version_code),  # versionCode
+            struct.pack("<IIIHBBi", 0xFFFFFFFF, 2, 7, 8, 0, 0x03, 7),  # versionName
+        ]
+    )
+    elem_manifest = struct.pack(
+        "<HHI2I2IHHHHHH",
+        RES_XML_START_ELEMENT_TYPE,
+        16,
+        16 + 20 + len(attrs_manifest),
+        1,
+        0xFFFFFFFF,
+        0xFFFFFFFF,
+        3,  # "manifest"
+        20,
+        20,
+        3,
+        0,
+        0,
+        0,
+    ) + attrs_manifest
+
+    # <uses-sdk minSdkVersion=34 />
+    attrs_sdk = struct.pack("<IIIHBBi", 0xFFFFFFFF, 5, 0xFFFFFFFF, 8, 0, 0x10, 34)
+    elem_sdk = struct.pack(
+        "<HHI2I2IHHHHHH",
+        RES_XML_START_ELEMENT_TYPE,
+        16,
+        16 + 20 + len(attrs_sdk),
+        2,
+        0xFFFFFFFF,
+        0xFFFFFFFF,
+        4,  # "uses-sdk"
+        20,
+        20,
+        1,
+        0,
+        0,
+        0,
+    ) + attrs_sdk
+
+    body = sp_chunk + elem_manifest + elem_sdk
+    return struct.pack("<HHI", 0x0003, 8, 8 + len(body)) + body
+
+
+def test_parse_axml_utf8_and_utf16_and_fail_soft(tmp_path: Path) -> None:
+    for use_utf8 in (True, False):
+        axml = _build_synthetic_axml("com.xiaomi.camera", "5.3.001200.1", 53001200, utf8=use_utf8)
+        apk = tmp_path / f"Camera_{use_utf8}.apk"
+        with zipfile.ZipFile(apk, "w") as zf:
+            zf.writestr("AndroidManifest.xml", axml)
+
+        info = inspect_package_file(apk)
+        assert info["kind"] == "apk"
+        assert info["package"] == "com.xiaomi.camera"
+        assert info["versionName"] == "5.3.001200.1"
+        assert info["versionCode"] == "53001200"
+        assert info["minSdkVersion"] == "34"
+
+    # Malformed/truncated AXML and bad zip fail soft.
+    assert parse_axml_manifest_attrs(b"\x03\x00\x08\x00\xff\xff\xff\xff") == {}
+    bad_apk = tmp_path / "broken.apk"
+    bad_apk.write_bytes(b"not a zip")
+    res = inspect_package_file(bad_apk)
+    assert res["kind"] == "apk"
+    assert "parse_error" in res
+
+
+def test_inspect_elf64_dynamic_and_build_id_and_fail_soft(tmp_path: Path) -> None:
+    # Build minimal ELF64 aarch64 shared object with .dynstr, .dynamic, .note.gnu.build-id, .shstrtab.
+    dynstr = b"\0libfoo.so\0libc.so\0liblog.so\0"
+    off_libfoo = 1
+    off_libc = dynstr.index(b"libc.so")
+    off_liblog = dynstr.index(b"liblog.so")
+
+    dyn_entries = b"".join(
+        [
+            struct.pack("<qQ", 14, off_libfoo),  # DT_SONAME
+            struct.pack("<qQ", 1, off_libc),  # DT_NEEDED
+            struct.pack("<qQ", 1, off_liblog),  # DT_NEEDED
+            struct.pack("<qQ", 0, 0),  # DT_NULL
+        ]
+    )
+    build_id_raw = bytes.fromhex("deadbeefcafebabe0123456789abcdef")
+    note = struct.pack("<3I", 4, len(build_id_raw), 3) + b"GNU\0" + build_id_raw
+    shstrtab = b"\0.dynstr\0.dynamic\0.note.gnu.build-id\0.shstrtab\0"
+
+    ehdr_sz = 64
+    off_dynstr = ehdr_sz
+    off_dyn = off_dynstr + len(dynstr)
+    off_note = off_dyn + len(dyn_entries)
+    off_shstr = off_note + len(note)
+    off_shdr = off_shstr + len(shstrtab)
+
+    ehdr = bytearray(ehdr_sz)
+    ehdr[0:4] = b"\x7fELF"
+    ehdr[4] = 2  # ELFCLASS64
+    ehdr[5] = 1  # ELFDATA2LSB
+    ehdr[6] = 1
+    struct.pack_into("<HHI", ehdr, 16, 3, 0xB7, 1)  # ET_DYN, EM_AARCH64
+    struct.pack_into("<QQ", ehdr, 32, 0, off_shdr)
+    struct.pack_into("<6H", ehdr, 52, ehdr_sz, 0, 0, 64, 5, 4)
+
+    shdrs = b"".join(
+        [
+            struct.pack("<IIQQQQIIQQ", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+            struct.pack("<IIQQQQIIQQ", 1, 3, 0, 0, off_dynstr, len(dynstr), 0, 0, 1, 0),
+            struct.pack("<IIQQQQIIQQ", 9, 6, 0, 0, off_dyn, len(dyn_entries), 1, 0, 8, 16),
+            struct.pack("<IIQQQQIIQQ", 18, 7, 0, 0, off_note, len(note), 0, 0, 4, 0),
+            struct.pack("<IIQQQQIIQQ", 37, 3, 0, 0, off_shstr, len(shstrtab), 0, 0, 1, 0),
+        ]
+    )
+
+    so_path = tmp_path / "libfoo.so"
+    so_path.write_bytes(bytes(ehdr) + dynstr + dyn_entries + note + shstrtab + shdrs)
+
+    meta = inspect_elf_file(so_path)
+    assert meta == {
+        "arch": "aarch64",
+        "soname": "libfoo.so",
+        "needed": ["libc.so", "liblog.so"],
+        "build_id": "deadbeefcafebabe0123456789abcdef",
+    }
+
+    txt_path = tmp_path / "plain.txt"
+    txt_path.write_text("hello world" * 10, encoding="utf-8")
+    assert inspect_elf_file(txt_path) is None
+
+
+def test_axml_resource_id_map_and_modem_banner_filter(tmp_path: Path) -> None:
+    # Collapsed string names ("") resolved via RES_XML_RESOURCE_MAP_TYPE (0x0180).
+    strings = ["", "", "manifest", "uses-sdk", "", "com.miui.collapsed", "3.1.4"]
+    encoded: list[bytes] = []
+    offsets: list[int] = []
+    cur = 0
+    for s in strings:
+        offsets.append(cur)
+        sb = s.encode("utf-8")
+        rec = bytes([len(s), len(sb)]) + sb + b"\0"
+        encoded.append(rec)
+        cur += len(rec)
+    str_blob = b"".join(encoded)
+    while len(str_blob) % 4:
+        str_blob += b"\0"
+    sp_hdr_sz = 28
+    str_start = sp_hdr_sz + len(offsets) * 4
+    sp_chunk = (
+        struct.pack(
+            "<HHI5I",
+            RES_STRING_POOL_TYPE,
+            sp_hdr_sz,
+            str_start + len(str_blob),
+            len(strings),
+            0,
+            0x100,
+            str_start,
+            0,
+        )
+        + b"".join(struct.pack("<I", o) for o in offsets)
+        + str_blob
+    )
+    # Index 0 -> versionCode (0x0101021B), Index 1 -> versionName (0x0101021C), Index 4 -> minSdkVersion
+    rmap_ids = [0x0101021B, 0x0101021C, 0, 0, 0x0101020C]
+    rmap_chunk = struct.pack("<HHI", RES_XML_RESOURCE_MAP_TYPE, 8, 8 + 4 * len(rmap_ids)) + struct.pack(
+        f"<{len(rmap_ids)}I", *rmap_ids
+    )
+    # Include unmapped "package" string? Actually test collapsed versionCode/versionName/minSdkVersion.
+    attrs_m = b"".join(
+        [
+            struct.pack("<IIIHBBi", 0xFFFFFFFF, 0, 0xFFFFFFFF, 8, 0, 0x10, 30104),
+            struct.pack("<IIIHBBi", 0xFFFFFFFF, 1, 6, 8, 0, 0x03, 6),
+        ]
+    )
+    elem_m = (
+        struct.pack(
+            "<HHI2I2IHHHHHH",
+            RES_XML_START_ELEMENT_TYPE,
+            16,
+            36 + len(attrs_m),
+            1,
+            0xFFFFFFFF,
+            0xFFFFFFFF,
+            2,
+            20,
+            20,
+            2,
+            0,
+            0,
+            0,
+        )
+        + attrs_m
+    )
+    attrs_s = struct.pack("<IIIHBBi", 0xFFFFFFFF, 4, 0xFFFFFFFF, 8, 0, 0x10, 35)
+    elem_s = (
+        struct.pack(
+            "<HHI2I2IHHHHHH",
+            RES_XML_START_ELEMENT_TYPE,
+            16,
+            36 + len(attrs_s),
+            3,
+            0xFFFFFFFF,
+            0xFFFFFFFF,
+            3,
+            20,
+            20,
+            1,
+            0,
+            0,
+            0,
+        )
+        + attrs_s
+    )
+    body = sp_chunk + rmap_chunk + elem_m + elem_s
+    raw_axml = struct.pack("<HHI", 0x0003, 8, 8 + len(body)) + body
+    parsed = parse_axml_manifest_attrs(raw_axml)
+    assert parsed["versionCode"] == "30104"
+    assert parsed["versionName"] == "3.1.4"
+    assert parsed["minSdkVersion"] == "35"
+
+    modem_bin = tmp_path / "modem.img"
+    modem_bin.write_bytes(
+        b"\x00XIAOMI_CALL_ANALYSIS_APP_ID\x00MOLY.NR17.R1.MP3\x00XIAOMI-MT6897-000N12A\x00"
+    )
+    banners = extract_firmware_blob_banners("modem.img", modem_bin)
+    assert banners == ["MOLY.NR17.R1.MP3", "XIAOMI-MT6897-000N12A"]

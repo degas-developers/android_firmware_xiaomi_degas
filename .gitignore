@@ -25,7 +25,14 @@ Thumbs.db
 # Working directories & artifacts
 work/
 results/
+diff_results/
+diff-results-*/
+diff_out/
 extracted_firmware/
+snapshot.json.gz
+*.snapshot.json.gz
+diff-*-to-*.md
+diff-*-to-*.json
 *.tgz
 *.part[0-9][0-9]*
 *.tmp

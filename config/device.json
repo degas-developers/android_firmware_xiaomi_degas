@@ -95,5 +95,43 @@
       "pattern": "^OS1\\.",
       "hyperos": "1.0"
     }
-  ]
+  ],
+  "diff": {
+    "snapshot_asset_name": "snapshot.json.gz",
+    "diffs_subdir": "diffs",
+    "derived_artifact_extensions": [
+      ".odex",
+      ".vdex",
+      ".art",
+      ".oat",
+      ".fsv_meta",
+      ".hbtf"
+    ],
+    "metadata_prop_patterns": [
+      "^ro\\.(?:.*\\.)?build\\.date(?:\\.utc)?$",
+      "^ro\\.(?:.*\\.)?build\\.fingerprint$",
+      "^ro\\.(?:.*\\.)?build\\.id$",
+      "^ro\\.(?:.*\\.)?build\\.uuid$",
+      "^ro\\.(?:.*\\.)?build\\.version\\.incremental$",
+      "^ro\\.build\\.(?:host|user|display\\.id|description|tags|flavor)$",
+      "^ro\\.bootimage\\.build\\.",
+      "^ro\\.mi\\.os\\.build\\."
+    ],
+    "text_file_patterns": [
+      "\\.prop$",
+      "\\.rc$",
+      "\\.xml$",
+      "\\.cil$",
+      "_contexts$",
+      "\\.conf$",
+      "^fstab\\.",
+      "\\.cfg$",
+      "\\.txt$",
+      "\\.json$",
+      "\\.sh$"
+    ],
+    "max_text_file_bytes": 2097152,
+    "inline_diff_max_lines": 80,
+    "max_inline_patch_files": 25
+  }
 }

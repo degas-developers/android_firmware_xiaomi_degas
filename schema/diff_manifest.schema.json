@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/degas-developers/android_firmware_xiaomi_degas/schema/diff_manifest.schema.json",
+  "title": "Xiaomi 14T (degas) Regional Firmware Diff Manifest v1",
+  "type": "object",
+  "required": ["schema_version", "region", "diffs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "region": {
+      "type": "string",
+      "enum": ["global", "eea", "global_dc", "id", "ru", "tw", "tr"]
+    },
+    "diffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_version",
+          "to_version",
+          "from_build_date",
+          "to_build_date",
+          "release_tag",
+          "md_asset",
+          "json_asset",
+          "md_sha256",
+          "json_sha256",
+          "generated_at",
+          "highlights"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "from_version": {
+            "type": "string",
+            "pattern": "^(?:OS|V)\\d+(?:\\.\\d+)+\\.[A-Z]{6,8}$"
+          },
+          "to_version": {
+            "type": "string",
+            "pattern": "^(?:OS|V)\\d+(?:\\.\\d+)+\\.[A-Z]{6,8}$"
+          },
+          "from_build_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "to_build_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "release_tag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "md_asset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "json_asset": {
+            "type": "string",
+            "minLength": 1
+          },
+          "md_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "json_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "generated_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "highlights": {
+            "type": "object",
+            "required": [
+              "arb_changed",
+              "arb_status",
+              "arb_from",
+              "arb_to",
+              "security_patch_from",
+              "security_patch_to",
+              "hyperos_from",
+              "hyperos_to",
+              "android_from",
+              "android_to",
+              "kernel_changed",
+              "dtb_changed",
+              "dtbo_changed",
+              "modem_changed",
+              "images_changed",
+              "super_resized",
+              "super_added",
+              "super_removed",
+              "props_changed",
+              "metadata_props_changed",
+              "vintf_changed",
+              "apks_added",
+              "apks_removed",
+              "apks_updated",
+              "apex_added",
+              "apex_removed",
+              "apex_updated",
+              "added",
+              "removed",
+              "modified",
+              "unchanged",
+              "folded_derived_count"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "arb_changed": { "type": "boolean" },
+              "arb_status": { "type": "string", "enum": ["unchanged", "increased", "decreased", "unknown"] },
+              "arb_from": { "type": ["string", "null"] },
+              "arb_to": { "type": ["string", "null"] },
+              "security_patch_from": { "type": ["string", "null"] },
+              "security_patch_to": { "type": ["string", "null"] },
+              "hyperos_from": { "type": ["string", "null"] },
+              "hyperos_to": { "type": ["string", "null"] },
+              "android_from": { "type": ["string", "null"] },
+              "android_to": { "type": ["string", "null"] },
+              "kernel_changed": { "type": "boolean" },
+              "dtb_changed": { "type": "boolean" },
+              "dtbo_changed": { "type": "boolean" },
+              "modem_changed": { "type": "boolean" },
+              "images_changed": { "type": "integer", "minimum": 0 },
+              "super_resized": { "type": "integer", "minimum": 0 },
+              "super_added": { "type": "integer", "minimum": 0 },
+              "super_removed": { "type": "integer", "minimum": 0 },
+              "props_changed": { "type": "integer", "minimum": 0 },
+              "metadata_props_changed": { "type": "integer", "minimum": 0 },
+              "vintf_changed": { "type": "integer", "minimum": 0 },
+              "apks_added": { "type": "integer", "minimum": 0 },
+              "apks_removed": { "type": "integer", "minimum": 0 },
+              "apks_updated": { "type": "integer", "minimum": 0 },
+              "apex_added": { "type": "integer", "minimum": 0 },
+              "apex_removed": { "type": "integer", "minimum": 0 },
+              "apex_updated": { "type": "integer", "minimum": 0 },
+              "added": { "type": "integer", "minimum": 0 },
+              "removed": { "type": "integer", "minimum": 0 },
+              "modified": { "type": "integer", "minimum": 0 },
+              "unchanged": { "type": "integer", "minimum": 0 },
+              "folded_derived_count": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

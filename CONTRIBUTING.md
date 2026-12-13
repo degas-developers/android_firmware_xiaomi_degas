@@ -7,7 +7,7 @@ Thank you for helping maintain the Xiaomi 14T (`degas`) firmware archive.
 - **Keep runtime dependencies at zero:** All scripts under `scripts/` and `fwdump` must use Python 3.10+ standard library modules only.
 - **No emojis:** Keep code, log messages, commit messages, manifests, issue forms, and documentation free of emojis.
 - **Configuration lives in `config/device.json`:** Do not hardcode device codenames, region tables, mirror URLs, or HyperOS version rules inside individual scripts.
-- **Keep README and `index.json` synchronized:** Whenever manifests change, regenerate generated sections with `./fwdump index` before opening a pull request.
+- **Keep README and `index.json` synchronized:** Whenever `manifests/*.json` or `manifests/diffs/*.json` change, validate and regenerate generated sections with `./fwdump validate && ./fwdump index` before opening a pull request.
 
 ## Adding a Missing Firmware Build
 

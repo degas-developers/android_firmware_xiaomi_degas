@@ -1,12 +1,13 @@
 # Xiaomi 14T (degas) Stock Fastboot Firmware Archive
 
 [![Firmware Dumper](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/dump.yml/badge.svg)](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/dump.yml)
+[![Firmware Differ](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/diff.yml/badge.svg)](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/diff.yml)
 [![CI](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/ci.yml/badge.svg)](https://github.com/degas-developers/android_firmware_xiaomi_degas/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-Automated stock fastboot firmware tracker, verifier, and partition archive for the **Xiaomi 14T** (codename `degas`, MediaTek Dimensity 8300 Ultra / `MT6897`).
+Automated stock fastboot firmware tracker, verifier, partition archive, and sequential diff tracker for the **Xiaomi 14T** (codename `degas`, MediaTek Dimensity 8300 Ultra / `MT6897`).
 
-Every release is mirrored as individual partition images and flashing scripts (with files over 2 GiB such as `super.img` split into `.partNN` segments), paired with `layout.json` and `SHA256SUMS` so you can either download single images (`boot.img`, `init_boot.img`, `modem.img`) directly from the tables below or reconstruct a complete fastboot flashing directory with one command.
+Every release is mirrored as individual partition images and flashing scripts (with files over 2 GiB such as `super.img` split into `.partNN` segments), paired with `layout.json`, `SHA256SUMS`, `snapshot.json.gz` metadata, and sequential per-region firmware diffs (`diff-<from>-to-<to>.md` / `.json`) so you can inspect changes, download single images (`boot.img`, `init_boot.img`, `modem.img`) directly from the tables below, or reconstruct a complete fastboot flashing directory with one command.
 
 ---
 
@@ -28,7 +29,7 @@ Every release is mirrored as individual partition images and flashing scripts (w
 
 ## Regional Firmware Archive (Latest to Oldest)
 
-Each regional section below lists every tracked official fastboot build ordered strictly from the newest release at the top to the oldest at the bottom, with direct links to releases and key partition images.
+Each regional section below lists every tracked official fastboot build ordered strictly from the newest release at the top to the oldest at the bottom, with direct links to releases, key partition images, and firmware diffs (once generated).
 
 <!-- BEGIN GENERATED: archive -->
 <details>
@@ -213,6 +214,63 @@ Each regional section below lists every tracked official fastboot build ordered 
 
 ---
 
+## Regional Firmware Diffs (Latest to Oldest)
+
+Each regional section below summarizes consecutive firmware transitions (`previous -> next`) ordered strictly from newest to oldest, with direct links to the GitHub Release summary, full Markdown report (`diff.md`), and machine-readable JSON (`diff.json`).
+
+<!-- BEGIN GENERATED: diffs -->
+<details>
+<summary><strong>Global</strong> (MIXM) - 0/18 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Europe (EEA)</strong> (EUXM) - 0/21 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Global DC</strong> (MIDC) - 0/5 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Indonesia</strong> (IDXM) - 0/17 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Russia</strong> (RUXM) - 0/17 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Taiwan</strong> (TWXM) - 0/19 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+
+<details>
+<summary><strong>Turkey</strong> (TRXM) - 0/19 diffs, no diffs generated yet</summary>
+
+No sequential firmware diffs have been generated for this region yet.
+
+</details>
+<!-- END GENERATED: diffs -->
+
+---
+
 ## Reconstructing a Flashable Fastboot Package
 
 Requires **Python 3.10+** (standard library only, no `pip install` needed).
@@ -223,7 +281,7 @@ Requires **Python 3.10+** (standard library only, no `pip install` needed).
 ./fwdump restore OS3.0.306.0.WNEEUXM -o ./degas_rom
 ```
 
-This downloads `layout.json` and all release assets, verifies SHA-256 checksums, reassembles split files (`super.img.part00`, `.part01`, ...), and restores the original `images/` and `images/download_agent/` directory structure.
+This downloads `layout.json` and all firmware assets listed in it, verifies SHA-256 checksums, reassembles split files (`super.img.part00`, `.part01`, ...), and restores the original `images/` and `images/download_agent/` directory structure.
 
 ### Single Partition Images Only
 
@@ -244,24 +302,29 @@ python3 scripts/restore_firmware.py OS3.0.306.0.WNEEUXM -o ./degas_rom
 All automation lives in `scripts/` as modular, single-purpose Python scripts that work both standalone (`python3 scripts/<name>.py ...`) and through the `./fwdump` CLI wrapper.
 
 - **Runtime dependencies:** Python 3.10+ standard library only.
-- **Optional accelerators:** `aria2c` (multi-connection downloads) and `pigz` (parallel gzip decompression). Both fall back automatically to pure Python (`urllib` and `tarfile`) when absent.
+- **Optional accelerators & snapshot tools:** `aria2c` (multi-connection downloads), `pigz` (parallel gzip decompression), `fsck.erofs` (`erofs-utils`), `debugfs` (`e2fsprogs`), `dtc` (`device-tree-compiler`), and `lz4` (used during `snapshot` generation; comparing two `snapshot.json.gz` files requires Python stdlib only).
 - **Exit codes:** `0` on success, `1` on error or validation failure. All scripts support `--help`, `--config`, `--json` (where applicable), and `-v`/`--verbose`.
 
 | Wrapper Command | Standalone Script | Purpose |
 |---|---|---|
 | `./fwdump check` | `scripts/check_updates.py` | Query Mi Community and XiaomiFirmwareUpdater tracker feeds, HEAD-verify new `.tgz` builds on Xiaomi CDNs, and append them to `manifests/`. |
 | `./fwdump add` | `scripts/add_firmware.py` | Manually register a fastboot build from a Xiaomi CDN URL or `.tgz` filename, auto-parsing metadata and probing size. |
-| `./fwdump validate` | `scripts/validate_manifests.py` | Validate `config/device.json` and `manifests/*.json` schema, MD5 prefixes, version sorting, and optional `--check-cdn` reachability. |
+| `./fwdump validate` | `scripts/validate_manifests.py` | Validate `config/device.json`, `manifests/*.json`, and `manifests/diffs/*.json` schema, checksums, sorting, and optional `--check-cdn` reachability. |
 | `./fwdump plan` | `scripts/plan_dumps.py` | Build the prioritized dump queue (`Tier 1`: newest pending build per region; `Tier 2`: historical backfill) and emit the GitHub Actions matrix. |
 | `./fwdump probe` | `scripts/probe_mirrors.py` | Probe configured CDN mirrors via HTTP `HEAD` and optional 4 MiB range speed sampling. |
 | `./fwdump download` | `scripts/download_firmware.py` | Download a fastboot `.tgz` via the fastest mirror and verify `md5_prefix` (and full `md5` if known). Aborts and deletes corrupt files. |
 | `./fwdump extract` | `scripts/extract_firmware.py` | Extract `.tgz`, check for filename collisions, split files over 2 GiB into `.partNN`, and emit `layout.json`, `file_structure.txt`, and `SHA256SUMS`. |
 | `./fwdump publish` | `scripts/publish_release.py` | Create a draft GitHub Release, upload and verify every asset size, promote to published, and write a `result.json` record. |
 | `./fwdump apply-results` | `scripts/apply_results.py` | Merge `result.json` files from matrix dump jobs into `manifests/*.json`. |
-| `./fwdump index` | `scripts/update_index.py` | Regenerate the ordered `README.md` firmware tables and `index.json` (`--check` fails on drift). |
+| `./fwdump snapshot` | `scripts/snapshot_firmware.py` | Build deterministic `snapshot.json.gz` metadata from local staged files, a `.tgz`, or a published GitHub Release. |
+| `./fwdump diff` | `scripts/diff_firmware.py` | Compare two firmware releases or `snapshot.json.gz` files into `diff-<from>-to-<to>.md` and `.json` reports. |
+| `./fwdump plan-diffs` | `scripts/plan_diffs.py` | Walk each region strictly oldest-to-newest to plan undiffed consecutive build pairs and emit the Actions matrix. |
+| `./fwdump apply-diff-results` | `scripts/apply_diff_results.py` | Merge diff result JSON files and live GitHub diff assets into `manifests/diffs/*.json`. |
+| `./fwdump index` | `scripts/update_index.py` | Regenerate the ordered `README.md` firmware and diff tables and `index.json` (`--check` fails on drift). |
 | `./fwdump restore` | `scripts/restore_firmware.py` | End-user tool: fetch a release (or selected files), verify SHA-256 checksums, join split parts, and rebuild the flashable folder tree. |
-| `./fwdump dump <ver>` | *(composite)* | Run `probe -> download -> extract --delete-archive -> publish` end-to-end with automatic temporary directory cleanup. |
-| `./fwdump doctor` | *(composite)* | Inspect Python version, optional `aria2c`/`pigz`/`gh`, GitHub token status, manifest counts, and free disk space. |
+| `./fwdump dump <ver>` | *(composite)* | Run `probe -> download -> extract --delete-archive -> snapshot -> publish` end-to-end with automatic temporary directory cleanup. |
+| `./fwdump diff-queue` | *(composite)* | Execute planned oldest-to-newest diff pairs per region while caching adjacent snapshots between steps. |
+| `./fwdump doctor` | *(composite)* | Inspect Python version, optional native tools, GitHub token status, manifest/diff counts, and free disk space. |
 
 ### Standalone Examples
 
@@ -281,6 +344,17 @@ python3 scripts/extract_firmware.py ./work/degas_id_global_*.tgz -o ./work/asset
 
 # Reconstruct a flashable tree offline from locally staged assets
 python3 scripts/restore_firmware.py --from-dir ./work/assets -o ./restored_rom
+
+# Build a snapshot locally from staged assets and diff two snapshots offline
+./fwdump snapshot --from-dir ./work/assets -o ./snap_new.json.gz
+./fwdump diff --from-snapshot ./snap_old.json.gz --to-snapshot ./snap_new.json.gz -o ./diff_out
+
+# Diff two published releases directly (uses cached snapshots or builds them automatically via aria2c)
+./fwdump diff OS3.0.6.0.WNEMIDC OS3.0.304.0.WNEMIDC -o ./diff_out
+
+# Inspect pending oldest-to-newest diff pairs per region and run queued diffs locally
+./fwdump plan-diffs --offline
+./fwdump diff-queue --region global_dc --max-per-region 2 -o ./diff_out
 ```
 
 ---
@@ -291,13 +365,17 @@ python3 scripts/restore_firmware.py --from-dir ./work/assets -o ./restored_rom
 flowchart LR
     T["schedule (6h) / workflow_dispatch"] --> P["prepare: check_updates + plan_dumps"]
     P -->|"pending builds > 0"| D["dump (matrix): ./fwdump dump <version>"]
-    P -->|"0 pending"| F["finalize: apply_results + validate + update_index"]
+    P -->|"0 pending"| F["finalize: apply_results + diff-queue + validate + index"]
     D --> F
+    D2["diff.yml (schedule / dispatch)"] --> P2["prepare: plan_diffs (oldest -> newest)"]
+    P2 -->|"pending pairs > 0"| DQ["diff (region matrix): ./fwdump diff-queue"]
+    DQ --> F2["finalize: apply-diff-results + validate + index"]
 ```
 
 1. **Dual-source discovery:** `check_updates.py` cross-checks Mi Community's `getlinepackagelist` API (which publishes `global_dc` / `MIDC`) with XiaomiFirmwareUpdater's `miui-updates-tracker` feeds (which catch `id`, `tr`, and regional builds omitted from Mi Community), then verifies every candidate directly against Xiaomi's live CDNs (`cdnorg.d.miui.com` and `bn.d.miui.com`).
 2. **New-release preemption:** `plan_dumps.py` places the newest pending build of each region in Tier 1 ahead of historical backfill, so newly released HyperOS updates are mirrored immediately even while older versions are still backfilling.
-3. **Atomic publishing and single-commit sync:** Matrix jobs upload to draft releases, verify all asset byte sizes before publishing, and pass small result artifacts to `finalize`, which commits updated `manifests/*.json`, `README.md`, and `index.json` in a single race-free commit.
+3. **Atomic publishing and single-commit sync:** Matrix jobs upload to draft releases, verify all asset byte sizes before publishing, and pass small result artifacts to `finalize`, which commits updated `manifests/*.json`, `manifests/diffs/*.json`, `README.md`, and `index.json` in a single race-free commit.
+4. **Sequential per-region diffing:** New dumps automatically include `snapshot.json.gz`, allowing `dump.yml`'s `finalize` job to diff newly ready adjacent pairs immediately and attach `diff-<from>-to-<to>.{md,json}` plus a Markdown summary block directly to the newer GitHub Release. Meanwhile, `diff.yml` walks historical releases independently per region from oldest to newest (`v_0 -> v_1`, `v_1 -> v_2`, ...) while rendering the `README.md` tables and `index.json` latest to oldest.
 
 ---
 

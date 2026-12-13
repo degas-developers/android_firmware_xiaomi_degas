@@ -84,7 +84,7 @@ def restore_from_layout(
     dest_base.mkdir(parents=True, exist_ok=True)
 
     restored_paths: list[str] = []
-    with tempfile.TemporaryDirectory(prefix="degas_restore_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="degas_restore_", dir=dest_base.resolve().parent) as tmp:
         staging_dir = Path(tmp)
 
         def _obtain_asset(asset_name: str, expected_sha256: str | None) -> Path:

@@ -13,7 +13,11 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-from scripts.lib.http import DEFAULT_USER_AGENT, download_file_urllib
+from scripts.lib.http import (
+    DEFAULT_USER_AGENT,
+    download_batch_aria2,
+    download_file_fast,
+)
 
 
 class GitHubAPIError(RuntimeError):
@@ -250,10 +254,47 @@ class GitHubClient:
         except GitHubAPIError:
             pass
 
-    def download_asset(self, asset: dict[str, Any], dest: Path) -> None:
-        """Download a release asset using its browser download URL."""
-        download_file_urllib(
+    def download_asset(self, asset: dict[str, Any], dest: Path, *, no_aria2: bool = False) -> None:
+        """Download a release asset using `aria2c` (when available) with `urllib` fallback."""
+        download_file_fast(
             asset["browser_download_url"],
             dest,
             expected_size=asset.get("size"),
+            no_aria2=no_aria2,
         )
+
+    def download_assets_batch(
+        self,
+        items: list[tuple[dict[str, Any], Path]],
+        *,
+        max_concurrent: int = 5,
+        no_aria2: bool = False,
+    ) -> None:
+        """Download multiple release assets concurrently via `aria2c`, verifying sizes."""
+        if not items:
+            return
+        pending = [
+            (asset, dest)
+            for asset, dest in items
+            if not (
+                dest.is_file()
+                and (asset.get("size") is None or dest.stat().st_size == asset.get("size"))
+            )
+        ]
+        if not pending:
+            return
+        if not no_aria2 and shutil.which("aria2c"):
+            try:
+                download_batch_aria2(
+                    [(asset["browser_download_url"], dest) for asset, dest in pending],
+                    max_concurrent=max_concurrent,
+                    quiet=True,
+                )
+            except Exception:
+                pass
+
+        for asset, dest in pending:
+            exp = asset.get("size")
+            if dest.is_file() and (exp is None or dest.stat().st_size == exp):
+                continue
+            self.download_asset(asset, dest, no_aria2=no_aria2)

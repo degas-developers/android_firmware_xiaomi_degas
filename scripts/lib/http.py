@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -163,3 +167,113 @@ def download_file_urllib(
 
     assert last_exc is not None
     raise last_exc
+
+
+def download_file_aria2(
+    urls: Sequence[str],
+    dest: Path,
+    *,
+    connections: int = 16,
+    quiet: bool = True,
+) -> None:
+    """Download a single file from one or more mirror URLs using `aria2c`."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "aria2c",
+        "-x",
+        str(connections),
+        "-s",
+        str(connections),
+        "-k",
+        "1M",
+        "--max-tries=10",
+        "--retry-wait=5",
+        "--connect-timeout=15",
+        "--timeout=60",
+        "--max-file-not-found=3",
+        "--file-allocation=none",
+        "--continue=true",
+        "--summary-interval=30" if not quiet else "--quiet=true",
+        "-d",
+        str(dest.parent),
+        "-o",
+        dest.name,
+        *urls,
+    ]
+    res = subprocess.run(cmd, check=False)
+    if res.returncode != 0:
+        raise RuntimeError(f"aria2c exited with status {res.returncode}")
+
+
+def download_batch_aria2(
+    items: Sequence[tuple[str, Path]],
+    *,
+    max_concurrent: int = 5,
+    connections: int = 8,
+    quiet: bool = True,
+) -> None:
+    """Download multiple `(url, dest)` files concurrently via a single `aria2c -i` session."""
+    if not items:
+        return
+    lines: list[str] = []
+    for url, dest in items:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        lines.append(url)
+        lines.append(f"  dir={dest.parent}")
+        lines.append(f"  out={dest.name}")
+
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".aria2.txt", delete=False) as tf:
+        tf.write("\n".join(lines) + "\n")
+        list_path = Path(tf.name)
+
+    try:
+        cmd = [
+            "aria2c",
+            "-j",
+            str(max_concurrent),
+            "-x",
+            str(connections),
+            "-s",
+            str(connections),
+            "-k",
+            "1M",
+            "--max-tries=10",
+            "--retry-wait=5",
+            "--connect-timeout=15",
+            "--timeout=60",
+            "--max-file-not-found=3",
+            "--file-allocation=none",
+            "--continue=true",
+            "--summary-interval=30" if not quiet else "--quiet=true",
+            "-i",
+            str(list_path),
+        ]
+        res = subprocess.run(cmd, check=False)
+        if res.returncode != 0:
+            raise RuntimeError(f"aria2c batch exited with status {res.returncode}")
+    finally:
+        list_path.unlink(missing_ok=True)
+
+
+def download_file_fast(
+    url: str,
+    dest: Path,
+    *,
+    expected_size: int | None = None,
+    no_aria2: bool = False,
+    min_aria2_bytes: int = 4 * 1024 * 1024,
+) -> None:
+    """Download `url` to `dest`, preferring `aria2c` for larger files with `urllib` fallback."""
+    use_aria2 = (
+        not no_aria2
+        and bool(shutil.which("aria2c"))
+        and (expected_size is None or expected_size >= min_aria2_bytes)
+    )
+    if use_aria2:
+        try:
+            download_file_aria2([url], dest, quiet=True)
+            if expected_size is None or (dest.is_file() and dest.stat().st_size == expected_size):
+                return
+        except Exception:
+            pass
+    download_file_urllib(url, dest, expected_size=expected_size)

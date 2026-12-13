@@ -30,6 +30,45 @@ class HyperOSRule:
     hyperos: str
 
 
+DEFAULT_DERIVED_ARTIFACT_EXTENSIONS = (".odex", ".vdex", ".art", ".oat", ".fsv_meta", ".hbtf")
+DEFAULT_METADATA_PROP_PATTERNS = (
+    r"^ro\.(?:.*\.)?build\.date(?:\.utc)?$",
+    r"^ro\.(?:.*\.)?build\.fingerprint$",
+    r"^ro\.(?:.*\.)?build\.id$",
+    r"^ro\.(?:.*\.)?build\.version\.incremental$",
+    r"^ro\.build\.(?:host|user|display\.id|description|tags|flavor)$",
+    r"^ro\.bootimage\.build\.",
+    r"^ro\.mi\.os\.build\.",
+)
+DEFAULT_TEXT_FILE_PATTERNS = (
+    r"\.prop$",
+    r"\.rc$",
+    r"\.xml$",
+    r"\.cil$",
+    r"_contexts$",
+    r"\.conf$",
+    r"^fstab\.",
+    r"\.cfg$",
+    r"\.txt$",
+    r"\.json$",
+    r"\.sh$",
+)
+
+
+@dataclass(frozen=True)
+class DiffConfig:
+    """Configuration for firmware snapshot extraction and diff report generation."""
+
+    snapshot_asset_name: str = "snapshot.json.gz"
+    diffs_subdir: str = "diffs"
+    derived_artifact_extensions: tuple[str, ...] = DEFAULT_DERIVED_ARTIFACT_EXTENSIONS
+    metadata_prop_patterns: tuple[str, ...] = DEFAULT_METADATA_PROP_PATTERNS
+    text_file_patterns: tuple[str, ...] = DEFAULT_TEXT_FILE_PATTERNS
+    max_text_file_bytes: int = 2_097_152
+    inline_diff_max_lines: int = 80
+    max_inline_patch_files: int = 25
+
+
 @dataclass(frozen=True)
 class DeviceConfig:
     """Top-level configuration parsed from `config/device.json`."""
@@ -44,6 +83,7 @@ class DeviceConfig:
     sources: dict[str, str]
     regions: dict[str, RegionConfig]
     hyperos_rules: tuple[HyperOSRule, ...]
+    diff: DiffConfig = DiffConfig()
 
     def mirror_urls(self, version: str, filename: str) -> list[str]:
         """Generate ordered CDN mirror URLs for a build version and filename."""
@@ -96,6 +136,22 @@ def load_config(path: str | Path | None = None) -> DeviceConfig:
         for rule in raw["hyperos_rules"]
     )
 
+    diff_raw = raw.get("diff", {})
+    diff_cfg = DiffConfig(
+        snapshot_asset_name=str(diff_raw.get("snapshot_asset_name", "snapshot.json.gz")),
+        diffs_subdir=str(diff_raw.get("diffs_subdir", "diffs")),
+        derived_artifact_extensions=tuple(
+            diff_raw.get("derived_artifact_extensions", DEFAULT_DERIVED_ARTIFACT_EXTENSIONS)
+        ),
+        metadata_prop_patterns=tuple(
+            diff_raw.get("metadata_prop_patterns", DEFAULT_METADATA_PROP_PATTERNS)
+        ),
+        text_file_patterns=tuple(diff_raw.get("text_file_patterns", DEFAULT_TEXT_FILE_PATTERNS)),
+        max_text_file_bytes=int(diff_raw.get("max_text_file_bytes", 2_097_152)),
+        inline_diff_max_lines=int(diff_raw.get("inline_diff_max_lines", 80)),
+        max_inline_patch_files=int(diff_raw.get("max_inline_patch_files", 25)),
+    )
+
     return DeviceConfig(
         codename=raw["codename"],
         name=raw["name"],
@@ -107,4 +163,5 @@ def load_config(path: str | Path | None = None) -> DeviceConfig:
         sources=dict(raw["sources"]),
         regions=regions,
         hyperos_rules=rules,
+        diff=diff_cfg,
     )

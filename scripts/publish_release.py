@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,24 @@ from scripts.lib.config import DeviceConfig, load_config  # noqa: E402
 from scripts.lib.github_api import GitHubAPIError, GitHubClient  # noqa: E402
 from scripts.lib.log import configure_logging  # noqa: E402
 from scripts.lib.manifest import find_build  # noqa: E402
+
+DIFF_SUMMARY_START = "<!-- BEGIN GENERATED: diff-summary -->"
+DIFF_SUMMARY_END = "<!-- END GENERATED: diff-summary -->"
+_DIFF_SUMMARY_RE = re.compile(
+    rf"{re.escape(DIFF_SUMMARY_START)}.*?{re.escape(DIFF_SUMMARY_END)}",
+    flags=re.DOTALL,
+)
+
+
+def upsert_release_diff_summary(existing_body: str, summary_markdown: str) -> str:
+    """Idempotently insert or replace the generated diff summary block inside release notes."""
+    block = f"{DIFF_SUMMARY_START}\n{summary_markdown.rstrip()}\n{DIFF_SUMMARY_END}"
+    if _DIFF_SUMMARY_RE.search(existing_body):
+        return _DIFF_SUMMARY_RE.sub(lambda _: block, existing_body, count=1)
+    base = existing_body.rstrip()
+    if not base:
+        return block + "\n"
+    return f"{base}\n\n---\n\n{block}\n"
 
 
 def _format_bytes(size_bytes: int | None) -> str:
@@ -145,6 +164,7 @@ def publish_release_from_assets(
         raise RuntimeError("No GitHub token found (set GITHUB_TOKEN or GH_TOKEN)")
 
     existing = gh.get_release_by_tag(tag, include_drafts=True)
+    preserved_diff_block: str | None = None
     if existing:
         if not existing.get("draft", False):
             if not force:
@@ -160,11 +180,20 @@ def publish_release_from_assets(
                     "size_bytes": final_size,
                     "asset_count": len(existing.get("assets", [])),
                 }
+            prev_match = _DIFF_SUMMARY_RE.search(existing.get("body") or "")
+            if prev_match:
+                preserved_diff_block = prev_match.group(0)
             gh.delete_release(existing["id"])
         else:
             if logger:
                 logger.warning("Removing stale draft release for %s before re-upload", tag)
             gh.delete_release(existing["id"])
+
+    if preserved_diff_block:
+        notes = upsert_release_diff_summary(
+            notes,
+            preserved_diff_block.removeprefix(DIFF_SUMMARY_START).removesuffix(DIFF_SUMMARY_END).strip(),
+        )
 
     draft_release = gh.create_release(tag, title, notes, draft=True)
     release_id = draft_release["id"]

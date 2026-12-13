@@ -24,7 +24,7 @@ from scripts.lib.config import load_config  # noqa: E402
 from scripts.lib.log import configure_logging  # noqa: E402
 from scripts.lib.parser import parse_fastboot_filename  # noqa: E402
 
-RESERVED_METADATA_FILES = {"layout.json", "file_structure.txt", "SHA256SUMS"}
+RESERVED_METADATA_FILES = {"layout.json", "file_structure.txt", "SHA256SUMS", "snapshot.json.gz"}
 IO_CHUNK_SIZE = 8 * 1024 * 1024
 
 

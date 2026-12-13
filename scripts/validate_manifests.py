@@ -15,6 +15,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts.lib import DEFAULT_CONFIG_PATH, DEFAULT_MANIFESTS_DIR  # noqa: E402
 from scripts.lib.config import load_config  # noqa: E402
+from scripts.lib.diff_manifest import load_diff_manifest, validate_diff_manifest_data  # noqa: E402
 from scripts.lib.http import head_probe  # noqa: E402
 from scripts.lib.log import configure_logging  # noqa: E402
 from scripts.lib.manifest import load_manifest, validate_manifest_data  # noqa: E402
@@ -52,6 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     errors: list[str] = []
     global_versions: dict[str, str] = {}
     counts: dict[str, int] = {}
+    diff_counts: dict[str, int] = {}
     cdn_jobs: list[tuple[str, str, str]] = []
 
     for region in selected_regions:
@@ -60,6 +62,11 @@ def main(argv: list[str] | None = None) -> int:
         errors.extend(region_errors)
         builds = manifest.get("builds", [])
         counts[region] = len(builds)
+
+        diff_manifest = load_diff_manifest(region, args.manifests_dir, subdir=config.diff.diffs_subdir)
+        diff_errors = validate_diff_manifest_data(diff_manifest, region, config, build_manifest=manifest)
+        errors.extend(diff_errors)
+        diff_counts[region] = len(diff_manifest.get("diffs", []))
         for build in builds:
             version = build.get("version", "")
             if version in global_versions:
@@ -91,10 +98,12 @@ def main(argv: list[str] | None = None) -> int:
         logger.error("%s", err)
 
     total_builds = sum(counts.values())
+    total_diffs = sum(diff_counts.values())
     if not errors:
         logger.info(
-            "Validation passed: %d build(s) across %d region(s)",
+            "Validation passed: %d build(s) and %d diff(s) across %d region(s)",
             total_builds,
+            total_diffs,
             len(selected_regions),
         )
 
@@ -104,7 +113,9 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "valid": len(errors) == 0,
                     "total_builds": total_builds,
+                    "total_diffs": total_diffs,
                     "region_counts": counts,
+                    "diff_counts": diff_counts,
                     "errors": errors,
                 },
                 indent=2,

@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent
 if str(REPO_ROOT) not in sys.path:
@@ -16,20 +17,25 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts import (  # noqa: E402
     add_firmware,
+    apply_diff_results,
     apply_results,
     check_updates,
+    diff_firmware,
     download_firmware,
     extract_firmware,
+    plan_diffs,
     plan_dumps,
     probe_mirrors,
     publish_release,
     restore_firmware,
+    snapshot_firmware,
     update_index,
     validate_manifests,
 )
 from scripts.lib import DEFAULT_CONFIG_PATH, DEFAULT_MANIFESTS_DIR  # noqa: E402
 from scripts.lib.config import load_config  # noqa: E402
-from scripts.lib.github_api import resolve_github_token  # noqa: E402
+from scripts.lib.diff_manifest import load_all_diff_manifests  # noqa: E402
+from scripts.lib.github_api import GitHubAPIError, GitHubClient, resolve_github_token  # noqa: E402
 from scripts.lib.log import configure_logging  # noqa: E402
 from scripts.lib.manifest import find_build, load_all_manifests  # noqa: E402
 from scripts.probe_mirrors import probe_package_mirrors  # noqa: E402
@@ -46,6 +52,10 @@ SCRIPT_DISPATCH = {
     "apply-results": apply_results.main,
     "index": update_index.main,
     "restore": restore_firmware.main,
+    "snapshot": snapshot_firmware.main,
+    "diff": diff_firmware.main,
+    "plan-diffs": plan_diffs.main,
+    "apply-diff-results": apply_diff_results.main,
 }
 
 
@@ -61,6 +71,16 @@ def run_dump(argv: list[str]) -> int:
     parser.add_argument("--repo", help="GitHub repository override (owner/repo).")
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
     parser.add_argument("--manifests-dir", type=Path, default=DEFAULT_MANIFESTS_DIR)
+    parser.add_argument(
+        "--no-snapshot",
+        action="store_true",
+        help="Skip building snapshot.json.gz alongside staged release assets.",
+    )
+    parser.add_argument(
+        "--require-snapshot",
+        action="store_true",
+        help="Fail if snapshot tools (fsck.erofs, dtc) are missing instead of skipping.",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("-v", "--verbose", action="store_true")
     args = parser.parse_args(argv)
@@ -135,6 +155,54 @@ def run_dump(argv: list[str]) -> int:
         if extract_firmware.main(ext_argv) != 0:
             return 1
 
+        if not args.no_snapshot:
+            has_tools = bool(
+                snapshot_firmware.find_system_tool("fsck.erofs")
+                and snapshot_firmware.find_system_tool("dtc")
+            )
+            if has_tools or args.require_snapshot:
+                snap_path = assets_dir / config.diff.snapshot_asset_name
+                snap_work = work_root / "snap_work"
+                snap_argv = [
+                    "--from-dir",
+                    str(assets_dir),
+                    "--version",
+                    build["version"],
+                    "-o",
+                    str(snap_path),
+                    "--work-dir",
+                    str(snap_work),
+                    "--config",
+                    str(args.config),
+                    "--manifests-dir",
+                    str(args.manifests_dir),
+                ]
+                if args.verbose:
+                    snap_argv.append("-v")
+                try:
+                    snap_rc = snapshot_firmware.main(snap_argv)
+                finally:
+                    shutil.rmtree(snap_work, ignore_errors=True)
+                if snap_rc != 0:
+                    if args.require_snapshot:
+                        return 1
+                    logger.warning("Snapshot generation failed; continuing without %s", snap_path.name)
+                elif snap_path.is_file():
+                    sums_path = assets_dir / "SHA256SUMS"
+                    sums_map: dict[str, str] = {}
+                    if sums_path.is_file():
+                        for line in sums_path.read_text(encoding="utf-8").splitlines():
+                            parts = line.split("  ", 1)
+                            if len(parts) == 2:
+                                sums_map[parts[1]] = parts[0]
+                    sums_map[snap_path.name] = snapshot_firmware._sha256_file(snap_path)
+                    sums_path.write_text(
+                        "".join(f"{sums_map[k]}  {k}\n" for k in sorted(sums_map)),
+                        encoding="utf-8",
+                    )
+            else:
+                logger.info("Skipping snapshot.json.gz (fsck.erofs or dtc not installed)")
+
         pub_argv = [
             str(assets_dir),
             "--version",
@@ -164,8 +232,253 @@ def run_dump(argv: list[str]) -> int:
         args.work_dir.mkdir(parents=True, exist_ok=True)
         return _execute(args.work_dir)
 
-    with tempfile.TemporaryDirectory(prefix=f"fwdump_{args.version}_") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"fwdump_{args.version}_", dir=Path.cwd()) as tmp:
         return _execute(Path(tmp))
+
+
+def run_diff_queue(argv: list[str]) -> int:
+    """Process undiffed consecutive build pairs oldest-to-newest per region."""
+    parser = argparse.ArgumentParser(
+        prog="fwdump diff-queue",
+        description="Compute and optionally publish sequential firmware diffs oldest-to-newest per region.",
+    )
+    parser.add_argument("--region", action="append", dest="regions", help="Filter by region key.")
+    parser.add_argument(
+        "--max-per-region",
+        type=int,
+        default=0,
+        help="Max oldest undiffed pairs per region (0 = unlimited).",
+    )
+    parser.add_argument(
+        "--max",
+        type=int,
+        default=0,
+        dest="max_total",
+        help="Max total pairs across all regions (0 = unlimited).",
+    )
+    parser.add_argument(
+        "--only-existing-snapshots",
+        action="store_true",
+        help="Only diff pairs whose releases already have snapshot.json.gz uploaded.",
+    )
+    parser.add_argument("--output-dir", type=Path, help="Optional directory to retain generated diff files.")
+    parser.add_argument("--results-dir", type=Path, help="Write per-pair diff result JSONs here.")
+    parser.add_argument("--work-dir", type=Path, help="Optional scratch directory (auto-cleaned if omitted).")
+    parser.add_argument("--publish", action="store_true", help="Upload snapshots/diffs to GitHub Releases.")
+    parser.add_argument("--force", action="store_true", help="Recompute pairs even if already recorded.")
+    parser.add_argument(
+        "--rebuild-snapshots",
+        action="store_true",
+        help="Rebuild snapshot.json.gz even if already present on releases or in cache.",
+    )
+    parser.add_argument("--no-aria2", action="store_true", help="Force Python stdlib downloader.")
+    parser.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="Allow partial snapshots if tools are absent.",
+    )
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Plan offline without GitHub API asset checks.",
+    )
+    parser.add_argument("--repo", help="GitHub repository override (owner/repo).")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG_PATH)
+    parser.add_argument("--manifests-dir", type=Path, default=DEFAULT_MANIFESTS_DIR)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    args = parser.parse_args(argv)
+
+    logger = configure_logging(args.verbose, name="fwdump.diff_queue")
+    config = load_config(args.config)
+    repo = config.repository(args.repo)
+
+    if args.regions and "all" not in args.regions:
+        unknown = [r for r in args.regions if r not in config.regions]
+        if unknown:
+            logger.error("Unknown region(s): %s", ", ".join(unknown))
+            return 1
+        selected_regions = args.regions
+    else:
+        selected_regions = list(config.regions.keys())
+
+    gh = GitHubClient(repo)
+    release_assets: dict[str, set[str]] | None = None
+    releases_by_tag: dict[str, dict[str, Any]] = {}
+    if not args.offline:
+        try:
+            releases = gh.list_releases()
+            releases_by_tag = {
+                r["tag_name"]: r
+                for r in releases
+                if not r.get("draft", False) and r.get("tag_name")
+            }
+            release_assets = {
+                tag: {a["name"] for a in r.get("assets", []) if a.get("name")}
+                for tag, r in releases_by_tag.items()
+            }
+        except GitHubAPIError as exc:
+            logger.warning("Could not query GitHub releases (%s); falling back to manifest state", exc)
+
+    manifests = load_all_manifests(config, args.manifests_dir)
+    diff_manifests = load_all_diff_manifests(config, args.manifests_dir)
+
+    planned = plan_diffs.plan_diff_queue(
+        config,
+        manifests,
+        diff_manifests,
+        release_assets=release_assets,
+        regions=selected_regions,
+        max_per_region=args.max_per_region,
+        max_total=args.max_total,
+        only_existing_snapshots=args.only_existing_snapshots,
+        force=args.force,
+    )
+    if not planned:
+        logger.info("No pending diff pairs to process")
+        return 0
+
+    if args.dry_run:
+        for idx, item in enumerate(planned, 1):
+            logger.info(
+                "Dry run %d/%d: [%s] %s -> %s",
+                idx,
+                len(planned),
+                item["region"],
+                item["from_version"],
+                item["to_version"],
+            )
+        return 0
+
+    def _execute(work_root: Path) -> int:
+        cache_dir = work_root / "snapshots"
+        out_root = args.output_dir or (work_root / "diffs")
+        out_root.mkdir(parents=True, exist_ok=True)
+        if args.results_dir:
+            args.results_dir.mkdir(parents=True, exist_ok=True)
+
+        # Track how many planned jobs still reference each version so we can evict old snapshots.
+        ref_counts: dict[str, int] = {}
+        for job in planned:
+            ref_counts[job["from_version"]] = ref_counts.get(job["from_version"], 0) + 1
+            ref_counts[job["to_version"]] = ref_counts.get(job["to_version"], 0) + 1
+
+        failed_regions: set[str] = set()
+        for idx, job in enumerate(planned, 1):
+            from_ver = job["from_version"]
+            to_ver = job["to_version"]
+            region = job["region"]
+            if region in failed_regions:
+                for used_ver in (from_ver, to_ver):
+                    ref_counts[used_ver] -= 1
+                    if ref_counts[used_ver] <= 0:
+                        (cache_dir / f"{used_ver}.{config.diff.snapshot_asset_name}").unlink(missing_ok=True)
+                continue
+
+            logger.info(
+                "Processing diff %d/%d [%s]: %s -> %s",
+                idx,
+                len(planned),
+                region,
+                from_ver,
+                to_ver,
+            )
+
+            try:
+                from_work = work_root / f"snap_{from_ver}"
+                try:
+                    old_snap_path, old_snap, _ = snapshot_firmware.obtain_or_build_snapshot(
+                        from_ver,
+                        config=config,
+                        manifests_dir=args.manifests_dir,
+                        repo=repo,
+                        cache_dir=cache_dir,
+                        work_dir=from_work,
+                        upload_if_missing=args.publish,
+                        force_rebuild=args.rebuild_snapshots,
+                        allow_partial=args.allow_partial,
+                        no_aria2=args.no_aria2,
+                        release=None if args.rebuild_snapshots else releases_by_tag.get(from_ver),
+                        client=gh,
+                        logger=logger,
+                    )
+                finally:
+                    shutil.rmtree(from_work, ignore_errors=True)
+
+                to_work = work_root / f"snap_{to_ver}"
+                try:
+                    new_snap_path, new_snap, _ = snapshot_firmware.obtain_or_build_snapshot(
+                        to_ver,
+                        config=config,
+                        manifests_dir=args.manifests_dir,
+                        repo=repo,
+                        cache_dir=cache_dir,
+                        work_dir=to_work,
+                        upload_if_missing=args.publish,
+                        force_rebuild=args.rebuild_snapshots,
+                        allow_partial=args.allow_partial,
+                        no_aria2=args.no_aria2,
+                        release=None if args.rebuild_snapshots else releases_by_tag.get(to_ver),
+                        client=gh,
+                        logger=logger,
+                    )
+                finally:
+                    shutil.rmtree(to_work, ignore_errors=True)
+
+                report = diff_firmware.compute_diff_report(
+                    old_snap,
+                    new_snap,
+                    config,
+                    from_snapshot_sha256=snapshot_firmware._sha256_file(old_snap_path),
+                    to_snapshot_sha256=snapshot_firmware._sha256_file(new_snap_path),
+                )
+                md_text = diff_firmware.render_diff_markdown(report, config)
+                md_name, json_name = diff_firmware.diff_asset_names(from_ver, to_ver)
+                pair_out = out_root / region
+                pair_out.mkdir(parents=True, exist_ok=True)
+                md_path = pair_out / md_name
+                json_path = pair_out / json_name
+                md_path.write_text(md_text, encoding="utf-8")
+                json_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+                if args.publish:
+                    diff_firmware.publish_diff_artifacts(
+                        report,
+                        md_path,
+                        json_path,
+                        config=config,
+                        repo=repo,
+                        force=args.force,
+                        client=gh,
+                        logger=logger,
+                    )
+
+                if args.results_dir:
+                    rec = diff_firmware.make_diff_result_record(report, md_path, json_path)
+                    res_file = args.results_dir / f"result-diff-{region}-{to_ver}.json"
+                    res_file.write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            except Exception as exc:
+                logger.error("Failed diff [%s] %s -> %s: %s", region, from_ver, to_ver, exc)
+                failed_regions.add(region)
+            finally:
+                for used_ver in (from_ver, to_ver):
+                    ref_counts[used_ver] -= 1
+                    if ref_counts[used_ver] <= 0:
+                        (cache_dir / f"{used_ver}.{config.diff.snapshot_asset_name}").unlink(missing_ok=True)
+
+        return 1 if failed_regions else 0
+
+    try:
+        if args.work_dir:
+            args.work_dir.mkdir(parents=True, exist_ok=True)
+            return _execute(args.work_dir)
+        temp_base = (args.output_dir or args.results_dir or Path.cwd()).resolve()
+        temp_base.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="fwdump_diffq_", dir=temp_base) as tmp:
+            return _execute(Path(tmp))
+    except Exception as exc:
+        logger.error("Diff queue failed: %s", exc)
+        return 1
 
 
 def run_doctor(argv: list[str]) -> int:
@@ -181,9 +494,13 @@ def run_doctor(argv: list[str]) -> int:
         ("aria2c", "optional multi-connection downloader"),
         ("pigz", "optional parallel gzip decompressor"),
         ("tar", "used with pigz when present"),
+        ("fsck.erofs", "required to extract super EROFS partitions for snapshots"),
+        ("debugfs", "optional ext4 logical partition extractor (e2fsprogs)"),
+        ("dtc", "required to decompile dtb/dtbo blobs for snapshots"),
+        ("lz4", "optional accelerator for boot/ramdisk decompression"),
         ("gh", "optional CLI auth fallback"),
     ):
-        path = shutil.which(tool)
+        path = snapshot_firmware.find_system_tool(tool)
         print(f"{tool:15}: {path if path else f'missing ({role})'}")
 
     token = resolve_github_token()
@@ -191,12 +508,25 @@ def run_doctor(argv: list[str]) -> int:
 
     config = load_config(args.config)
     manifests = load_all_manifests(config, args.manifests_dir)
+    diff_manifests = load_all_diff_manifests(config, args.manifests_dir)
     total = sum(len(m.get("builds", [])) for m in manifests.values())
     released = sum(
         1 for m in manifests.values() for b in m.get("builds", []) if b.get("status") == "released"
     )
+    eligible_pairs = sum(
+        max(
+            0,
+            sum(
+                1 for b in m.get("builds", []) if b.get("status") == "released" and b.get("release_tag")
+            )
+            - 1,
+        )
+        for m in manifests.values()
+    )
+    total_diffs = sum(len(dm.get("diffs", [])) for dm in diff_manifests.values())
     print(f"device         : {config.name} ({config.codename}) -> {config.repository()}")
     print(f"manifests      : {len(manifests)} regions, {total} builds ({released} released)")
+    print(f"diffs          : {total_diffs} computed / {eligible_pairs} eligible adjacent pairs")
 
     usage = shutil.disk_usage(REPO_ROOT)
     free_gib = usage.free / (1024 ** 3)
@@ -208,20 +538,25 @@ def print_help() -> None:
     print(
         "Usage: ./fwdump <command> [args...]\n\n"
         "Atomic commands (also runnable directly via scripts/<name>.py):\n"
-        "  check          Discover new fastboot builds from Xiaomi feeds\n"
-        "  add            Manually add a build from a URL or filename\n"
-        "  validate       Validate config and manifests (optional --check-cdn)\n"
-        "  plan           Compute prioritized dump queue and Actions matrix\n"
-        "  probe          Test CDN mirrors and throughput for a build\n"
-        "  download       Download a fastboot .tgz and verify MD5 integrity\n"
-        "  extract        Extract .tgz, split >2 GiB assets, emit layout.json & SHA256SUMS\n"
-        "  publish        Create/upload/verify/publish a GitHub Release\n"
-        "  apply-results  Merge dump result JSON files into manifests/\n"
-        "  index          Regenerate README.md tables and index.json\n"
-        "  restore        Download a release and reconstruct flashable fastboot files\n\n"
+        "  check               Discover new fastboot builds from Xiaomi feeds\n"
+        "  add                 Manually add a build from a URL or filename\n"
+        "  validate            Validate config, firmware manifests, and diff manifests\n"
+        "  plan                Compute prioritized dump queue and Actions matrix\n"
+        "  probe               Test CDN mirrors and throughput for a build\n"
+        "  download            Download a fastboot .tgz and verify MD5 integrity\n"
+        "  extract             Extract .tgz, split >2 GiB assets, emit layout.json & SHA256SUMS\n"
+        "  publish             Create/upload/verify/publish a GitHub Release\n"
+        "  apply-results       Merge dump result JSON files into manifests/\n"
+        "  snapshot            Build snapshot.json.gz metadata from local files or a release\n"
+        "  diff                Compare two builds or snapshots into .md and .json reports\n"
+        "  plan-diffs          Plan sequential oldest-to-newest diff pairs per region\n"
+        "  apply-diff-results  Merge diff result JSON files into manifests/diffs/\n"
+        "  index               Regenerate README.md tables and index.json\n"
+        "  restore             Download a release and reconstruct flashable fastboot files\n\n"
         "Composite commands:\n"
-        "  dump           Run download -> extract -> publish end-to-end for a version\n"
-        "  doctor         Inspect environment, accelerators, token, and disk space\n"
+        "  dump                Run download -> extract -> snapshot -> publish end-to-end\n"
+        "  diff-queue          Run planned oldest-to-newest diff pairs per region\n"
+        "  doctor              Inspect environment, accelerators, token, and disk space\n"
     )
 
 
@@ -234,6 +569,8 @@ def main(argv: list[str] | None = None) -> int:
     cmd, rest = args[0], args[1:]
     if cmd == "dump":
         return run_dump(rest)
+    if cmd == "diff-queue":
+        return run_diff_queue(rest)
     if cmd == "doctor":
         return run_doctor(rest)
     handler = SCRIPT_DISPATCH.get(cmd)
