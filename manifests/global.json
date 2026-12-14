@@ -3,6 +3,20 @@
   "region": "global",
   "builds": [
     {
+      "version": "OS3.0.310.0.WNEMIXM",
+      "build_date": "2026-11-25",
+      "android": "16.0",
+      "hyperos": "3.1",
+      "filename": "degas_global_images_OS3.0.310.0.WNEMIXM_20261125.0000.00_16.0_global_a4de951dc4.tgz",
+      "md5_prefix": "a4de951dc4",
+      "md5": "a4de951dc4373ea95bb150d3b3b0d227",
+      "sha256": "6ccaa4d744bc9a3918affc670d321571d07b32df329dd3591c551b41bf0b80dc",
+      "size_bytes": 8979758463,
+      "status": "released",
+      "release_tag": "OS3.0.310.0.WNEMIXM",
+      "released_at": "2026-12-14T03:08:46Z"
+    },
+    {
       "version": "OS3.0.305.0.WNEMIXM",
       "build_date": "2026-09-16",
       "android": "16.0",
