@@ -4,7 +4,7 @@ This orphan branch hosts rendered Markdown (`diff-*.md`) reports for native brow
 
 | Region | Code | Reports | Latest Transition | Latest Report |
 |---|---|---:|---|---|
-| Global | `MIXM` | 18 | `OS3.0.303.0.WNEMIXM` -> `OS3.0.305.0.WNEMIXM` | [diff-OS3.0.303.0.WNEMIXM-to-OS3.0.305.0.WNEMIXM.md](./global/diff-OS3.0.303.0.WNEMIXM-to-OS3.0.305.0.WNEMIXM.md) |
+| Global | `MIXM` | 19 | `OS3.0.305.0.WNEMIXM` -> `OS3.0.310.0.WNEMIXM` | [diff-OS3.0.305.0.WNEMIXM-to-OS3.0.310.0.WNEMIXM.md](./global/diff-OS3.0.305.0.WNEMIXM-to-OS3.0.310.0.WNEMIXM.md) |
 | Europe (EEA) | `EUXM` | 21 | `OS3.0.306.0.WNEEUXM` -> `OS4.0.2.0.XNEEUXM` | [diff-OS3.0.306.0.WNEEUXM-to-OS4.0.2.0.XNEEUXM.md](./eea/diff-OS3.0.306.0.WNEEUXM-to-OS4.0.2.0.XNEEUXM.md) |
 | Global DC | `MIDC` | 5 | `OS3.0.6.0.WNEMIDC` -> `OS3.0.304.0.WNEMIDC` | [diff-OS3.0.6.0.WNEMIDC-to-OS3.0.304.0.WNEMIDC.md](./global_dc/diff-OS3.0.6.0.WNEMIDC-to-OS3.0.304.0.WNEMIDC.md) |
 | Indonesia | `IDXM` | 17 | `OS3.0.304.0.WNEIDXM` -> `OS3.0.305.0.WNEIDXM` | [diff-OS3.0.304.0.WNEIDXM-to-OS3.0.305.0.WNEIDXM.md](./id/diff-OS3.0.304.0.WNEIDXM-to-OS3.0.305.0.WNEIDXM.md) |
